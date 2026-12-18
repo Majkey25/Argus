@@ -1,0 +1,426 @@
+{
+  "metric": {
+    "peak": "Maximum: {value}"
+  },
+  "copied": {
+    "name": "názov",
+    "namePid": "názov a PID"
+  },
+  "noRecordAt": "V tomto okamihu nie sú žiadne záznamy",
+  "earliest": "Najstarší záznam",
+  "note": "Údaje sa zaznamenávajú zvyčajne každých 5 sekúnd, pri pomalšom vzorkovaní na pozadí menej často. Za posledných 10 minút je k dispozícii každá vzorka.",
+  "off": "Zaznamenávanie histórie je vypnuté. <link>Otvoriť nastavenia</link>",
+  "watch": {
+    "title": "Sledovanie procesu",
+    "empty": "V kontextovej ponuke procesu alebo v jeho podrobnostiach vyberte možnosť „Sledovať proces“. Využitie pamäte, CPU, GPU, disku a siete týmto programom sa bude zaznamenávať aj vtedy, keď program nebude v zozname najnáročnejších procesov.",
+    "openProcesses": "Prejsť na stránku Procesy",
+    "start": "Sledovať proces",
+    "stop": "Zastaviť zaznamenávanie",
+    "delete": "Odstrániť záznam",
+    "note": "Záznamy sa uchovávajú najviac 7 dní. Po reštartovaní aplikácie Argus musíte sledovanie znova spustiť.",
+    "metric": {
+      "memory": "Súkromná pracovná množina",
+      "commit": "Súkromná potvrdená pamäť"
+    },
+    "state": {
+      "recording": "Zaznamenáva sa",
+      "gap": "Chýba platná vzorka",
+      "exited": "Táto inštancia sa ukončila",
+      "stopped": "Zaznamenávanie sa zastavilo",
+      "interrupted": "Zaznamenávanie sa prerušilo a neobnovilo sa",
+      "limit": "Dosiahol sa limit zaznamenávania"
+    },
+    "error": {
+      "unavailable": "Vzorkovač neodpovedal včas. Výsledok nie je známy. Pred ďalším pokusom skontrolujte stav zaznamenávania.",
+      "identity": "Vybratú inštanciu sa nepodarilo overiť. Obnovte zobrazenie a skúste to znova.",
+      "access": "S aktuálnymi povoleniami sa nedajú čítať údaje o tejto inštancii.",
+      "existing": "Sledovanie už existuje. Pred spustením ďalšieho sledovania ho zastavte a odstráňte.",
+      "missing": "Neexistuje žiadne sledovanie.",
+      "storage": "Záznam sa nepodarilo prečítať alebo zapísať. Zaznamenávanie sa zastavilo.",
+      "invalid": "Záznam je poškodený alebo používa nepodporovaný formát. Môžete ho odstrániť."
+    },
+    "runSummary": "Zobrazené spustenia: {shown}/{total} · Uložené body pri tomto spustení: {points}",
+    "damaged": "Niektoré záznamy sú poškodené. Príslušné intervaly sú prázdne.",
+    "earlierRuns": "Staršie spustenia",
+    "latestRuns": "Najnovšie spustenia",
+    "waiting": "Čaká sa na ďalšie spustenie",
+    "liveCount": "Spustené inštancie: {count}",
+    "unconfirmed": "Počet inštancií s rovnakým názvom, ktoré sa nepodarilo overiť: {count}. Pokus sa zopakuje každú minútu.",
+    "column": {
+      "pid": "PID",
+      "started": "Spustenie",
+      "last": "Posledný záznam",
+      "duration": "Trvanie",
+      "points": "Záznamy",
+      "state": "Stav"
+    }
+  },
+  "instanceUnavailable": "Zaznamenaná inštancia procesu {name} (PID {pid}) sa ukončila alebo nemožno overiť jej totožnosť.",
+  "range": {
+    "5m": "5 minút",
+    "1h": "1 hodina",
+    "3h": "3 hodiny",
+    "6h": "6 hodín",
+    "1d": "1 deň",
+    "3d": "3 dni",
+    "7d": "7 dní",
+    "30d": "30 dní",
+    "all": "Všetko",
+    "custom": "Vlastný",
+    "customMenu": "Vlastný…"
+  },
+  "now": "Teraz",
+  "withOffset": "{time} ({offset})",
+  "live": {
+    "on": "Naživo",
+    "onTitle": "Pozastaviť sledovanie najnovších hodnôt",
+    "off": "Späť na najnovšie",
+    "offTitle": "Pokračovať v sledovaní najnovších hodnôt (kliknite pravým tlačidlom myši na graf alebo stlačte End)"
+  },
+  "toast": {
+    "latest": "Znova sa zobrazujú najnovšie hodnoty",
+    "paused": "Aktualizácie sú pozastavené"
+  },
+  "menu": {
+    "band": "Zobraziť rozsah od minima po maximum",
+    "settings": "Nastavenia histórie…",
+    "needsService": "Vyžaduje sa služba so zvýšenými oprávneniami",
+    "notRecorded": "Nezaznamenané",
+    "curve": "Zobraziť krivku v grafe",
+    "curveOff": "Odstrániť krivku z grafu",
+    "copy": "Kopírovať názov a PID",
+    "none": "Bez prekrytia",
+    "showTitle": "Zobraziť v aktuálnom páse",
+    "addTitle": "Pridať pás",
+    "overlayTitle": "Prekryť graf druhým ukazovateľom (pravá os)",
+    "byService": "Poskytuje služba so zvýšenými oprávneniami"
+  },
+  "group": {
+    "cpu": "Procesor",
+    "memory": "Pamäť",
+    "disk": "Úložisko",
+    "network": "Sieť",
+    "gpu": "Grafika",
+    "battery": "Batéria",
+    "system": "Systém"
+  },
+  "reading": {
+    "long": {
+      "cpu": "Využitie CPU",
+      "memUsed": "Používaná pamäť",
+      "disk": "Čítanie z disku a zápis na disk",
+      "network": "Odosielanie a príjem cez sieť",
+      "gpu": "Využitie GPU",
+      "battery": "Úroveň nabitia batérie",
+      "cpuKernel": "Čas CPU v režime jadra systému",
+      "cpuClock": "Rýchlosť CPU",
+      "cpuPower": "Príkon celého CPU",
+      "cpuTemp": "Teplota CPU",
+      "cpuVoltage": "Napätie jadier CPU",
+      "commitUsed": "Potvrdená pamäť",
+      "memCached": "Údaje vo vyrovnávacej pamäti",
+      "memCompressed": "Komprimovaná pamäť",
+      "pagedPool": "Stránkovaný fond",
+      "nonpagedPool": "Nestránkovaný fond",
+      "memoryTemp": "Teplota pamäte",
+      "batteryRate": "Výkon pri nabíjaní a vybíjaní batérie",
+      "batteryVoltage": "Napätie batérie",
+      "batteryTemp": "Teplota batérie",
+      "processes": "Procesy",
+      "threads": "Vlákna",
+      "handles": "Popisovače"
+    },
+    "short": {
+      "cpuKernel": "Čas jadra systému",
+      "cpuClock": "Rýchlosť CPU",
+      "cpuPower": "Príkon CPU",
+      "cpuTemp": "Teplota CPU",
+      "cpuVoltage": "Napätie CPU",
+      "commitUsed": "Potvrdená",
+      "memCached": "Vo vyrovnávacej pamäti",
+      "memCompressed": "Komprimovaná",
+      "pagedPool": "Stránkovaný fond",
+      "nonpagedPool": "Nestránkovaný fond",
+      "memoryTemp": "Teplota pamäte",
+      "batteryRate": "Výkon batérie",
+      "batteryVoltage": "Napätie batérie",
+      "batteryTemp": "Teplota batérie"
+    }
+  },
+  "device": {
+    "fan": "Ventilátor {name}",
+    "diskOf": "{name} · čítanie a zápis",
+    "nicOf": "{name} · odosielanie a príjem",
+    "diskActive": "{name} · čas aktivity",
+    "diskResponse": "{name} · priemerný čas odozvy",
+    "deviceTemp": "{name} · teplota",
+    "gpuUtil": "{name} · využitie",
+    "gpuDedicated": "{name} · vyhradená pamäť GPU",
+    "gpuShared": "{name} · zdieľaná pamäť GPU",
+    "gpuPower": "{name} · príkon",
+    "gpuClock": "{name} · rýchlosť",
+    "gpuHotspot": "{name} · teplota najhorúcejšieho bodu",
+    "gpuMemoryTemp": "{name} · teplota pamäte VRAM",
+    "gpuFan": "{name} · ventilátor"
+  },
+  "part": {
+    "read": "Čítanie",
+    "write": "Zápis",
+    "receive": "Príjem",
+    "send": "Odosielanie"
+  },
+  "gap": {
+    "sleep": "Režim spánku",
+    "shutdown": "Vypnutie alebo reštartovanie",
+    "notRunning": "Aplikácia Argus nebola spustená",
+    "off": "Zaznamenávanie bolo vypnuté",
+    "unknown": "Žiadne záznamy",
+    "tip": "Chýbajú záznamy: {reason}",
+    "missing": "Chýba platná vzorka"
+  },
+  "duration": {
+    "seconds": {
+      "one": "{count} sekunda",
+      "few": "{count} sekundy",
+      "many": "{count} sekundy",
+      "other": "{count} sekúnd"
+    },
+    "minutes": {
+      "one": "{count} minúta",
+      "few": "{count} minúty",
+      "many": "{count} minúty",
+      "other": "{count} minút"
+    },
+    "hoursMinutes": "{hours} h {minutes} min",
+    "daysHours": "{days} d {hours} h"
+  },
+  "drop": {
+    "overlay": "Prekryť graf v tomto páse (pravá os)",
+    "lane": "Nový pás",
+    "move": "Presunúť sem"
+  },
+  "lane": {
+    "add": "Pás",
+    "addTitle": "Pridať pás",
+    "grip": "Potiahnutím zmeníte poradie",
+    "remove": "Odstrániť tento pás"
+  },
+  "overlay": {
+    "add": "Prekrytie",
+    "addTitle": "Prekryť graf druhým ukazovateľom na pravej osi",
+    "shared": "Používa spoločnú ľavú os",
+    "right": "Pravá os",
+    "remove": "Odstrániť prekrytie",
+    "change": "Zmeniť ukazovateľ prekrytia"
+  },
+  "unrecorded": {
+    "title": "Chýbajú záznamy pre {name}",
+    "hint": "Požadované zariadenie alebo počítadlo možno nie je k dispozícii.",
+    "serviceTitle": "Ukazovateľ {name} vyžaduje službu so zvýšenými oprávneniami",
+    "serviceHint": "Zaznamenávanie sa začne pri ďalšej vzorke po zapnutí služby. Skoršie intervaly zostanú prázdne.",
+    "install": "Nainštalovať službu so zvýšenými oprávneniami…",
+    "sensorsState": "Snímače jadra: {state}",
+    "sensorsOff": "Snímače jadra sú vypnuté"
+  },
+  "tip": {
+    "second": "Meranie každú sekundu",
+    "every": "Interval merania: {seconds} s",
+    "frame": "Päťsekundový záznam",
+    "average": "Priemer",
+    "allGpus": "Využitie všetkých GPU spolu (nezaznamenáva sa pre jednotlivé GPU)",
+    "gpuMemoryPeaks": "Všetky adaptéry GPU · súčet maxím využitia VRAM jednotlivými procesmi",
+    "hint": "Kliknutím pripnete · Pravým tlačidlom zobrazíte najnovšie hodnoty · Klávesom Esc zrušíte výber",
+    "otherPrograms": {
+      "one": "{count} ďalší program",
+      "few": "{count} ďalšie programy",
+      "many": "{count} ďalšieho programu",
+      "other": "{count} ďalších programov"
+    }
+  },
+  "tab": {
+    "add": "Zobraziť v novom páse",
+    "title": "Kliknutím zobrazíte ukazovateľ v aktuálnom páse. Potiahnutím na graf pridáte prekrytie alebo nový pás.",
+    "more": "Ďalšie ukazovatele"
+  },
+  "table": {
+    "latest": "Procesy · {time} (najnovšie)",
+    "moment": "Procesy · {time}",
+    "range": "Procesy · {range}",
+    "pid": "PID {pid}",
+    "loading": "Načítava sa…",
+    "modeMoment": "Okamih",
+    "modeRange": "Rozsah",
+    "columns": "Stĺpce",
+    "chooser": {
+      "moment": "Stĺpce pre zobrazenie „Okamih“",
+      "range": "Stĺpce pre zobrazenie „Rozsah“"
+    },
+    "trend": "Minigrafy trendov",
+    "resetColumns": "Obnoviť predvolené stĺpce",
+    "rest": {
+      "one": "{count} ďalší proces",
+      "few": "{count} ďalšie procesy",
+      "many": "{count} ďalšieho procesu",
+      "other": "{count} ďalších procesov"
+    },
+    "search": "Hľadať procesy",
+    "emptyRange": "V tomto rozsahu sa nezaznamenali žiadne procesy",
+    "netService": "Ak je Argus spustený so štandardnými oprávneniami, na zaznamenávanie využitia siete jednotlivými procesmi potrebuje službu so zvýšenými oprávneniami.",
+    "live": "Najnovšie procesy"
+  },
+  "column": {
+    "moment": {
+      "cpu": "CPU",
+      "mem": "Pamäť",
+      "disk": "Disk",
+      "diskRead": "Čítanie z disku",
+      "diskWrite": "Zápis na disk",
+      "io": "I/O",
+      "net": "Sieť",
+      "gpu": "GPU",
+      "gpuMem": "Vyhradená pamäť GPU",
+      "power": "Spotreba energie",
+      "threads": "Vlákna",
+      "handles": "Popisovače"
+    },
+    "range": {
+      "cpu": "Priemerné využitie CPU",
+      "cpuMax": "Max. využitie CPU",
+      "mem": "Max. využitie pamäte",
+      "disk": "Prečítané z disku a zapísané na disk",
+      "diskRead": "Prečítané z disku",
+      "diskWrite": "Zapísané na disk",
+      "io": "Prenesené cez I/O",
+      "net": "Prenesené cez sieť",
+      "gpu": "Priemerné využitie GPU",
+      "gpuMem": "Max. využitie vyhradenej pamäte GPU",
+      "power": "Spotreba energie",
+      "seen": "Čas zaznamenávania",
+      "threads": "Vlákna",
+      "handles": "Popisovače"
+    },
+    "trend": "Trend · {name}",
+    "trendTitle": "Zmena hodnoty ukazovateľa v hornom páse za vybratý časový rozsah"
+  },
+  "trend": {
+    "cpu": "CPU",
+    "mem": "Pamäť",
+    "disk": "Disk",
+    "net": "Sieť",
+    "gpu": "GPU"
+  },
+  "clearCursor": "Zrušiť kurzor (Esc)",
+  "selection": {
+    "zoom": "Priblížiť výber"
+  },
+  "copy": {
+    "text": "{name} (PID {pids})"
+  },
+  "error": {
+    "directory": "Zadajte úplnú cestu k priečinku, do ktorého možno zapisovať. Nové umiestnenie nesmie byť podpriečinkom aktuálneho umiestnenia ani naopak.",
+    "standardRights": "Aplikácia Argus so štandardnými oprávneniami nemôže zapisovať do tohto priečinka. Po spustení s týmito oprávneniami by sa preto história neukladala. Vyberte iný priečinok.",
+    "move": "Históriu sa nepodarilo presunúť. Skontrolujte, či cieľový priečinok obsahuje súbory s rovnakými názvami, a overte prístupové práva k obom priečinkom.",
+    "save": "Nastavenia histórie sa nepodarilo uložiť.",
+    "open": "Priečinok histórie sa nepodarilo otvoriť v Prieskumníkovi.",
+    "clear": "Históriu sa nepodarilo vymazať. Skontrolujte povolenia priečinka a či sa jeho súbory práve používajú."
+  },
+  "picker": {
+    "title": "Vlastný časový rozsah",
+    "last5m": "Posledných 5 minút",
+    "last15m": "Posledných 15 minút",
+    "last1h": "Posledná hodina",
+    "last6h": "Posledných 6 hodín",
+    "last24h": "Posledných 24 hodín",
+    "today": "Dnes",
+    "yesterday": "Včera",
+    "last7d": "Posledných 7 dní",
+    "last30d": "Posledných 30 dní",
+    "all": "Všetky záznamy",
+    "month": "{month} {year}",
+    "weekdays": "Po Ut St Št Pi So Ne",
+    "start": "Začiatok",
+    "end": "Koniec",
+    "apply": "Použiť",
+    "follow": "Ak rozsah končí teraz, sledovať najnovšie záznamy",
+    "overview": "Zobraziť 30-dňový prehľad a udalosti",
+    "dayTip": {
+      "one": "{date} · zaznamenaná {count} hodina · priemerné využitie CPU {cpu}",
+      "few": "{date} · zaznamenané {count} hodiny · priemerné využitie CPU {cpu}",
+      "many": "{date} · dĺžka záznamu {count} hodiny · priemerné využitie CPU {cpu}",
+      "other": "{date} · zaznamenaných {count} hodín · priemerné využitie CPU {cpu}"
+    },
+    "error": {
+      "format": "Zadajte časy vo formáte {example}",
+      "order": "Koniec musí nasledovať po začiatku",
+      "none": "V tomto čase sa nič nezaznamenalo (prvý záznam je z {first})",
+      "empty": "Zatiaľ žiadne záznamy"
+    },
+    "heatTitle": "30-dňový prehľad",
+    "heatHint": "Každá bunka predstavuje jednu hodinu",
+    "noRecord": "Žiadne záznamy",
+    "heat": {
+      "cpu": "Využitie CPU",
+      "gpu": "Využitie GPU",
+      "mem": "Využitie pamäte",
+      "temp": "Teplota CPU",
+      "net": "Príjem cez sieť"
+    },
+    "eventsTitle": "Udalosti",
+    "eventsCount": {
+      "one": "{range} · {count} udalosť",
+      "few": "{range} · {count} udalosti",
+      "many": "{range} · {count} udalosti",
+      "other": "{range} · {count} udalostí"
+    },
+    "noEvents": "Vo vybratých dňoch nie sú žiadne udalosti",
+    "eventsLoading": "Vyhľadávajú sa udalosti…",
+    "filter": {
+      "all": "Všetky",
+      "cpu": "CPU",
+      "temp": "Teplota",
+      "mem": "Pamäť",
+      "gpu": "GPU",
+      "net": "Sieť",
+      "disk": "Disk",
+      "gap": "Žiadne záznamy"
+    },
+    "event": {
+      "cpu": "Vysoké zaťaženie CPU",
+      "temp": "Príliš vysoká teplota CPU",
+      "mem": "Nedostatok pamäte",
+      "gpu": "Dlhodobé vysoké zaťaženie GPU",
+      "net": "Intenzívne sťahovanie",
+      "disk": "Vysoké zaťaženie disku"
+    },
+    "eventPeak": "{time} · maximum {peak}"
+  },
+  "chooser": {
+    "search": "Hľadať ukazovatele",
+    "all": "Všetky",
+    "empty": "Žiadne zodpovedajúce ukazovatele"
+  },
+  "devicePart": {
+    "diskOf": "Čítanie a zápis",
+    "diskActive": "Čas aktivity",
+    "diskResponse": "Priemerný čas odozvy",
+    "deviceTemp": "Teplota",
+    "nicOf": "Odosielanie a prijímanie",
+    "gpuUtil": "Využitie",
+    "gpuDedicated": "Vyhradená pamäť GPU",
+    "gpuShared": "Zdieľaná pamäť GPU",
+    "gpuPower": "Príkon",
+    "gpuClock": "Frekvencia",
+    "gpuHotspot": "Teplota najhorúcejšieho bodu",
+    "gpuMemoryTemp": "Teplota pamäte VRAM",
+    "gpuFan": "Ventilátor"
+  },
+  "page": {
+    "system": "História systému"
+  },
+  "notSaved": {
+    "denied": "História sa neukladá. Argus nemôže zapisovať do priečinka histórie.",
+    "full": "História sa neukladá. Jednotka s priečinkom histórie je plná.",
+    "other": "História sa neukladá. Zápis do priečinka histórie zlyhal. Podrobnosti nájdete v diagnostickom denníku.",
+    "locate": "Zmeniť umiestnenie"
+  }
+}

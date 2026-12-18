@@ -1,0 +1,630 @@
+{
+  "visibility": {
+    "toggle": "Skryť systémové procesy",
+    "show": "Zobraziť systémové procesy",
+    "processHint": "Skryje súčasti systému Windows a procesy z doplnkového zoznamu skrytých procesov. Procesy zo zoznamu Vždy zobraziť zostanú viditeľné. Zmení sa len zobrazenie zoznamu.",
+    "networkHint": "Skryje pripojenia systémových procesov a položky bez vlastníckeho procesu (PID 0). Zmení sa len zobrazenie zoznamu.",
+    "edit": "Upraviť pravidlá skrývania",
+    "description": "Stránky Procesy a Pripojenia používajú rovnaké pravidlá. Každá stránka má vlastný prepínač viditeľnosti.",
+    "keep": "Vždy zobraziť",
+    "keepHint": "Má prednosť pred filtrovaním systémových procesov aj pred doplnkovým zoznamom skrytých procesov.",
+    "hide": "Skryť aj",
+    "hideHint": "Platí len pri zapnutej možnosti Skryť systémové procesy.",
+    "namesHint": "Zadajte názvy spustiteľných súborov oddelené čiarkami alebo bodkočiarkami, najviac 128 v každom zozname. Veľkosť písmen sa nerozlišuje.",
+    "invalid": "Zadajte platné názvy spustiteľných súborov bez ciest a zástupných znakov, najviac 128 v každom zozname.",
+    "reset": "Obnoviť predvolené pravidlá",
+    "empty": "Aktuálnym filtrom nevyhovuje žiadna položka.",
+    "clear": "Zobraziť všetko a vymazať filtre"
+  },
+  "identityPending": "Overuje sa identita procesu. Skúste to znova o chvíľu.",
+  "countersPending": "Získavajú sa údaje z počítadiel využitia prostriedkov tohto procesu.",
+  "refreshPending": "Údaje o procesoch sa aktualizujú. Zobrazuje sa posledná úspešne nameraná hodnota.",
+  "diskUnavailable": {
+    "pending": "Údaje o využití disku novým procesom sa zvyčajne zobrazia po ďalšom obnovení.",
+    "enable": "Ak chcete zobraziť údaje o využití disku jednotlivými procesmi, v nastaveniach povoľte službu so zvýšenými oprávneniami.",
+    "update": "Služba so zvýšenými oprávneniami nie je kompatibilná. Ak chcete zobraziť údaje o využití disku, aktualizujte ju v nastaveniach.",
+    "start": "Služba so zvýšenými oprávneniami je zastavená. Ak chcete zobraziť údaje o využití disku, spustite ju v nastaveniach.",
+    "service": "Nepodarilo sa získať údaje o využití disku. V nastaveniach skontrolujte službu so zvýšenými oprávneniami.",
+    "unavailable": "Údaje o využití disku týmto procesom nie sú k dispozícii.",
+    "requests": "Táto staršia verzia služby so zvýšenými oprávneniami neposkytuje údaje o čítaní z disku a zápise na disk. Ak ich chcete zobraziť, aktualizujte službu v nastaveniach."
+  },
+  "serviceHost": "Hostiteľ služby: {names}",
+  "webView": {
+    "host": "WebView2: {name}",
+    "role": {
+      "browser": "Proces prehliadača",
+      "renderer": "Proces vykresľovania",
+      "gpu": "Proces GPU",
+      "network": "Sieťová služba",
+      "storage": "Služba úložiska",
+      "audio": "Zvuková služba",
+      "utility": "Pomocný proces",
+      "crashpad": "Obslužný program pre zlyhania"
+    }
+  },
+  "total": {
+    "one": "{count} proces",
+    "few": "{count} procesy",
+    "many": "{count} procesu",
+    "other": "{count} procesov"
+  },
+  "totalHidden": {
+    "one": "{total} ({count} skrytý)",
+    "few": "{total} ({count} skryté)",
+    "many": "{total} (skrytých: {count})",
+    "other": "{total} ({count} skrytých)"
+  },
+  "filtered": "Zoznam je filtrovaný podľa vyhľadávania",
+  "orderHeld": "Zoraďovanie je pozastavené. Hodnoty sa naďalej aktualizujú. Ak chcete obnoviť zoraďovanie, presuňte ukazovateľ mimo zoznamu alebo zatvorte ponuku či dialógové okno.",
+  "groupIn": "{user} · {group}",
+  "groupPlace": "{index} / {total}",
+  "column": {
+    "name": {
+      "label": "Názov",
+      "title": "Názov aplikácie alebo popis súboru. Pod ním sa zobrazuje názov spustiteľného súboru."
+    },
+    "pid": {
+      "label": "PID",
+      "title": "ID procesu"
+    },
+    "cpu": {
+      "label": "CPU",
+      "title": "Podiel na celkovej kapacite procesora"
+    },
+    "mem": {
+      "label": "Pamäť",
+      "title": "Súkromná pracovná množina: fyzická pamäť, ktorú využíva iba tento proces"
+    },
+    "diskRead": {
+      "label": "Čítanie z disku",
+      "title": "Počet bajtov prečítaných z disku za sekundu bez sieťových I/O operácií a I/O operácií iných zariadení"
+    },
+    "diskWrite": {
+      "label": "Zápis na disk",
+      "title": "Počet bajtov zapísaných na disk za sekundu bez sieťových I/O operácií a I/O operácií iných zariadení"
+    },
+    "io": {
+      "label": "I/O",
+      "title": "Všetky čítania, zápisy a ostatné I/O operácie vrátane operácií so súbormi, sieťou a zariadeniami"
+    },
+    "gpu": {
+      "label": "GPU",
+      "title": "Podiel času, počas ktorého proces využíva svoj najvyťaženejší modul GPU"
+    },
+    "net": {
+      "label": "Sieť",
+      "title": "Počet odoslaných a prijatých bajtov za sekundu"
+    },
+    "threads": {
+      "label": "Vlákna",
+      "title": "Počet vlákien"
+    },
+    "handles": {
+      "label": "Popisovače",
+      "title": "Počet popisovačov"
+    },
+    "imageName": {
+      "label": "Názov obrazu",
+      "title": "Názov spustiteľného súboru."
+    },
+    "ppid": {
+      "label": "PID nadradeného procesu",
+      "title": "ID nadradeného procesu zaznamenané pri vytvorení procesu."
+    },
+    "path": {
+      "label": "Cesta k obrazu",
+      "title": "Úplná cesta k spustiteľnému súboru procesu."
+    },
+    "description": {
+      "label": "Popis",
+      "title": "Popis spustiteľného súboru alebo názov aplikácie v balíku."
+    },
+    "company": {
+      "label": "Spoločnosť",
+      "title": "Názov spoločnosti z údajov o verzii spustiteľného súboru."
+    },
+    "version": {
+      "label": "Verzia súboru",
+      "title": "Verzia súboru z údajov o verzii spustiteľného súboru."
+    },
+    "architecture": {
+      "label": "Architektúra",
+      "title": "Architektúra procesora, v ktorej proces beží."
+    },
+    "elevated": {
+      "label": "Zvýšené oprávnenia",
+      "title": "Či proces beží s oprávneniami správcu."
+    },
+    "commandLine": {
+      "label": "Príkazový riadok",
+      "title": "Úplný príkazový riadok použitý na spustenie procesu vrátane argumentov."
+    },
+    "sessionId": {
+      "label": "ID relácie",
+      "title": "Relácia systému Windows, v ktorej proces beží."
+    },
+    "createTime": {
+      "label": "Čas spustenia",
+      "title": "Čas vytvorenia procesu v miestnom časovom pásme."
+    },
+    "suspended": {
+      "label": "Pozastavený",
+      "title": "Všetky vlákna procesu čakajú v pozastavenom stave."
+    },
+    "efficiency": {
+      "label": "Režim efektivity",
+      "title": "Stav energetickej efektivity procesu podľa EcoQoS."
+    },
+    "power": {
+      "label": "Spotreba energie",
+      "title": "Odhad aktuálnej spotreby energie podľa aktivity CPU, GPU a disku."
+    },
+    "powerTrend": {
+      "label": "Trend spotreby energie",
+      "title": "Odhad priemernej spotreby energie približne za posledné dve minúty."
+    },
+    "cpuTime": {
+      "label": "Čas CPU",
+      "title": "Celkový čas CPU v používateľskom režime a v režime jadra."
+    },
+    "cpuUserTime": {
+      "label": "Čas CPU v používateľskom režime",
+      "title": "Celkový čas CPU strávený v používateľskom režime."
+    },
+    "cpuKernelTime": {
+      "label": "Čas CPU v režime jadra",
+      "title": "Celkový čas CPU strávený v režime jadra."
+    },
+    "basePriority": {
+      "label": "Základná priorita",
+      "title": "Zvyčajne sa zobrazuje trieda priority. Základné priority medzi triedami sa zobrazujú ako čísla."
+    },
+    "workingSet": {
+      "label": "Pracovná množina",
+      "title": "Rezidentná fyzická pamäť vrátane zdieľaných stránok."
+    },
+    "peakWorkingSet": {
+      "label": "Maximálna pracovná množina",
+      "title": "Najväčšia pracovná množina procesu od spustenia."
+    },
+    "commit": {
+      "label": "Veľkosť potvrdenej pamäte",
+      "title": "Súkromná potvrdená pamäť procesu."
+    },
+    "virtualSize": {
+      "label": "Virtuálny adresný priestor",
+      "title": "Vyhradené a potvrdené rozsahy adries jedného procesu. Stĺpec Veľkosť potvrdenej pamäte zobrazuje potvrdenú súkromnú pamäť."
+    },
+    "pageFaults": {
+      "label": "Chyby stránok",
+      "title": "Celkový počet chýb stránok vrátane mäkkých aj tvrdých chýb."
+    },
+    "memoryPriority": {
+      "label": "Priorita pamäte",
+      "title": "Určuje, ako skoro systém Windows pri nedostatku pamäte uvoľní stránky pamäte procesu. Stránky s nižšou prioritou uvoľní skôr."
+    },
+    "ioRead": {
+      "label": "Čítanie I/O",
+      "title": "Počet bajtov prečítaných za sekundu pri I/O operáciách so súbormi, sieťou a zariadeniami."
+    },
+    "ioWrite": {
+      "label": "Zápis I/O",
+      "title": "Počet bajtov zapísaných za sekundu pri I/O operáciách so súbormi, sieťou a zariadeniami."
+    },
+    "ioOther": {
+      "label": "Ostatné I/O",
+      "title": "Počet bajtov prenesených za sekundu pri ostatných I/O operáciách."
+    },
+    "ioReadTotal": {
+      "label": "Čítanie I/O celkom",
+      "title": "Celkový počet bajtov prečítaných pri I/O operáciách od spustenia procesu."
+    },
+    "ioWriteTotal": {
+      "label": "Zápis I/O celkom",
+      "title": "Celkový počet bajtov zapísaných pri I/O operáciách od spustenia procesu."
+    },
+    "ioOtherTotal": {
+      "label": "Ostatné I/O celkom",
+      "title": "Celkový počet bajtov prenesených pri ostatných I/O operáciách od spustenia procesu."
+    },
+    "ioPriority": {
+      "label": "Priorita I/O",
+      "title": "Odporúčaná priorita diskových a ostatných I/O požiadaviek procesu."
+    },
+    "netReceived": {
+      "label": "Príjem zo siete",
+      "title": "Objem údajov prijatých procesom zo siete za sekundu."
+    },
+    "netSent": {
+      "label": "Odosielanie do siete",
+      "title": "Objem údajov odoslaných procesom do siete za sekundu."
+    },
+    "gpuEngine": {
+      "label": "Modul GPU",
+      "title": "Najvyťaženejší modul GPU používaný procesom."
+    },
+    "gpuDedicated": {
+      "label": "Vyhradená pamäť GPU",
+      "title": "Aktuálna rezidentná časť vyhradenej pamäte GPU využívaná procesom."
+    },
+    "gpuShared": {
+      "label": "Zdieľaná pamäť GPU",
+      "title": "Aktuálna rezidentná časť zdieľanej pamäte GPU využívaná procesom."
+    },
+    "peakThreads": {
+      "label": "Max. počet vlákien",
+      "title": "Najvyšší počet súčasne bežiacich vlákien procesu od jeho spustenia."
+    },
+    "children": {
+      "label": "Podradené procesy",
+      "title": "Bežiace procesy, ktoré spustil tento proces."
+    },
+    "runtime": {
+      "label": "Čas behu",
+      "title": "Čas, ktorý uplynul od spustenia procesu."
+    },
+    "cpuKernel": {
+      "label": "CPU v režime jadra",
+      "title": "Podiel využitia CPU v režime jadra."
+    },
+    "cpuUser": {
+      "label": "CPU v používateľskom režime",
+      "title": "Podiel využitia CPU v používateľskom režime."
+    },
+    "contextSwitchRate": {
+      "label": "Prepnutia kontextu/s",
+      "title": "Počet prepnutí kontextu vlákien procesu za sekundu."
+    },
+    "contextSwitches": {
+      "label": "Prepnutia kontextu",
+      "title": "Celkový počet prepnutí kontextu aktuálnych vlákien procesu."
+    },
+    "sharedWs": {
+      "label": "Zdieľaná pracovná množina",
+      "title": "Časť pracovnej množiny, ktorú možno zdieľať s inými procesmi."
+    },
+    "peakCommit": {
+      "label": "Max. potvrdená pamäť",
+      "title": "Najväčší objem súkromnej potvrdenej pamäte procesu od spustenia."
+    },
+    "peakVirtualSize": {
+      "label": "Max. virtuálny adresný priestor",
+      "title": "Najväčší rozsah vyhradeného a potvrdeného adresného priestoru od spustenia."
+    },
+    "pagedPool": {
+      "label": "Stránkovaný fond",
+      "title": "Pamäť zo stránkovaného fondu jadra systému pridelená procesu."
+    },
+    "nonPagedPool": {
+      "label": "Nestránkovaný fond",
+      "title": "Pamäť z nestránkovaného fondu jadra systému pridelená procesu. Vždy zostáva vo fyzickej pamäti."
+    },
+    "pageFaultRate": {
+      "label": "Chyby stránok/s",
+      "title": "Počet chýb stránok za sekundu (mäkkých aj tvrdých)."
+    },
+    "hardFaults": {
+      "label": "Tvrdé chyby",
+      "title": "Celkový počet tvrdých chýb stránok vyriešených načítaním z disku."
+    },
+    "hardFaultRate": {
+      "label": "Tvrdé chyby/s",
+      "title": "Počet tvrdých chýb stránok za sekundu. Trvalo vysoké hodnoty zvyčajne naznačujú nedostatok fyzickej pamäte."
+    },
+    "diskReadOps": {
+      "label": "Čítania z disku/s",
+      "title": "Počet požiadaviek na čítanie z disku za sekundu bez sieťových I/O operácií a I/O operácií iných zariadení."
+    },
+    "diskWriteOps": {
+      "label": "Zápisy na disk/s",
+      "title": "Počet požiadaviek na zápis na disk za sekundu bez sieťových I/O operácií a I/O operácií iných zariadení."
+    },
+    "diskReadTotal": {
+      "label": "Čítanie z disku celkom",
+      "title": "Celkový počet bajtov prečítaných z disku od spustenia procesu."
+    },
+    "diskWriteTotal": {
+      "label": "Zápis na disk celkom",
+      "title": "Celkový počet bajtov zapísaných na disk od spustenia procesu."
+    },
+    "diskReadOpsTotal": {
+      "label": "Počet čítaní z disku",
+      "title": "Celkový počet požiadaviek na čítanie z disku od spustenia procesu."
+    },
+    "diskWriteOpsTotal": {
+      "label": "Počet zápisov na disk",
+      "title": "Celkový počet požiadaviek na zápis na disk od spustenia procesu."
+    },
+    "ioReadOps": {
+      "label": "Čítania I/O za s",
+      "title": "Počet I/O operácií čítania za sekundu vrátane operácií so súbormi, sieťou a zariadeniami."
+    },
+    "ioWriteOps": {
+      "label": "Zápisy I/O za s",
+      "title": "Počet I/O operácií zápisu za sekundu vrátane operácií so súbormi, sieťou a zariadeniami."
+    },
+    "ioOtherOps": {
+      "label": "Ostatné I/O operácie/s",
+      "title": "Počet I/O operácií za sekundu okrem čítania a zápisu, napríklad požiadaviek na ovládanie zariadení."
+    },
+    "ioReadOpsTotal": {
+      "label": "Počet čítaní I/O",
+      "title": "Celkový počet I/O operácií čítania od spustenia procesu."
+    },
+    "ioWriteOpsTotal": {
+      "label": "Počet zápisov I/O",
+      "title": "Celkový počet I/O operácií zápisu od spustenia procesu."
+    },
+    "ioOtherOpsTotal": {
+      "label": "Počet ostatných I/O operácií",
+      "title": "Celkový počet ostatných I/O operácií od spustenia procesu."
+    },
+    "type": {
+      "label": "Typ",
+      "title": "Kategória podľa Správcu úloh: aplikácia, proces na pozadí alebo proces systému Windows."
+    }
+  },
+  "noMatch": "Výrazu „{query}“ nezodpovedá žiadny proces",
+  "efficiencyCount": {
+    "one": "{count} proces v režime efektivity",
+    "few": "{count} procesy v režime efektivity",
+    "many": "{count} procesu v režime efektivity",
+    "other": "{count} procesov v režime efektivity"
+  },
+  "suspended": "Pozastavený",
+  "netRates": "Odosielanie: {sent}, prijímanie: {received}",
+  "section": {
+    "apps": "Aplikácie",
+    "background": "Procesy na pozadí",
+    "windows": "Procesy systému Windows"
+  },
+  "user": {
+    "system": "Systém",
+    "disconnected": "Odpojené",
+    "manage": "Spravovať používateľské kontá",
+    "manageFailed": "V Ovládacom paneli sa nepodarilo otvoriť položku Používateľské kontá.",
+    "signOut": {
+      "action": "Odhlásiť",
+      "title": "Odhlásiť používateľa {name}?",
+      "body": "Všetky programy spustené týmto používateľom sa zatvoria. Neuložené údaje sa môžu stratiť.",
+      "bodyCurrent": "Všetky programy spustené v aktuálnom konte vrátane aplikácie Argus sa zatvoria. Neuložené údaje sa môžu stratiť.",
+      "needsAdmin": "Vyžadujú sa oprávnenia správcu",
+      "done": "Používateľ {name} bol odhlásený",
+      "denied": "Používateľa {name} sa nepodarilo odhlásiť. Prístup bol odmietnutý. Spustite Argus ako správca a skúste to znova.",
+      "gone": "Používateľ {name} už nie je prihlásený.",
+      "failed": "Používateľa {name} sa nepodarilo odhlásiť: {error}"
+    }
+  },
+  "sectionSearching": "Pri vyhľadávaní sa zobrazujú všetky zhody. Ak chcete zbaliť skupiny, vymažte vyhľadávaný výraz.",
+  "servicesSummary": "{names} a ďalšie (počet služieb: {count})",
+  "pidExited": "Proces s PID {pid} už skončil.",
+  "priority": {
+    "realtime": "Reálny čas",
+    "high": "Vysoká",
+    "aboveNormal": "Nadnormálna",
+    "normal": "Normálna",
+    "belowNormal": "Podnormálna",
+    "idle": "Nízka"
+  },
+  "ioPriority": {
+    "veryLow": "Veľmi nízka",
+    "low": "Nízka",
+    "normal": "Normálna",
+    "high": "Vysoká",
+    "critical": "Kritická"
+  },
+  "memoryPriority": {
+    "veryLow": "Veľmi nízka",
+    "low": "Nízka",
+    "medium": "Stredná",
+    "belowNormal": "Podnormálna",
+    "normal": "Normálna"
+  },
+  "cpuSets": {
+    "all": "Všetky jadrá",
+    "performance": "Len jadrá P",
+    "efficient": "Len jadrá E",
+    "custom": "Vlastné"
+  },
+  "power": {
+    "veryLow": "Veľmi nízka",
+    "low": "Nízka",
+    "moderate": "Stredná",
+    "high": "Vysoká",
+    "veryHigh": "Veľmi vysoká"
+  },
+  "menu": {
+    "endAll": {
+      "one": "Ukončiť {count} proces",
+      "few": "Ukončiť všetky {count} procesy",
+      "many": "Ukončiť {count} procesu",
+      "other": "Ukončiť všetkých {count} procesov"
+    },
+    "setPriority": "Nastaviť prioritu",
+    "priorityAndCores": "Priorita a jadrá",
+    "ioPriority": "Priorita I/O",
+    "memoryPriority": "Priorita pamäte",
+    "cpuSets": "Jadrá CPU",
+    "suspend": "Pozastaviť proces",
+    "resume": "Obnoviť proces",
+    "advanced": "Rozšírené",
+    "addRule": "Pridať pravidlo",
+    "debug": "Ladiť",
+    "createDump": "Vytvoriť súbor výpisu pamäte",
+    "dumpCredentials": "Obsahuje prihlasovacie údaje",
+    "copyPid": "Kopírovať PID",
+    "copyPidWhat": "PID",
+    "copyColumn": "Kopírovať „{column}“",
+    "columnWhat": "„{column}“",
+    "details": "Podrobnosti"
+  },
+  "tree": {
+    "expandAll": "Rozbaliť všetko",
+    "collapseAll": "Zbaliť všetko"
+  },
+  "vitals": {
+    "open": "Zobraziť {device} na stránke Výkon",
+    "diskActive": "Aktivita {value} %",
+    "netTitle": "P: prijaté, O: odoslané",
+    "netRates": "P: {received} O: {sent}"
+  },
+  "memoryScope": {
+    "vital": "Využitie fyzickej pamäte v celom systéme je rozdiel medzi celkovou a dostupnou pamäťou. Zahŕňa používanú aj upravenú pamäť.",
+    "header": "Percento vyjadruje využitie fyzickej pamäte v celom systéme. V riadkoch sa zobrazujú súkromné pracovné množiny, pri skupinách ich súčet.",
+    "section": "Súčet súkromných pracovných množín v tejto kategórii. Zdieľaná a systémová pamäť sa počítajú osobitne."
+  },
+  "columns": {
+    "choose": "Vybrať stĺpce",
+    "autoWidth": "Automatická šírka",
+    "fullWidth": "Celá šírka",
+    "fitWidth": "Automaticky prispôsobiť tento stĺpec",
+    "edgeHint": "Potiahnutím zmeníte šírku, dvojitým kliknutím ju automaticky prispôsobíte",
+    "yes": "Áno",
+    "no": "Nie",
+    "reset": "Obnoviť predvolené stĺpce",
+    "apply": "OK",
+    "chooseMore": "Vybrať stĺpce…",
+    "sortAscending": "Zoradiť vzostupne",
+    "sortDescending": "Zoradiť zostupne",
+    "hide": "Skryť stĺpec {name}",
+    "description": "Poradie stĺpcov zmeníte potiahnutím položiek v zozname vpravo alebo potiahnutím hlavičiek stĺpcov.",
+    "networkUnavailable": "Vybrané sieťové stĺpce sa zobrazia, keď budú k dispozícii údaje o sieťovej prevádzke.",
+    "networkSlotsFull": "Systém Windows už nemá voľné relácie na sledovanie udalostí, preto teraz nemožno merať sieťovú prevádzku jednotlivých procesov. Argus to automaticky skúsi znova. Miesta zaberajú aj relácie, ktoré po sebe zanechali iné programy. Uvoľníte ich reštartovaním počítača.",
+    "gpuUnavailable": "Nenašiel sa žiadny GPU. Vybrané stĺpce GPU sú skryté.",
+    "category": {
+      "general": "Všeobecné",
+      "cpu": "CPU",
+      "memory": "Pamäť",
+      "io": "Disk a I/O",
+      "network": "Sieť",
+      "gpu": "GPU",
+      "all": "Všetky"
+    },
+    "order": "Poradie stĺpcov",
+    "moveUp": "Posunúť nahor",
+    "moveDown": "Posunúť nadol",
+    "remove": "Odstrániť",
+    "search": "Hľadať v názvoch a popisoch stĺpcov",
+    "selectAll": "Vybrať všetko",
+    "clear": "Vymazať",
+    "noMatch": "Žiadne zodpovedajúce stĺpce",
+    "fixed": "Pevné",
+    "selectionSummary": "Vybraté: {count}",
+    "virtualAliases": "virtuálna pamäť virtuálne bajty adresa rezervácia vyhradenie"
+  },
+  "basePriorityBetween": "Základná priorita nastavená systémom Windows medzi úrovňami {below} a {above}.",
+  "basePriorityCustom": "Základná priorita, ktorú pre tento proces nastavil systém Windows.",
+  "leak": {
+    "kind": {
+      "handles": "Únik popisovačov",
+      "children": "Hromadenie podradených procesov",
+      "orphans": "Zvyšný proces"
+    },
+    "mark": {
+      "one": "{count} možný únik prostriedkov",
+      "few": "{count} možné úniky prostriedkov",
+      "many": "{count} možného úniku prostriedkov",
+      "other": "{count} možných únikov prostriedkov"
+    },
+    "handlesExtreme": "Počet popisovačov ({handles}) je oveľa vyšší, než je pri procesoch bežné",
+    "handlesExtremeGrowing": "Proces má oveľa viac popisovačov ako bežné procesy ({handles}). Za {span} ich pribudlo ďalších {growth}",
+    "handlesGrowing": "Počet popisovačov nepretržite rástol počas obdobia {span}. Zvýšil sa o {growth} na {handles}",
+    "childrenGrowing": "Za {span} proces spustil ďalšie podradené procesy ({growth}), ktoré dosiaľ neskončili. Aktuálny počet bežiacich podradených procesov: {children}",
+    "orphansIdle": "Procesy {name} (počet: {instances}) zostali spustené po skončení nadradeného procesu a už najmenej {span} nevyužili žiadny čas procesora",
+    "brief": {
+      "handles": "Počet popisovačov: {handles}",
+      "children": "Počet podradených procesov: {children}",
+      "orphans": "Počet zvyšných inštancií: {instances}"
+    },
+    "title": {
+      "handles": "Možný únik popisovačov",
+      "children": "Podradené procesy sa naďalej hromadia",
+      "orphans": "Zvyšné procesy"
+    },
+    "advice": {
+      "handles": "Ukončením alebo reštartovaním procesu tieto popisovače uvoľníte. Ak sa problém opakuje, aktualizujte alebo odinštalujte softvér, ku ktorému proces patrí.",
+      "children": "Rozbaľte proces a zobrazte jeho podradené procesy. Ukončite tie, ktoré už nepotrebujete. Ak sa problém opakuje, aktualizujte alebo odinštalujte softvér, ku ktorému proces patrí.",
+      "orphans": "Tieto procesy zvyčajne zostávajú spustené po zatvorení terminálov alebo nástrojov. Keď sa uistíte, že ich už nepotrebujete, ukončite ich."
+    },
+    "trend": {
+      "handles": "Popisovače · za posledných {span}",
+      "children": "Podradené procesy · za posledných {span}"
+    },
+    "ignore": "Ignorovať tento program",
+    "ignored": "Argus vás nebude upozorňovať na úniky prostriedkov v programe {name}. Upozornenia môžete znova zapnúť v nastaveniach.",
+    "undo": "Späť",
+    "settings": "Nastavenia upozornení na úniky"
+  },
+  "selection": {
+    "end": {
+      "one": "Ukončiť {count} vybratý proces",
+      "few": "Ukončiť {count} vybraté procesy",
+      "many": "Ukončiť {count} vybratého procesu",
+      "other": "Ukončiť {count} vybratých procesov"
+    },
+    "names": {
+      "one": "{names} ({count} položka)",
+      "few": "{names} a ďalšie, celkom {count} položky",
+      "many": "{names} a ďalšie, celkom {count} položky",
+      "other": "{names} a ďalšie, celkom {count} položiek"
+    },
+    "count": {
+      "one": "Vybratá {count} položka",
+      "few": "Vybraté {count} položky",
+      "many": "Vybraté {count} položky",
+      "other": "Vybratých {count} položiek"
+    },
+    "items": "Vybraté položky ({count})",
+    "only": "Vybrať iba túto položku"
+  },
+  "window": {
+    "label": "Okno",
+    "bringToFront": "Preniesť do popredia",
+    "restore": "Obnoviť",
+    "minimize": "Minimalizovať",
+    "maximize": "Maximalizovať",
+    "close": "Zavrieť okno",
+    "copyTitle": "Kopírovať názov okna"
+  },
+  "type": {
+    "apps": "Aplikácia",
+    "background": "Proces na pozadí",
+    "windows": "Proces systému Windows"
+  },
+  "appMark": {
+    "windows": {
+      "one": "Aplikácia: {count} okno na paneli úloh",
+      "few": "Aplikácia: {count} okná na paneli úloh",
+      "many": "Aplikácia: {count} okna na paneli úloh",
+      "other": "Aplikácia: {count} okien na paneli úloh"
+    },
+    "suspended": "Aplikácia: pozastavená systémom Windows"
+  },
+  "featured": {
+    "title": "Obľúbené procesy",
+    "description": "Postupne pridajte programy, ktoré chcete mať na očiach. Proces sa zaradí medzi obľúbené, ak názov jeho súboru obsahuje zadaný text bez ohľadu na veľkosť písmen. Výrazu argus zodpovedá argus.exe aj argus-helper.exe.",
+    "entryHint": "Názov súboru alebo jeho časť. Výrazy oddeľte znakom | (argus|code.exe)",
+    "addEntry": "Pridať",
+    "removeEntry": "Odstrániť „{name}“",
+    "emptyList": "Zatiaľ žiadne obľúbené procesy",
+    "notRunning": "Nie je spustený",
+    "duplicate": "Táto položka už je v zozname.",
+    "full": "Medzi obľúbené môžete pridať najviac 100 položiek.",
+    "done": "Hotovo",
+    "showOnly": "Zobraziť iba obľúbené procesy",
+    "showAll": "Zobraziť všetky procesy",
+    "manage": "Obľúbené procesy…",
+    "manageHint": "Obľúbené procesy môžete spravovať v ponuke Ďalšie akcie.",
+    "addProcess": "Pridať medzi obľúbené",
+    "removeProcess": "Odstrániť z obľúbených",
+    "none": "Žiadny z obľúbených procesov nie je spustený."
+  },
+  "subprocess": {
+    "more": "{title} (+{count})",
+    "role": {
+      "extension": "Proces rozšírenia",
+      "media": "Služba médií",
+      "plugin": "Proces doplnku"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "updated": "Argus sa aktualizoval na verziu {version}.",
+  "whatsNew": "Novinky",
+  "readyToast": "Argus {version} je pripravený na inštaláciu",
+  "availableToast": "K dispozícii je Argus {version}",
+  "view": "Zobraziť",
+  "openDialog": "Zobraziť novinky",
+  "button": {
+    "title": "Argus {version} je pripravený. Kliknutím zobrazíte novinky a môžete ho nainštalovať",
+    "availableTitle": "K dispozícii je Argus {version}. Kliknutím zobrazíte novinky",
+    "downloadingTitle": "Sťahuje sa Argus {version}. Po stiahnutí ho môžete nainštalovať. Kliknutím zobrazíte novinky"
+  },
+  "badge": {
+    "ready": "Nainštalovať {version}",
+    "available": "Nová verzia {version}"
+  },
+  "menu": {
+    "view": "Zobraziť novinky",
+    "dismiss": "Nepripomínať túto verziu"
+  },
+  "dialog": {
+    "ready": "Argus {version} je pripravený",
+    "available": "K dispozícii je Argus {version}",
+    "downloading": "Sťahuje sa Argus {version}",
+    "installing": "Spúšťa sa inštalátor",
+    "installed": "Novinky v aplikácii Argus {version}",
+    "current": "Aktuálna verzia",
+    "previous": "Pred aktualizáciou",
+    "next": "Nová verzia",
+    "stable": "Stabilná",
+    "beta": "Beta",
+    "released": "Vydané {date}",
+    "verified": "Podpis overený",
+    "source": "Zdroj: {source}",
+    "progress": "Stiahnuté: {received} z {total}",
+    "changes": {
+      "one": "{count} zmena",
+      "few": "{count} zmeny",
+      "many": "{count} zmeny",
+      "other": "{count} zmien"
+    },
+    "expandAll": "Rozbaliť všetko",
+    "collapseAll": "Zbaliť všetko",
+    "earlier": "Poznámky k starším vydaniam nájdete na GitHube.",
+    "empty": "Nie sú tu žiadne poznámky k vydaniu. Pozrite si vydania na GitHube.",
+    "language": "Niektoré z týchto poznámok k vydaniu sú k dispozícii iba v čínštine.",
+    "hint": "Inštalácia vyžaduje oprávnenia správcu. Argus sa na chvíľu zatvorí a po dokončení inštalácie sa znova otvorí na tej istej stránke.",
+    "portable": "Prenosná verzia sa neaktualizuje automaticky. Novú verziu si stiahnite zo stránky vydania.",
+    "github": "Zobraziť na GitHube",
+    "install": "Reštartovať a aktualizovať",
+    "starting": "Spúšťa sa…",
+    "download": "Stiahnuť",
+    "later": "Neskôr",
+    "close": "Zavrieť"
+  },
+  "service": {
+    "title": "Aktualizovať službu so zvýšenými oprávneniami?",
+    "body": "Verzia služby so zvýšenými oprávneniami {serviceVersion} nezodpovedá verzii aplikácie Argus {version}. Niektoré funkcie nemusia fungovať. Aktualizácia vyžaduje oprávnenia správcu.",
+    "bodyOlder": "Služba so zvýšenými oprávneniami je staršia a nekompatibilná s aplikáciou Argus {version}. Akcie a údaje vyžadujúce túto službu budú dostupné až po jej aktualizácii. Aktualizácia vyžaduje oprávnenia správcu.",
+    "confirm": "Aktualizovať službu"
+  },
+  "notification": {
+    "ready": "Aktualizácia je stiahnutá a jej podpis je overený. Kliknutím zobrazíte novinky a môžete ju nainštalovať.",
+    "available": "Prenosnú verziu aktualizujete stiahnutím novej verzie zo stránky vydania. Kliknutím zobrazíte novinky."
+  }
+}

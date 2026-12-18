@@ -1,0 +1,73 @@
+{
+  "title": "Spustiť novú úlohu",
+  "description": "Otvorte aplikáciu, priečinok alebo dokument. Môžete zadať aj argumenty spustenia.",
+  "command": "Otvoriť",
+  "placeholder": "explorer.exe alebo cesta k aplikácii",
+  "browse": "Prehľadávať…",
+  "administrator": "Spustiť ako správca",
+  "administratorHint": "Pred spustením sa vyžaduje povolenie v systéme Windows.",
+  "run": "Spustiť",
+  "running": "Spúšťa sa…",
+  "waiting": "Čaká sa, kým Windows dokončí spúšťanie úlohy alebo požiada o povolenie.",
+  "started": "Nová úloha bola odoslaná na spustenie.",
+  "code": "Kód chyby: {code}",
+  "explorer": {
+    "title": "Reštartovať Prieskumníka systému Windows",
+    "restart": "Reštartovať",
+    "confirm": "Pracovná plocha a panel úloh na chvíľu zmiznú. Reštartovanie môže ovplyvniť okná Prieskumníka a prebiehajúce operácie so súbormi.",
+    "restarting": "Reštartuje sa Prieskumník systému Windows…",
+    "done": "Prieskumník systému Windows sa reštartoval. Pracovná plocha a panel úloh sú pripravené.",
+    "recover": "Spustiť Prieskumníka systému Windows",
+    "errorCode": "{error} ({code})",
+    "error": {
+      "stale": "Prieskumník systému Windows sa ukončil alebo zmenil. Obnovte zoznam a skúste to znova.",
+      "unsupported": "Táto inštancia Prieskumníka nepodporuje bezpečné reštartovanie. Nezatvorila sa.",
+      "permission": "Nepodarilo sa získať prístup k Prieskumníkovi aktuálnej pracovnej plochy. Prieskumník sa nezatvoril.",
+      "prepare": "Prostredie na reštartovanie Prieskumníka sa nepodarilo pripraviť. Prieskumník sa nezatvoril.",
+      "shutdown": "Reštartovanie Prieskumníka systému Windows sa nedokončilo. Skúste to znova o chvíľu.",
+      "restore": "Prieskumník systému Windows sa neobnovil. Ak ho chcete znova otvoriť, vyberte položku Spustiť Prieskumníka systému Windows.",
+      "busy": "Prieskumník systému Windows sa už reštartuje. Skúste to znova o chvíľu."
+    }
+  },
+  "error": {
+    "invalid": "Zadajte platný názov aplikácie, cestu alebo príkaz s dĺžkou najviac 8192 znakov.",
+    "emptyUser": "Zadajte platné meno cieľového používateľa (napríklad DOMAIN\\User alebo názov lokálneho konta).",
+    "cancelled": "Žiadosť o povolenie v systéme Windows bola zrušená. Úloha sa nespustila.",
+    "notFound": "Aplikácia alebo cesta sa nenašla. Skontrolujte zadané údaje alebo vyberte položku Prehľadávať.",
+    "accessDenied": "Windows odmietol spustenie. Skontrolujte prístupové povolenia.",
+    "logonFailed": "Meno používateľa alebo heslo je nesprávne alebo sa pomocou tohto konta nemožno interaktívne prihlásiť.",
+    "identityUnavailable": "Pre vybratú systémovú identitu sa nepodarilo získať token. Skontrolujte, či príslušná služba systému Windows nie je zakázaná.",
+    "standardUnavailable": "Prostredie na spustenie so štandardnými oprávneniami sa nepodarilo pripraviť.",
+    "elevationRequired": "Táto aplikácia vyžaduje oprávnenia správcu. Vyberte položku Spustiť ako správca a skúste to znova.",
+    "noAssociation": "K tejto položke nie je priradená žiadna aplikácia.",
+    "busy": "Stále sa spracúva iná požiadavka na spustenie. Skúste to znova o chvíľu.",
+    "os": "Windows nemohol spustiť túto úlohu."
+  },
+  "identity": {
+    "label": "Spustiť ako",
+    "standard": "Aktuálny používateľ (štandardné oprávnenia)",
+    "administrator": "Aktuálny používateľ (správca)",
+    "otherUser": "Iný používateľ…",
+    "system": "SYSTEM",
+    "trustedInstaller": "TrustedInstaller"
+  },
+  "allPrivileges": "Povoliť všetky oprávnenia",
+  "allPrivilegesHint": "Povolí všetky oprávnenia dostupné v cieľovom tokene (ladenie, zálohovanie, obnovenie, prevzatie vlastníctva a ďalšie).",
+  "otherUser": {
+    "user": "Meno používateľa",
+    "userPlaceholder": "DOMAIN\\User alebo lokálne konto",
+    "pickSession": "Vybrať prihlásené konto",
+    "password": "Heslo",
+    "passwordPlaceholder": "Heslo konta (ak konto nemá heslo, nechajte prázdne)",
+    "showPassword": "Zobraziť heslo",
+    "hidePassword": "Skryť heslo",
+    "elevatedHint": "Spustí úlohu s tokenom správcu cieľového konta. Ak má Argus štandardné oprávnenia, najskôr požiada Windows o povolenie."
+  },
+  "danger": {
+    "hint": "Táto identita môže meniť chránené systémové súbory a databázu Registry.",
+    "title": "Upozornenie na vysoké oprávnenia",
+    "intro": "Úloha sa spustí s vybratou identitou a oprávneniami a bude môcť meniť chránené systémové súbory a databázu Registry. Chyby môžu poškodiť Windows alebo spôsobiť stratu údajov. Skôr než budete pokračovať, skontrolujte príkaz a argumenty uvedené nižšie.",
+    "identityWithPrivileges": "{identity} · Všetky oprávnenia",
+    "confirm": "Napriek tomu spustiť"
+  }
+}

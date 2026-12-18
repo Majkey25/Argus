@@ -1,0 +1,89 @@
+{
+  "state": {
+    "running": "Spustená",
+    "stopped": "Zastavená",
+    "startPending": "Spúšťa sa",
+    "stopPending": "Zastavuje sa",
+    "paused": "Pozastavená",
+    "pausePending": "Pozastavuje sa",
+    "continuePending": "Obnovuje sa"
+  },
+  "startType": {
+    "auto": "Automaticky",
+    "autoDelayed": "Automaticky (oneskorené spustenie)",
+    "manual": "Manuálne",
+    "disabled": "Zakázané",
+    "boot": "Pri zavádzaní",
+    "system": "Systémové",
+    "pending": "Po reštartovaní: {type}"
+  },
+  "filter": {
+    "all": "Všetky",
+    "running": "Spustené",
+    "stopped": "Zastavené"
+  },
+  "search": "Hľadať podľa názvu, popisu alebo PID",
+  "control": {
+    "start": "Spustiť službu",
+    "stop": "Zastaviť službu",
+    "restart": "Reštartovať službu",
+    "openConsoleTitle": "Otvoriť konzolu Služby systému Windows"
+  },
+  "menu": {
+    "startType": "Typ spustenia: {type}",
+    "copyName": "Kopírovať názov služby"
+  },
+  "delete": {
+    "title": "Odstrániť službu {name}?",
+    "body": "Služba {service} aj jej nastavenia sa odstránia. Túto akciu nemožno vrátiť späť. Programové súbory služby sa zachovajú.",
+    "running": "Služba sa ešte nezastavila. Windows ju odstráni hneď po zastavení.",
+    "system": "Spustiteľný súbor služby sa nachádza v priečinku Windows. Odstránenie služby môže vyradiť systémové funkcie alebo zabrániť spusteniu systému Windows.",
+    "done": "Služba {name} bola odstránená.",
+    "pending": "Služba {name} je označená na odstránenie. Windows ju odstráni, keď sa zastaví a nebude ju používať žiadny iný program.",
+    "error": {
+      "accessDenied": "Prístup bol odmietnutý. Službu {name} sa nepodarilo odstrániť. V časti Nastavenia zapnite službu so zvýšenými oprávneniami alebo spustite Argus ako správca.",
+      "notFound": "Služba {name} sa nenašla.",
+      "refused": "Službu {name} nemožno odstrániť.",
+      "serviceOutdated": "Prístup bol odmietnutý. Službu {name} sa nepodarilo odstrániť. Verzia služby so zvýšenými oprávneniami nie je kompatibilná. Aktualizujte službu a skúste to znova.",
+      "generic": "Službu {name} sa nepodarilo odstrániť: {error}",
+      "accessDeniedPrivileged": "Windows odmietol žiadosť o odstránenie služby „{name}“. Túto službu môže chrániť Windows alebo bezpečnostný softvér."
+    }
+  },
+  "copied": {
+    "name": "názov služby"
+  },
+  "column": {
+    "display": "Služba",
+    "startType": "Typ spustenia",
+    "description": "Popis"
+  },
+  "loading": "Načítavajú sa služby…",
+  "noMatch": "Žiadne zodpovedajúce služby",
+  "clearFilter": "Vymazať filtre",
+  "summary": "Spustené: {running} z {total}",
+  "manageHint": "Na správu väčšiny služieb sa vyžaduje služba so zvýšenými oprávneniami alebo oprávnenia správcu.",
+  "packaged": {
+    "title": "Zmeniť typ spustenia v databáze Registry?",
+    "body": "Windows odmietol zmenu typu spustenia služby „{name}“, ktorá je súčasťou balíka aplikácie. Argus môže uložiť hodnotu „{type}“ do kľúča služby v databáze Registry.\n\nV zozname služieb uvidíte, kedy je potrebné reštartovať Windows. Aktualizácia aplikácie môže obnoviť predchádzajúci typ spustenia.",
+    "confirm": "Zapísať do databázy Registry",
+    "done": "Typ spustenia sa zapísal do databázy Registry."
+  },
+  "error": {
+    "accessDenied": "Prístup k službe „{name}“ bol odmietnutý. V časti Nastavenia zapnite službu so zvýšenými oprávneniami alebo spustite Argus ako správca.",
+    "notFound": "Služba {name} sa nenašla.",
+    "refused": "Argus nemôže zmeniť službu {name}.",
+    "serviceOutdated": "Službu {name} sa nepodarilo zmeniť, pretože prístup bol odmietnutý. Verzia služby so zvýšenými oprávneniami nie je kompatibilná. Aktualizujte službu a skúste to znova.",
+    "accessDeniedPrivileged": "Windows odmietol zmenu služby „{name}“. Túto službu môže chrániť Windows alebo bezpečnostný softvér."
+  },
+  "failed": {
+    "start": "Službu {name} sa nepodarilo spustiť: {error}",
+    "stop": "Službu {name} sa nepodarilo zastaviť: {error}",
+    "restart": "Službu {name} sa nepodarilo reštartovať: {error}",
+    "startType": "Typ spustenia služby {name} sa nepodarilo zmeniť: {error}"
+  },
+  "cause": {
+    "notFound": "Služba sa nenašla.",
+    "refused": "Argus nepovoľuje túto operáciu s danou službou.",
+    "accessDeniedPrivileged": "Windows odmietol operáciu. Túto službu môže chrániť Windows alebo bezpečnostný softvér."
+  }
+}

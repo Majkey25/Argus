@@ -1,0 +1,317 @@
+{
+  "endAll": "Ukončiť všetky",
+  "end": {
+    "title": "Ukončiť proces {name}?",
+    "body": "PID {pid}. Neuložené údaje sa stratia.",
+    "done": "Proces {name} sa ukončil.",
+    "failed": "Proces {name} sa nepodarilo ukončiť. {error}",
+    "error": {
+      "critical": "Ide o kritický systémový proces. Jeho ukončenie by spôsobilo zlyhanie systému Windows, preto bola akcia zablokovaná.",
+      "criticalityUnknown": "Argus nemohol overiť, či ide o kritický systémový proces, preto bola akcia zablokovaná."
+    }
+  },
+  "endGroup": {
+    "body": {
+      "one": "Ukončí sa {count} proces s názvom {name}. Neuložené údaje sa stratia.",
+      "few": "Ukončia sa všetky {count} procesy s názvom {name}. Neuložené údaje sa stratia.",
+      "many": "Ukončí sa všetkých {count} procesu s názvom {name}. Neuložené údaje sa stratia.",
+      "other": "Ukončí sa všetkých {count} procesov s názvom {name}. Neuložené údaje sa stratia."
+    },
+    "done": {
+      "one": "Ukončil sa {count} proces s názvom {name}.",
+      "few": "Ukončili sa {count} procesy s názvom {name}.",
+      "many": "Ukončilo sa {count} procesu s názvom {name}.",
+      "other": "Ukončilo sa {count} procesov s názvom {name}."
+    },
+    "partial": "{error} (neukončené procesy: {count})"
+  },
+  "endTree": {
+    "title": "Ukončiť strom procesu {name}?",
+    "body": {
+      "one": "Ukončí sa proces s PID {pid} a jeho {count} podradený proces. Neuložené údaje sa stratia.",
+      "few": "Ukončí sa proces s PID {pid} a jeho {count} podradené procesy. Neuložené údaje sa stratia.",
+      "many": "Ukončí sa proces s PID {pid} a jeho {count} podradeného procesu. Neuložené údaje sa stratia.",
+      "other": "Ukončí sa proces s PID {pid} a jeho {count} podradených procesov. Neuložené údaje sa stratia."
+    },
+    "bodyAlone": "Proces s PID {pid} nemá žiadne podradené procesy. Ukončí sa iba tento proces.",
+    "done": {
+      "one": "Ukončil sa {count} proces.",
+      "few": "Ukončili sa {count} procesy.",
+      "many": "Ukončilo sa {count} procesu.",
+      "other": "Ukončilo sa {count} procesov."
+    },
+    "partial": {
+      "one": "Ukončil sa {count} proces. Nepodarilo sa ukončiť: {failed} (prístup odmietnutý alebo proces už skončil).",
+      "few": "Ukončili sa {count} procesy. Nepodarilo sa ukončiť: {failed} (prístup odmietnutý alebo proces už skončil).",
+      "many": "Ukončilo sa {count} procesu. Nepodarilo sa ukončiť: {failed} (prístup odmietnutý alebo proces už skončil).",
+      "other": "Ukončilo sa {count} procesov. Nepodarilo sa ukončiť: {failed} (prístup odmietnutý alebo proces už skončil)."
+    },
+    "unchecked": "Ukončené procesy: {count}. Neukončené procesy: {failed}. Z toho sa pri {unchecked} nepodarilo overiť, či ide o kritické procesy.",
+    "failed": "Strom procesu {name} sa nepodarilo ukončiť. {error}"
+  },
+  "priority": {
+    "confirmTitle": "Nastaviť pre proces {name} prioritu Reálny čas?",
+    "confirmBody": "Procesy s prioritou Reálny čas majú prednosť pred systémovými úlohami. Ak niektorý z nich využije všetok čas procesora, myš a klávesnica môžu prestať reagovať.",
+    "confirm": "Nastaviť na Reálny čas",
+    "failed": "Prioritu procesu {name} sa nepodarilo zmeniť. {error}",
+    "downgraded": "Priorita Reálny čas vyžaduje oprávnenia správcu, preto sa nastavila priorita Vysoká.",
+    "partial": {
+      "one": "Priorita sa zmenila pre {count} proces. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+      "few": "Priorita sa zmenila pre {count} procesy. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+      "many": "Priorita sa zmenila pre {count} procesu. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+      "other": "Priorita sa zmenila pre {count} procesov. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil)."
+    },
+    "done": "Priorita procesu {name} sa nastavila na „{priority}“."
+  },
+  "ioPriority": {
+    "failed": "Prioritu I/O procesu {name} sa nepodarilo zmeniť. {error}",
+    "partial": {
+      "one": "Priorita I/O bola zmenená pre {count} proces. Neúspešné zmeny: {failed}. {error}",
+      "few": "Priorita I/O bola zmenená pre {count} procesy. Neúspešné zmeny: {failed}. {error}",
+      "many": "Priorita I/O bola zmenená pre {count} procesu. Neúspešné zmeny: {failed}. {error}",
+      "other": "Priorita I/O bola zmenená pre {count} procesov. Neúspešné zmeny: {failed}. {error}"
+    },
+    "done": "Priorita I/O procesu {name} sa nastavila na „{priority}“."
+  },
+  "memoryPriority": {
+    "failed": "Prioritu pamäte procesu {name} sa nepodarilo zmeniť. {error}",
+    "partial": {
+      "one": "Priorita pamäte bola zmenená pre {count} proces. Neúspešné zmeny: {failed}. {error}",
+      "few": "Priorita pamäte bola zmenená pre {count} procesy. Neúspešné zmeny: {failed}. {error}",
+      "many": "Priorita pamäte bola zmenená pre {count} procesu. Neúspešné zmeny: {failed}. {error}",
+      "other": "Priorita pamäte bola zmenená pre {count} procesov. Neúspešné zmeny: {failed}. {error}"
+    },
+    "done": "Priorita pamäte procesu {name} sa nastavila na „{priority}“."
+  },
+  "cpuSets": {
+    "failed": "Jadrá, na ktorých beží proces {name}, sa nepodarilo zmeniť. {error}",
+    "partial": {
+      "one": "Jadrá sa zmenili pre {count} proces. Neúspešné zmeny: {failed}. {error}",
+      "few": "Jadrá sa zmenili pre {count} procesy. Neúspešné zmeny: {failed}. {error}",
+      "many": "Jadrá sa zmenili pre {count} procesu. Neúspešné zmeny: {failed}. {error}",
+      "other": "Jadrá sa zmenili pre {count} procesov. Neúspešné zmeny: {failed}. {error}"
+    },
+    "done": "Predvolené jadrá procesu {name} sa nastavili na „{priority}“."
+  },
+  "efficiency": {
+    "on": {
+      "failed": "Režim efektivity sa pre proces {name} nepodarilo zapnúť. {error}",
+      "partial": {
+        "one": "Režim efektivity bol zapnutý pre {count} proces. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+        "few": "Režim efektivity bol zapnutý pre {count} procesy. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+        "many": "Režim efektivity bol zapnutý pre {count} procesu. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+        "other": "Režim efektivity bol zapnutý pre {count} procesov. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil)."
+      },
+      "done": "Režim efektivity sa pre proces {name} zapol."
+    },
+    "off": {
+      "failed": "Režim efektivity sa pre proces {name} nepodarilo vypnúť. {error}",
+      "partial": {
+        "one": "Režim efektivity bol vypnutý pre {count} proces. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+        "few": "Režim efektivity bol vypnutý pre {count} procesy. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+        "many": "Režim efektivity bol vypnutý pre {count} procesu. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil).",
+        "other": "Režim efektivity bol vypnutý pre {count} procesov. Neúspešné zmeny: {failed} (prístup odmietnutý alebo proces už skončil)."
+      },
+      "done": "Režim efektivity sa pre proces {name} vypol."
+    }
+  },
+  "suspend": {
+    "title": "Pozastaviť proces {name}?",
+    "body": "Proces s PID {pid} sa zastaví až do obnovenia. Jeho okná prestanú reagovať a sieťové pripojenia sa môžu prerušiť.",
+    "bodyGroup": {
+      "one": "Pozastaví sa {count} proces s názvom {name} až do obnovenia. Jeho okná prestanú reagovať a sieťové pripojenia sa môžu prerušiť.",
+      "few": "Pozastavia sa všetky {count} procesy s názvom {name} až do obnovenia. Ich okná prestanú reagovať a sieťové pripojenia sa môžu prerušiť.",
+      "many": "Pozastaví sa všetkých {count} procesu s názvom {name} až do obnovenia. Ich okná prestanú reagovať a sieťové pripojenia sa môžu prerušiť.",
+      "other": "Pozastaví sa všetkých {count} procesov s názvom {name} až do obnovenia. Ich okná prestanú reagovať a sieťové pripojenia sa môžu prerušiť."
+    },
+    "confirm": "Pozastaviť",
+    "error": {
+      "refused": "Ide o systémový proces, proces zmrazený systémom Windows alebo proces, ktorého pozastavenie by spôsobilo, že obrazovka alebo aplikácia Argus prestane reagovať.",
+      "critical": "{name} je kritický systémový proces. Po jeho pozastavení by Windows prestal reagovať, preto bola akcia zablokovaná.",
+      "stillSuspended": "Proces {name} môže byť stále pozastavený. Niektoré vlákna sa nepodarilo obnoviť alebo sa nepodarilo zistiť ich stav. Skúste to znova."
+    },
+    "on": {
+      "failed": "Proces {name} sa nepodarilo pozastaviť. {error}",
+      "partial": {
+        "one": "Pozastavil sa {count} proces. Nepodarilo sa pozastaviť: {failed}. {error}",
+        "few": "Pozastavili sa {count} procesy. Nepodarilo sa pozastaviť: {failed}. {error}",
+        "many": "Pozastavilo sa {count} procesu. Nepodarilo sa pozastaviť: {failed}. {error}",
+        "other": "Pozastavilo sa {count} procesov. Nepodarilo sa pozastaviť: {failed}. {error}"
+      },
+      "done": "Proces {name} sa pozastavil."
+    },
+    "off": {
+      "failed": "Proces {name} sa nepodarilo obnoviť. {error}",
+      "partial": {
+        "one": "Obnovil sa {count} proces. Nepodarilo sa obnoviť: {failed}. {error}",
+        "few": "Obnovili sa {count} procesy. Nepodarilo sa obnoviť: {failed}. {error}",
+        "many": "Obnovilo sa {count} procesu. Nepodarilo sa obnoviť: {failed}. {error}",
+        "other": "Obnovilo sa {count} procesov. Nepodarilo sa obnoviť: {failed}. {error}"
+      },
+      "done": "Proces {name} sa obnovil."
+    }
+  },
+  "ruleScope": {
+    "title": "Pridať pravidlo pre všetky procesy s týmto názvom?",
+    "body": "Pravidlá sa riadia názvom spustiteľného súboru {name}. Pravidlo sa bude vzťahovať na všetky procesy s týmto názvom bez ohľadu na hostiteľa a cestu inštalácie.",
+    "confirm": "Pokračovať na nastavenia pravidla"
+  },
+  "copied": "Skopírované: {what}.",
+  "staleProcess": "Informácie o inštancii procesu sú neaktuálne. Obnovte údaje a skúste to znova.",
+  "copyWhat": {
+    "path": "cesta",
+    "name": "názov",
+    "windowTitle": "názov okna",
+    "imageName": "názov obrazu",
+    "commandLine": "príkazový riadok",
+    "details": "podrobnosti",
+    "version": "číslo verzie"
+  },
+  "dump": {
+    "writing": "Vytvára sa súbor výpisu pamäte procesu {name}…",
+    "done": "Súbor výpisu pamäte procesu {name} bol vytvorený",
+    "failed": "Súbor výpisu pamäte procesu {name} sa nepodarilo vytvoriť. {error}",
+    "error": {
+      "accessDenied": "Prístup k procesu {name} bol odmietnutý. Ak chcete vytvoriť súbor výpisu jeho pamäte, spustite Argus ako správca.",
+      "accessDeniedPrivileged": "Windows chráni proces {name}, preto nemožno vytvoriť súbor výpisu jeho pamäte.",
+      "refused": "Pre proces {name} nemožno vytvoriť súbor výpisu pamäte."
+    }
+  },
+  "debug": {
+    "title": "Ladiť proces {name}?",
+    "body": "Ladiaci program {debugger} sa pripojí k procesu s PID {pid}. Počas ladenia sa proces môže pozastaviť a po skončení ladenia sa môže ukončiť. Neuložené údaje sa stratia.",
+    "started": "Pre proces {name} sa spustil ladiaci program {debugger}.",
+    "failed": "Proces {name} sa nepodarilo ladiť. {error}",
+    "error": {
+      "accessDenied": "Prístup k procesu {name} bol odmietnutý. Ak ho chcete ladiť, spustite Argus ako správca.",
+      "accessDeniedPrivileged": "Windows chráni proces {name}, preto ho nemožno ladiť.",
+      "refused": "Proces {name} nemožno ladiť. Počas jeho pozastavenia prestane obrazovka alebo aplikácia Argus reagovať.",
+      "critical": "{name} je kritický systémový proces. Ak sa po dokončení ladenia ukončí, Windows zlyhá, preto bola akcia zablokovaná.",
+      "criticalityUnknown": "Nepodarilo sa overiť, či je {name} kritický systémový proces. Ladenie bolo zablokované."
+    }
+  },
+  "selection": {
+    "end": {
+      "title": {
+        "one": "Ukončiť {count} vybraný proces?",
+        "few": "Ukončiť {count} vybrané procesy?",
+        "many": "Ukončiť {count} vybraného procesu?",
+        "other": "Ukončiť {count} vybraných procesov?"
+      },
+      "body": "Výber zahŕňa aj {names}. Neuložené údaje sa stratia.",
+      "done": {
+        "one": "Ukončil sa {count} proces.",
+        "few": "Ukončili sa {count} procesy.",
+        "many": "Ukončilo sa {count} procesu.",
+        "other": "Ukončilo sa {count} procesov."
+      }
+    },
+    "suspend": {
+      "title": {
+        "one": "Pozastaviť {count} vybraný proces?",
+        "few": "Pozastaviť {count} vybrané procesy?",
+        "many": "Pozastaviť {count} vybraného procesu?",
+        "other": "Pozastaviť {count} vybraných procesov?"
+      },
+      "body": "Výber zahŕňa aj {names}. Tieto procesy sa pozastavia až do obnovenia. Ich okná prestanú reagovať a sieťové pripojenia sa môžu prerušiť.",
+      "on": {
+        "failed": "Vybrané procesy sa nepodarilo pozastaviť. {error}",
+        "done": {
+          "one": "Pozastavil sa {count} proces.",
+          "few": "Pozastavili sa {count} procesy.",
+          "many": "Pozastavilo sa {count} procesu.",
+          "other": "Pozastavilo sa {count} procesov."
+        }
+      },
+      "off": {
+        "failed": "Vybrané procesy sa nepodarilo obnoviť. {error}",
+        "done": {
+          "one": "Obnovil sa {count} proces.",
+          "few": "Obnovili sa {count} procesy.",
+          "many": "Obnovilo sa {count} procesu.",
+          "other": "Obnovilo sa {count} procesov."
+        }
+      }
+    },
+    "priority": {
+      "confirmTitle": {
+        "one": "Nastaviť pre {count} vybraný proces prioritu Reálny čas?",
+        "few": "Nastaviť pre {count} vybrané procesy prioritu Reálny čas?",
+        "many": "Nastaviť pre {count} vybraného procesu prioritu Reálny čas?",
+        "other": "Nastaviť pre {count} vybraných procesov prioritu Reálny čas?"
+      },
+      "failed": "Prioritu vybraných procesov sa nepodarilo zmeniť. {error}",
+      "done": {
+        "one": "Pre {count} proces sa nastavila priorita „{priority}“.",
+        "few": "Pre {count} procesy sa nastavila priorita „{priority}“.",
+        "many": "Pre {count} procesu sa nastavila priorita „{priority}“.",
+        "other": "Pre {count} procesov sa nastavila priorita „{priority}“."
+      }
+    },
+    "ioPriority": {
+      "failed": "Prioritu I/O vybraných procesov sa nepodarilo zmeniť. {error}",
+      "done": {
+        "one": "Pre {count} proces sa nastavila priorita I/O „{priority}“.",
+        "few": "Pre {count} procesy sa nastavila priorita I/O „{priority}“.",
+        "many": "Pre {count} procesu sa nastavila priorita I/O „{priority}“.",
+        "other": "Pre {count} procesov sa nastavila priorita I/O „{priority}“."
+      }
+    },
+    "memoryPriority": {
+      "failed": "Prioritu pamäte vybraných procesov sa nepodarilo zmeniť. {error}",
+      "done": {
+        "one": "Pre {count} proces sa nastavila priorita pamäte „{priority}“.",
+        "few": "Pre {count} procesy sa nastavila priorita pamäte „{priority}“.",
+        "many": "Pre {count} procesu sa nastavila priorita pamäte „{priority}“.",
+        "other": "Pre {count} procesov sa nastavila priorita pamäte „{priority}“."
+      }
+    },
+    "cpuSets": {
+      "failed": "Jadrá, na ktorých bežia vybrané procesy, sa nepodarilo zmeniť. {error}",
+      "done": {
+        "one": "Pre {count} proces sa nastavili predvolené jadrá „{priority}“.",
+        "few": "Pre {count} procesy sa nastavili predvolené jadrá „{priority}“.",
+        "many": "Pre {count} procesu sa nastavili predvolené jadrá „{priority}“.",
+        "other": "Pre {count} procesov sa nastavili predvolené jadrá „{priority}“."
+      }
+    },
+    "efficiency": {
+      "on": {
+        "failed": "Režim efektivity sa pre vybrané procesy nepodarilo zapnúť. {error}",
+        "done": {
+          "one": "Režim efektivity sa zapol pre {count} proces.",
+          "few": "Režim efektivity sa zapol pre {count} procesy.",
+          "many": "Režim efektivity sa zapol pre {count} procesu.",
+          "other": "Režim efektivity sa zapol pre {count} procesov."
+        }
+      },
+      "off": {
+        "failed": "Režim efektivity sa pre vybrané procesy nepodarilo vypnúť. {error}",
+        "done": {
+          "one": "Režim efektivity sa vypol pre {count} proces.",
+          "few": "Režim efektivity sa vypol pre {count} procesy.",
+          "many": "Režim efektivity sa vypol pre {count} procesu.",
+          "other": "Režim efektivity sa vypol pre {count} procesov."
+        }
+      }
+    }
+  },
+  "window": {
+    "failed": "Okno procesu {name} sa nepodarilo ovládať. {error}",
+    "error": {
+      "accessDenied": "Prístup bol odmietnutý. Spustite Argus ako správca a skúste to znova.",
+      "accessDeniedPrivileged": "Okno odmietlo operáciu aj s oprávneniami správcu.",
+      "windowRejected": "Okno odmietlo operáciu.",
+      "notFound": "Okno sa zatvorilo alebo sa proces ukončil.",
+      "refused": "Argus nepovoľuje ovládanie tohto okna."
+    }
+  },
+  "error": {
+    "accessDenied": "Prístup bol odmietnutý. V časti Nastavenia zapnite službu so zvýšenými oprávneniami alebo spustite Argus ako správca.",
+    "accessDeniedPrivileged": "Windows odmietol operáciu aj s oprávneniami správcu. Tento proces môže chrániť Windows alebo bezpečnostný softvér.",
+    "serviceOutdated": "Prístup bol odmietnutý. Verzia služby so zvýšenými oprávneniami nie je kompatibilná. Aktualizujte službu a skúste to znova.",
+    "refused": "Argus nepovoľuje túto operáciu s daným procesom.",
+    "notFound": "Proces sa už ukončil.",
+    "notFoundNamed": "Proces {name} sa už ukončil."
+  }
+}

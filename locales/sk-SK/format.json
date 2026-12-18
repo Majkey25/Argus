@@ -1,0 +1,17 @@
+{
+  "missing": "—",
+  "uptime": {
+    "days": "{days} d {hours} h",
+    "hours": "{hours} h {minutes} min",
+    "minutes": "{minutes} min {seconds} s"
+  },
+  "uptimeExact": "{days}<u> d</u> {clock}",
+  "sinceBoot": "Pri spustení systému",
+  "monthDay": "{day}. {month}",
+  "monthNames": "jan feb mar apr máj jún júl aug sep okt nov dec",
+  "dateTime": "{date} {time}",
+  "range": {
+    "times": "{from} – {to}",
+    "dates": "{from} – {to}"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "location": {
+    "hkcuRun": "Databáza Registry (aktuálny používateľ)",
+    "hklmRun": "Databáza Registry (všetci používatelia)",
+    "hklmRun32": "Databáza Registry (všetci, 32 bitov)",
+    "userFolder": "Priečinok Pri spustení (aktuálny používateľ)",
+    "commonFolder": "Priečinok Pri spustení (všetci používatelia)",
+    "package": "Balík aplikácie (aktuálny používateľ)",
+    "userTask": "Naplánovaná úloha (aktuálny používateľ)",
+    "commonTask": "Naplánovaná úloha (všetci používatelia)",
+    "systemTask": "Naplánovaná úloha (SYSTEM)",
+    "otherTask": "Naplánovaná úloha (iný používateľ)"
+  },
+  "menu": {
+    "copyCommand": "Kopírovať príkaz"
+  },
+  "delete": {
+    "title": "Odstrániť aplikáciu {name} zo zoznamu pri spustení?",
+    "registry": "Položka „{entry}“ sa odstráni z umiestnenia {location}. Túto akciu nemožno vrátiť späť. Samotný program sa zachová.",
+    "file": "Položka „{entry}“ v umiestnení {location} sa premiestni do Koša. Samotný program sa zachová.",
+    "program": "Položka „{entry}“ v umiestnení {location} sa premiestni do Koša. Tento súbor je samotný program alebo skript, ktorý sa spúšťa pri štarte systému.",
+    "task": "Naplánovaná úloha „{entry}“ sa odstráni z Plánovača úloh. Túto akciu nemožno vrátiť späť. Samotný program sa zachová.",
+    "done": "Aplikácia {name} sa odstránila zo zoznamu pri spustení.",
+    "error": {
+      "accessDenied": "Prístup bol odmietnutý. Aplikáciu {name} sa nepodarilo odstrániť zo zoznamu pri spustení. V prípade položiek pre všetkých používateľov treba spustiť Argus ako správca. Ostatné položky môžu chrániť povolenia súborov alebo databázy Registry.",
+      "taskAccessDenied": "Prístup bol odmietnutý. Naplánovanú úlohu {name} sa nepodarilo odstrániť. Spustite Argus ako správca a skúste to znova.",
+      "taskAccessDeniedElevated": "Prístup bol odmietnutý. Naplánovanú úlohu {name} sa nepodarilo odstrániť ani po spustení aplikácie Argus ako správca.",
+      "notFound": "Položka {name} sa v zozname pri spustení nenašla.",
+      "refused": "Aplikáciu {name} nemožno odstrániť zo zoznamu pri spustení. Úlohy pri spustení, ktoré sú súčasťou balíkov aplikácií, možno iba zakázať.",
+      "generic": "Aplikáciu {name} sa nepodarilo odstrániť zo zoznamu pri spustení: {error}"
+    },
+    "disableOnly": "Možno iba zakázať"
+  },
+  "copied": {
+    "command": "príkaz"
+  },
+  "search": "Hľadať podľa názvu, vydavateľa alebo príkazu",
+  "column": {
+    "publisher": "Vydavateľ",
+    "location": "Umiestnenie"
+  },
+  "missing": {
+    "label": "Súbor chýba",
+    "title": "Program, na ktorý tento príkaz odkazuje, už neexistuje. Položku môžete zakázať"
+  },
+  "toggle": {
+    "enable": "Povoliť {name}",
+    "disable": "Zakázať {name}",
+    "error": {
+      "accessDenied": "Prístup bol odmietnutý. Položku {name} v zozname pri spustení sa nepodarilo zmeniť. Ak chcete zmeniť položky a naplánované úlohy pre všetkých používateľov, iné kontá alebo konto SYSTEM, spustite Argus ako správca.",
+      "taskAccessDenied": "Prístup bol odmietnutý. Naplánovanú úlohu {name} sa nepodarilo zmeniť. Spustite Argus ako správca a skúste to znova.",
+      "taskAccessDeniedElevated": "Prístup bol odmietnutý. Naplánovanú úlohu {name} sa nepodarilo zmeniť ani po spustení aplikácie Argus ako správca.",
+      "notFound": "Položka {name} sa v zozname pri spustení nenašla.",
+      "refused": "Položku {name} v zozname pri spustení nemožno zmeniť."
+    }
+  },
+  "blocked": {
+    "unavailable": "Stav tejto úlohy pri spustení sa nepodarilo načítať. Nevykonali sa žiadne zmeny."
+  },
+  "stateUnavailable": "Nedostupné",
+  "loading": "Načítavajú sa aplikácie pri spustení…",
+  "noMatch": "Žiadne zodpovedajúce aplikácie pri spustení",
+  "summary": "Povolené: {enabled} z {total}",
+  "note": "Zakázané položky môžete znova povoliť. Na zmenu položky pri spustení pre všetkých používateľov sú potrebné oprávnenia správcu.",
+  "locationFilter": {
+    "all": "Všetky",
+    "registry": "Databáza Registry",
+    "folder": "Priečinok Pri spustení",
+    "package": "Balík aplikácie",
+    "task": "Naplánovaná úloha"
+  }
+}

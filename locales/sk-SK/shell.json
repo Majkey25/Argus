@@ -1,0 +1,118 @@
+{
+  "loadingProcesses": "Načítavajú sa procesy…",
+  "nav": {
+    "expand": "Rozbaliť navigáciu",
+    "collapse": "Zbaliť navigáciu",
+    "resize": "Zmeniť veľkosť navigácie"
+  },
+  "page": {
+    "processes": "Procesy",
+    "performance": "Výkon",
+    "services": "Služby",
+    "startup": "Pri spustení",
+    "network": "Pripojenia",
+    "history": "História",
+    "components": "Súčasti",
+    "settings": "Nastavenia",
+    "about": "Informácie"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Správca",
+    "service": "Služba so zvýšenými oprávneniami",
+    "standard": "Štandardný používateľ"
+  },
+  "interval": {
+    "label": "Frekvencia obnovovania",
+    "option": "Interval {seconds} s"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Kým bolo okno minimalizované, Argus v záujme úspory prostriedkov obnovoval údaje v intervale {to} s namiesto {from} s.",
+      "tray": "Kým bol Argus v oblasti oznámení, v záujme úspory prostriedkov obnovoval údaje v intervale {to} s namiesto {from} s.",
+      "adjust": "Upraviť",
+      "quiet": "Viac nepripomínať"
+    }
+  },
+  "pause": "Pozastaviť aktualizácie",
+  "resume": "Obnoviť aktualizácie",
+  "window": {
+    "onTop": "Vždy navrchu",
+    "onTopOff": "Vypnúť možnosť Vždy navrchu"
+  },
+  "more": {
+    "label": "Ďalšie akcie",
+    "runTask": "Spustiť novú úlohu…",
+    "fileLock": "Nájsť procesy používajúce súbor…",
+    "fileLockDetail": "Alebo sem presuňte súbory",
+    "exportCsv": "Exportovať aktuálnu stránku do CSV…",
+    "csvFile": "Súbory CSV",
+    "csvSaved": "Súbor CSV sa exportoval.",
+    "csvFailed": "Súbor CSV sa nepodarilo uložiť. Skontrolujte, či možno do priečinka zapisovať a či sa súbor nepoužíva.",
+    "csvRows": {
+      "one": "{count} riadok",
+      "few": "{count} riadky",
+      "many": "{count} riadka",
+      "other": "{count} riadkov"
+    }
+  },
+  "details": {
+    "label": "Tabla podrobností",
+    "mode": {
+      "open": "Vždy zobraziť",
+      "auto": "Zobraziť po výbere procesu",
+      "closed": "Skryť"
+    },
+    "current": "Tabla podrobností: {mode}",
+    "next": "Kliknutím prepnete na možnosť „{mode}“. Pravým tlačidlom myši otvoríte výber."
+  },
+  "search": {
+    "processes": "Hľadať podľa názvu, PID, cesty alebo služby",
+    "short": "Hľadať",
+    "clear": "Vymazať hľadanie"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Aplikácie"
+    },
+    "tree": {
+      "label": "Strom"
+    },
+    "list": {
+      "label": "Zoznam"
+    }
+  },
+  "status": {
+    "threads": "Vlákna",
+    "handles": "Popisovače",
+    "cached": "Vo vyrovnávacej pamäti",
+    "pagedPool": "Stránkovaný fond",
+    "uptime": "Čas prevádzky",
+    "orderHeld": "Zoraďovanie pozastavené",
+    "orderHeldHint": "Ukazovateľ je nad zoznamom procesov. Kým sa hodnoty aktualizujú, riadky zostávajú na mieste. Znova sa zoradia, keď ukazovateľ opustí zoznam.",
+    "paused": "Aktualizácie pozastavené",
+    "holdHint": "Na krátke pozastavenie podržte kláves Ctrl na stránke Procesy alebo Výkon",
+    "interval": "Obnovovanie v intervale {seconds} s",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\nKliknutím zobrazíte novinky v tejto verzii. Kliknutím pravým tlačidlom myši skopírujete číslo verzie"
+  },
+  "star": {
+    "title": "Dajte aplikácii Argus hviezdičku na GitHube",
+    "body": "Argus je bezplatný a má otvorený zdrojový kód. Hviezdička na GitHube pomôže ďalším ľuďom objaviť ho a podporí jeho ďalší vývoj.",
+    "open": "Dať hviezdičku na GitHube",
+    "quiet": "Viac nepripomínať",
+    "off": "Pripomenutie hviezdičky sa vyplo. Môžete ho znova zapnúť v nastaveniach.",
+    "settings": "Otvoriť nastavenia"
+  },
+  "portable": {
+    "title": "Používate prenosnú verziu",
+    "body": "Prenosná verzia neponúka aktualizácie priamo v aplikácii, odkaz v ponuke Štart ani položku na odinštalovanie. Službu neaktualizuje automaticky. Na každodenné používanie odporúčame nainštalovanú verziu. Nastavenia a história sa zachovajú.",
+    "website": "Stiahnuť z webovej lokality",
+    "github": "Stiahnuť z GitHubu"
+  },
+  "pickWindow": {
+    "label": "Nájsť proces okna",
+    "hint": "Podržte tlačidlo, presuňte ho na okno a uvoľnením vyhľadajte jeho proces",
+    "dragNotice": "Podržte zameriavací kríž, presuňte ho na cieľové okno a uvoľnením vyhľadajte jeho proces."
+  }
+}

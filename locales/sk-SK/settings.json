@@ -1,0 +1,807 @@
+{
+  "sections": {
+    "language": "Jazyk a vzhľad",
+    "startup": "Spustenie a oblasť oznámení",
+    "hotkey": "Klávesové skratky",
+    "privilege": "Povolenia",
+    "motion": "Animácie",
+    "data": "Údaje a história",
+    "ai": "Prístup pre AI",
+    "rules": "Pravidlá",
+    "update": "Aktualizácie",
+    "transfer": "Import a export"
+  },
+  "toggle": {
+    "on": "Zapnuté",
+    "off": "Vypnuté"
+  },
+  "refreshStatus": "Obnoviť stav",
+  "errorHelp": "Ako vyriešiť problém",
+  "vitals": {
+    "title": "Pás s prehľadom procesov",
+    "desc": "V automatickom režime sa pás s prehľadom zbalí, keď v okne nie je dosť miesta.",
+    "auto": "Automaticky",
+    "show": "Vždy zobraziť",
+    "hide": "Skryť"
+  },
+  "visibility": {
+    "title": "Pravidlá skrývania systémových procesov",
+    "desc": "Vyberte programy, ktoré sa majú vždy zobrazovať alebo sa majú tiež skryť. Pravidlá platia na stránkach Procesy aj Pripojenia. Skrývanie zapnete ikonou na paneli s nástrojmi."
+  },
+  "userGroups": {
+    "title": "Zoskupiť procesy podľa používateľa",
+    "desc": "V automatickom režime sa procesy zoskupujú, len keď je prihlásených viac používateľov. Počítajú sa aj odpojené relácie.",
+    "auto": "Automaticky",
+    "on": "Vždy zoskupiť",
+    "off": "Nikdy nezoskupovať"
+  },
+  "holdOrder": {
+    "title": "Pozastaviť zoraďovanie pri ukázaní myšou",
+    "desc": "Hodnoty sa naďalej aktualizujú. Riadky sa znova zoradia, keď ukazovateľ opustí zoznam."
+  },
+  "language": {
+    "title": "Jazyk zobrazenia",
+    "notSaved": "Jazyk sa zmenil, ale zmenu sa nepodarilo uložiť. Pri ďalšom spustení sa Argus môže vrátiť k predchádzajúcemu jazyku. {error}"
+  },
+  "theme": {
+    "title": "Motív",
+    "system": "Podľa systému Windows",
+    "light": "Svetlý",
+    "dark": "Tmavý",
+    "notSaved": "Motív sa zmenil, ale zmenu sa nepodarilo uložiť. Pri ďalšom spustení sa Argus môže vrátiť k predchádzajúcemu motívu. {error}"
+  },
+  "navigation": {
+    "title": "Umiestnenie navigácie",
+    "desc": "Bočný panel predvolene zobrazuje iba ikony. Rozbalíte ho tlačidlom ☰ v ľavom hornom rohu.",
+    "side": "Na boku",
+    "top": "Hore"
+  },
+  "startup": {
+    "autostart": {
+      "title": "Spustiť pri prihlásení do systému Windows",
+      "desc": "Argus sa spustí na pozadí v oblasti oznámení.",
+      "error": "Nastavenie spustenia sa nepodarilo zmeniť: {error}"
+    },
+    "startPage": {
+      "title": "Predvolená stránka"
+    },
+    "trayPage": {
+      "title": "Opätovné otvorenie z oblasti oznámení",
+      "desc": "Platí pri opätovnom otvorení z oblasti oznámení alebo pomocou skratky.",
+      "current": "Ponechať aktuálnu stránku",
+      "default": "Otvoriť predvolenú stránku"
+    },
+    "closeToTray": {
+      "title": "Po zatvorení ponechať v oblasti oznámení",
+      "desc": "Aj keď je Argus skrytý, zaznamenávanie histórie a pravidlá naďalej fungujú.",
+      "error": "Nastavenie sa nepodarilo uložiť: {error}"
+    }
+  },
+  "shortcuts": {
+    "title": "Klávesové skratky",
+    "view": "Zobraziť skratky",
+    "scope": "Skratky pre bežné činnosti, navigáciu a prácu so zoznamami.",
+    "global": "Globálne",
+    "globalHint": "Aktuálne nastavenie. Skratka funguje aj pri práci v iných aplikáciách.",
+    "inputHint": "Skratky v aplikácii nemajú vplyv na iné aplikácie. Skratky na ukončenie procesu nefungujú v textových poliach, dialógových oknách ani ponukách.",
+    "disabled": "Nepovolené",
+    "navigation": "Prepínanie stránok",
+    "cyclePages": "Nasledujúca / predchádzajúca stránka",
+    "pauseTitle": "Pozastavenie počas podržania",
+    "searchTitle": "Hľadanie",
+    "search": "Hľadať na aktuálnej stránke. Ak na nej nie je vyhľadávacie pole, prejsť na hľadanie procesov. Keď nepíšete, funguje aj kláves /. Na stránke Procesy spustíte hľadanie aj zadaním písmena alebo číslice.",
+    "runTask": "Spustiť program alebo otvoriť súbor či priečinok z ľubovoľnej stránky. Počas písania skratka nefunguje.",
+    "pause": "Podržaním pozastavíte aktualizácie na stránke Procesy alebo Výkon. Uvoľnením obnovíte predchádzajúci stav.",
+    "end": "Po potvrdení ukončiť vybratý proces alebo skupinu aplikácií.",
+    "taskManager": "Otvoriť Argus, ak je zapnuté nahradenie Správcu úloh.",
+    "close": "Zavrieť prehľad skratiek",
+    "table": "Keď je aktívny zoznam",
+    "select": "Vybrať predchádzajúcu / nasledujúcu položku",
+    "page": "Posunúť výber o stránku nahor / nadol",
+    "ends": "Vybrať prvú / poslednú položku",
+    "selectRange": "Procesy: rozšíriť výber nahor / nadol",
+    "selectAll": "Procesy: vybrať všetko",
+    "pickRow": "Procesy: pridať položku do výberu alebo ju z neho odobrať",
+    "pickRange": "Procesy: vybrať všetky položky od tej, na ktorú ste naposledy klikli, až po túto",
+    "expand": "Procesy: zbaliť / rozbaliť skupinu alebo kategóriu, prípadne vybrať nadradenú / podradenú položku",
+    "details": "Procesy: otvoriť podrobnosti",
+    "copyName": "Kopírovať názov vybratej položky",
+    "copyDetails": "Kopírovať podrobnosti o výbere",
+    "endTable": "Procesy: ukončiť vybraté položky po potvrdení",
+    "endDirect": "Procesy: ukončiť vybraté položky bez potvrdenia",
+    "clear": "Zrušiť výber. Ak je aktívne hľadanie procesov, najskôr zrušiť hľadanie. Ak niet čo zrušiť, minimalizovať okno na panel úloh.",
+    "scrollSideways": "S ukazovateľom nad zoznamom sa posúvať do strán k ďalším stĺpcom",
+    "history": "Keď je aktívny graf histórie",
+    "time": "Vybrať predchádzajúci / nasledujúci časový bod",
+    "timeJump": "Posunúť sa o väčší úsek dozadu / dopredu",
+    "timeFirst": "Vybrať najskorší bod grafu",
+    "latest": "Vrátiť sa k najnovším hodnotám a pokračovať v aktualizácii",
+    "zoom": "Priblížiť / vzdialiť",
+    "zoomReset": "Zobraziť celý rozsah",
+    "clearCursor": "Zrušiť kurzor a výber",
+    "historyMouse": "Ovládanie grafu histórie myšou",
+    "mouse": {
+      "hover": "Ukázanie myšou",
+      "hoverText": "Zobraziť namerané hodnoty a procesy v danom čase",
+      "click": "Kliknutie",
+      "clickText": "Pripnúť kurzor. Ak krivka zobrazuje priemery, vybrať úsek, na ktorý ste klikli",
+      "drag": "Ťahanie v grafe",
+      "dragText": "Vybrať rozsah",
+      "right": "Kliknutie pravým tlačidlom myši na graf",
+      "rightText": "Vrátiť sa k najnovším hodnotám a pokračovať v aktualizácii",
+      "pin": "Kliknutie na značku kurzora",
+      "pinText": "Zrušiť kurzor a výber",
+      "wheel": "Koliesko",
+      "wheelText": "Priblížiť alebo vzdialiť časový rozsah. Pri zobrazení najnovších hodnôt zostáva pravý okraj na mieste",
+      "shiftWheel": "Shift + koliesko",
+      "shiftWheelText": "Posunúť časový rozsah a pozastaviť aktualizácie",
+      "ctrlClick": "Ctrl + kliknutie",
+      "shiftClick": "Shift + kliknutie",
+      "double": "Dvojité kliknutie na graf",
+      "doubleText": "Zobraziť celý rozsah",
+      "navigator": "Ťahanie navigátora",
+      "navigatorText": "Posunúť zobrazenie alebo zmeniť mierku. Aktualizácie sa iba pozastavia a zobrazenie sa samo nevráti k najnovším hodnotám",
+      "divider": "Ťahanie čiary medzi pásmi",
+      "dividerText": "Zmeniť výšku pásov",
+      "grip": "Ťahanie úchytu naľavo od názvu pásu",
+      "gripText": "Zmeniť poradie pásov",
+      "reading": "Presunutie ukazovateľa myšou na graf",
+      "readingText": "Prekryť graf v páse ďalšou krivkou alebo pridať pás"
+    }
+  },
+  "hotkey": {
+    "title": "Zobraziť alebo skryť Argus",
+    "help": "Stlačte a uvoľnite kombináciu klávesov, čím ju uložíte. Klávesom Esc zrušíte zadávanie a klávesom Backspace skratku vypnete.",
+    "recording": "Stlačte novú kombináciu klávesov…",
+    "change": "Zmeniť",
+    "reset": "Obnoviť predvolenú skratku",
+    "retry": "Skúsiť znova",
+    "confirmUse": "Napriek tomu použiť",
+    "rerecord": "Zadať znova",
+    "done": {
+      "saved": "Uložené. Nová skratka je {keys}",
+      "off": "Skratka je vypnutá. Znova ju zapnete prepínačom."
+    },
+    "unknownKey": "Tento kláves",
+    "hint": {
+      "order": "Najprv podržte modifikačné klávesy (Ctrl, Alt, Shift alebo Win) a potom stlačte ďalší kláves.",
+      "multipleKeys": "Globálna skratka môže obsahovať iba jeden bežný kláves.",
+      "lockKey": "Klávesy Caps Lock, Num Lock a Scroll Lock nie sú súčasťou kombinácie a ignorujú sa.",
+      "maybeTaken": "Ak sa po stlačení kombinácie nič nestane, možno ju používa systém Windows alebo iná aplikácia."
+    },
+    "warning": {
+      "common": "Skratka {shortcut} má v mnohých aplikáciách vlastnú funkciu. Ak ju nastavíte ako globálnu, prestane v nich fungovať.",
+      "inApp": "Skratka {shortcut} v aplikácii Argus prepína stránky alebo spúšťa hľadanie. Ak ju nastavíte ako globálnu, túto funkciu stratí.",
+      "imeSwitch": "Skratka Ctrl+Space zvyčajne prepína metódu vstupu. Ak ju nastavíte ako globálnu, túto funkciu stratí.",
+      "numpad": "Číslice a desatinná bodka na numerickej klávesnici aktivujú skratku iba pri zapnutom klávese Num Lock.",
+      "printScreen": "Skratka {shortcut} môže kolidovať s funkciou snímania obrazovky systému Windows alebo s aplikáciou na snímanie obrazovky."
+    },
+    "error": {
+      "invalid": "Kombináciu {shortcut} nemožno použiť ako skratku: {reason}",
+      "taken": "Skratku {shortcut} používa systém Windows alebo iná aplikácia (možno ďalšia spustená inštancia aplikácie Argus). Vyberte inú kombináciu.",
+      "failed": "Skratku {shortcut} sa nepodarilo zaregistrovať (chyba {code}).",
+      "saveFailed": "Nastavenie sa nepodarilo uložiť. Skratka sa nezmenila."
+    },
+    "issue": {
+      "invalid": "Nerozpoznaná kombinácia klávesov.",
+      "noKey": "Samotné modifikačné klávesy nestačia. Pridajte bežný kláves.",
+      "unsupported": "Kláves {key} sa nedá použiť v globálnej skratke.",
+      "lockKey": "Klávesy Caps Lock, Num Lock a Scroll Lock nemôžu byť súčasťou kombinácie.",
+      "needsModifier": "Kombinácia musí obsahovať Ctrl, Alt alebo Win (okrem F13–F24 a Shift+F1–F11). Ostatné kombinácie so samotným modifikátorom Shift by bránili písaniu vo všetkých aplikáciách.",
+      "reserved": "Skratku {shortcut} používa systém Windows alebo väčšina aplikácií.",
+      "taskManager": "Skratka Ctrl+Shift+Esc otvára Správcu úloh. Ak ňou chcete otvárať Argus, v časti Nastavenia → Povolenia zapnite možnosť „Nahradiť Správcu úloh“.",
+      "editing": "Skratka {shortcut} sa používa pri kopírovaní, prilepovaní a ďalších úpravách."
+    }
+  },
+  "privilege": {
+    "desc": "Umožňuje aplikácii Argus spustenej pod štandardným používateľským kontom spravovať systémové procesy a služby a zhromažďovať údaje, ktoré vyžadujú oprávnenia správcu.",
+    "statusDesc": "Kým je služba spustená, Argus sa k nej pripája automaticky.",
+    "state": {
+      "busy": "Čaká sa na povolenie správcu alebo prebieha práca so službou…",
+      "checking": "Kontroluje sa stav služby…",
+      "unknown": "Teraz sa nedá zistiť stav",
+      "notInstalled": "Nenainštalovaná",
+      "connected": "Pripojená · {version}",
+      "incompatible": "Spustená, nekompatibilná verzia",
+      "unreachable": "Spustená, momentálne sa však nedá pripojiť",
+      "stopped": "Zastavená",
+      "startPending": "Spúšťa sa",
+      "stopPending": "Zastavuje sa",
+      "unavailable": "Nedostupná",
+      "broken": "Poškodená",
+      "deletePending": "Odstraňuje sa"
+    },
+    "outdated": "Verzia služby {service} nezodpovedá verzii aplikácie Argus {app}. Kliknite na možnosť Aktualizovať službu.",
+    "incompatible": "Kliknutím na možnosť Aktualizovať službu nainštalujete verziu, ktorá zodpovedá aplikácii Argus. Argus sa potom k službe pripojí.",
+    "install": {
+      "title": "Povoliť službu so zvýšenými oprávneniami?",
+      "body": "Služba na pozadí sa spúšťa spolu so systémom Windows a aktuálnemu kontu systému Windows umožňuje bez ďalších žiadostí o povolenie:\n· ukončiť, pozastaviť alebo obnoviť procesy ktoréhokoľvek používateľa (okrem kritických systémových procesov) a zmeniť ich prioritu, priradené jadrá CPU a režim efektivity,\n· spustiť, zastaviť a odstrániť ľubovoľnú službu systému Windows a zmeniť jej typ spustenia vrátane služieb bezpečnostného softvéru a služby Windows Update,\n· ukončiť ľubovoľné pripojenie TCP cez IPv4 a zobraziť zámky súborov, sieťovú prevádzku, čítanie z disku a zápis na disk pre každý proces,\n· získať údaje SMART diskov a údaje zo snímačov jadra (iba na čítanie).\n\nSlužbu môžu volať aj iné programy spustené pod týmto kontom, čím v praxi získajú časť oprávnení správcu. Službu nainštalujte iba pod osobným kontom. Inštalácia vyžaduje oprávnenia správcu. Službu môžete kedykoľvek odinštalovať v nastaveniach.",
+      "action": "Nainštalovať a povoliť"
+    },
+    "uninstall": {
+      "title": "Odinštalovať službu so zvýšenými oprávneniami?",
+      "body": "{lead} So systémovými procesmi a službami potom budete môcť pracovať iba v rozsahu aktuálnych oprávnení aplikácie Argus. Odinštalovanie vyžaduje oprávnenia správcu.",
+      "confirm": "Odinštalovať službu",
+      "action": "Odinštalovať",
+      "leadRestore": "Najskôr sa obnoví Správca úloh systému Windows a potom sa zastaví a odstráni služba na pozadí.",
+      "leadNative": "Služba na pozadí sa zastaví a odstráni.",
+      "leadOther": "Služba na pozadí sa zastaví a odstráni. Konfigurácia Správcu úloh nastavená iným programom sa nezmení.",
+      "leadUnknown": "Ak Argus nahradil Správcu úloh, najskôr sa obnoví Správca úloh systému Windows. Potom sa zastaví a odstráni služba na pozadí."
+    },
+    "start": "Spustiť službu",
+    "update": "Aktualizovať službu",
+    "ready": "Služba so zvýšenými oprávneniami je pripravená.",
+    "uninstalled": "Služba so zvýšenými oprávneniami sa odinštalovala.",
+    "broken": {
+      "repair": "Kliknutím na možnosť Opraviť službu znova nainštalujete súbory služby a obnovíte pripojenie. Kliknutím na možnosť Odinštalovať odstránite zostávajúci záznam o registrácii služby. Obe akcie vyžadujú oprávnenia správcu.",
+      "remove": "Kliknutím na možnosť Odinštalovať odstránite zostávajúci záznam o registrácii služby. Potom môžete službu znova nainštalovať. Odinštalovanie vyžaduje oprávnenia správcu.",
+      "notice": "Služba so zvýšenými oprávneniami je poškodená a nedá sa spustiť. Pozrite si časť Nastavenia → Povolenia.",
+      "view": "Zobraziť"
+    },
+    "stopped": "Služba so zvýšenými oprávneniami sa zastavila, preto údaje zo snímačov jadra nie sú k dispozícii. Znova ju spustite v časti Nastavenia → Povolenia.",
+    "deletePending": "Služba sa odinštalovala. Systém Windows dokončí jej odstránenie po zatvorení programov, ktoré ju zobrazujú, napríklad konzoly Služby. Výsledok skontrolujete obnovením stavu. Odstránenie sa dokončí aj po reštartovaní systému Windows.",
+    "repair": {
+      "title": "Opraviť službu so zvýšenými oprávneniami?",
+      "body": "Chýba záznam o autorizácii, preto sa nedá overiť pôvodne oprávnené konto. Opravou sa znova nainštalujú súbory služby a oprávnenie získa aktuálne konto systému Windows. Službu môžu volať aj iné programy spustené pod týmto kontom, preto pokračujte iba s osobným kontom. Ak je zapnuté nahradenie Správcu úloh, najskôr sa obnoví pôvodný Správca úloh. Oprava vyžaduje oprávnenia správcu.",
+      "confirm": "Opraviť a povoliť",
+      "action": "Opraviť službu"
+    }
+  },
+  "taskManager": {
+    "title": "Nahradiť Správcu úloh",
+    "desc": "Skratka Ctrl+Shift+Esc a ďalšie skratky Správcu úloh budú otvárať Argus.",
+    "confirm": {
+      "title": "Nahradiť Správcu úloh?",
+      "body": "Skratka Ctrl+Shift+Esc aj ostatné spôsoby spustenia Správcu úloh otvoria Argus. Zmena platí pre celý počítač. V ostatných kontách sa naďalej otvorí Správca úloh systému Windows. Zapnutie vyžaduje oprávnenia správcu. Ak sa Argus nespustí, pokúsi sa otvoriť vstavaného Správcu úloh. Ponechajte si samostatný nástroj na obnovenie, aby ste mohli zmenu vrátiť aj v prípade, že sa rozhranie alebo služba nedá spustiť."
+    },
+    "enable": "Povoliť nahradenie",
+    "restore": "Obnoviť Správcu úloh systému Windows",
+    "openNative": "Jednorazovo otvoriť Správcu úloh systému Windows",
+    "openingNative": "Otvára sa…",
+    "openNativeHint": "Jednorazovo otvorí Správcu úloh systému Windows a zachová aktuálne nastavenie nahradenia.",
+    "openNativeFailed": "Správcu úloh systému Windows sa nepodarilo otvoriť: {error}",
+    "enabled": "Nahradenie Správcu úloh je povolené.",
+    "restored": "Správca úloh systému Windows sa obnovil.",
+    "busy": "Používajú sa nastavenia Správcu úloh…",
+    "checking": "Kontrolujú sa nastavenia Správcu úloh…",
+    "unknown": "Nepodarilo sa zistiť stav nahradenia",
+    "state": {
+      "disabled": "Používa sa Správca úloh systému Windows",
+      "revoked": "Nahradenie sa zrušilo",
+      "enabled": "Nahradený aplikáciou Argus",
+      "recoveryNeeded": "Vyžaduje sa obnovenie",
+      "conflict": "Nastavené iným programom"
+    },
+    "retry": "Obnovte stav a skúste to znova.",
+    "recovery": "Ak sa rozhranie neotvorí, spustite samostatný nástroj na obnovenie: {path}"
+  },
+  "motion": {
+    "window": {
+      "title": "Prechody okna",
+      "desc": "Okno plynulo mizne alebo sa objavuje pri zobrazení, skrytí, minimalizovaní alebo obnovení. Predvolene sa použije nastavenie Efekty animácie systému Windows."
+    },
+    "ui": {
+      "title": "Animácie rozhrania",
+      "desc": "Prechody medzi stránkami a dialógovými oknami, posúvanie značky výberu a pohyb ikon. Predvolene sa použije nastavenie Efekty animácie systému Windows."
+    },
+    "chart": {
+      "title": "Animácie grafov",
+      "desc": "Pri vyššej snímkovej frekvencii sú grafy plynulejšie, ale spotrebujú viac prostriedkov.",
+      "fluid": "Plynulé ({fps} snímok/s)",
+      "balanced": "Vyvážené ({fps} snímok/s)",
+      "pixel": "Úsporné (po pixeloch)",
+      "off": "Vypnuté (jeden krok na vzorku)"
+    },
+    "acceleration": {
+      "title": "Hardvérové urýchľovanie",
+      "desc": "Po vypnutí vykresľuje rozhranie CPU namiesto GPU, čím sa zvyšuje využitie CPU.",
+      "error": "Nastavenie hardvérového urýchľovania sa nepodarilo zmeniť: {error}",
+      "recovery": "Predchádzajúce spúšťanie sa zastavilo pri vykresľovaní rozhrania. Argus v tejto relácii používa CPU. Ak sa problém zopakuje, vypnite hardvérové urýchľovanie."
+    },
+    "gpu": {
+      "title": "GPU na vykresľovanie",
+      "desc": "Vyberte GPU na vykresľovanie rozhrania pri zapnutom hardvérovom urýchľovaní. Predvolene sa použije voľba systému. Ak vybraný GPU nie je k dispozícii, použije sa iný dostupný GPU.",
+      "auto": "Automaticky",
+      "numbered": "{name} #{index}",
+      "unavailable": "{name} (nedostupný)",
+      "error": "GPU na vykresľovanie sa nepodarilo zmeniť: {error}"
+    }
+  },
+  "data": {
+    "intervalDesc": "Kratšie intervaly umožňujú zobraziť podrobnejšie grafy, ale samotná aplikácia Argus potom spotrebuje viac prostriedkov.",
+    "minimized": {
+      "title": "Frekvencia obnovovania po minimalizovaní"
+    },
+    "tray": {
+      "title": "Frekvencia obnovovania v oblasti oznámení"
+    },
+    "background": {
+      "error": "Frekvenciu obnovovania sa nepodarilo uložiť: {error}",
+      "desc": "Dlhšie intervaly znižujú záťaž na pozadí, ale úmerne spomaľujú uplatňovanie pravidiel na nové procesy aj vzorkovanie pre históriu.",
+      "fastHint": "Intervaly kratšie ako 5 sekúnd zvyšujú využitie CPU na pozadí a spotrebu energie."
+    },
+    "releaseHidden": {
+      "title": "Po skrytí uvoľniť pamäť",
+      "desc": "Ak je okno po uvedený čas minimalizované alebo skryté v oblasti oznámení, Argus uvoľní pamäť používanú grafmi. Opätovné otvorenie okna potom môže chvíľu trvať.",
+      "option": "Po {minutes} min",
+      "never": "Nikdy"
+    },
+    "byteUnit": {
+      "title": "Jednotky bajtov",
+      "desc": "Jednotky pamäte, kapacity úložiska, prenosových rýchlostí a ďalších veličín v bajtoch. Bitové rýchlosti vždy používajú násobky 1 000.",
+      "iec": "Binárne IEC (1 MiB = 1024 KiB)",
+      "si": "Desiatkové SI (1 MB = 1000 KB)",
+      "traditional": "Tradičné (1 MB = 1024 KB)"
+    },
+    "netUnit": {
+      "title": "Jednotka rýchlosti siete",
+      "desc": "Bajty zodpovedajú jednotke rýchlosti diskov. Bity zodpovedajú rýchlosti pripojenia sieťových adaptérov a rýchlostiam v ponukách širokopásmového internetu."
+    },
+    "history": {
+      "title": "Zaznamenávať históriu",
+      "on": "Zvyčajne každých 5 sekúnd zaznamenáva využitie prostriedkov a najnáročnejšie procesy. Údaje zostávajú v tomto počítači.",
+      "off": "Vypnuté. Na existujúce záznamy sa naďalej vzťahujú limity uchovávania. Môžete ich vymazať aj hneď.",
+      "error": "Nastavenie histórie sa nepodarilo zmeniť: {error}",
+      "saved": "Uložená história",
+      "counting": "Počíta sa…",
+      "size": "Zabraté miesto: {size}.",
+      "sizeSince": "Zabraté miesto: {size}. Záznamy od {date}.",
+      "empty": "Zatiaľ žiadne záznamy.",
+      "clear": "Vymazať",
+      "confirm": {
+        "title": "Vymazať históriu?",
+        "body": "Odstráni sa celá zaznamenaná história ({size}). Túto akciu nemožno vrátiť späť."
+      },
+      "cleared": "História sa vymazala.",
+      "clearError": "Históriu sa nepodarilo vymazať: {error}",
+      "record": {
+        "title": "Čo zaznamenávať",
+        "desc": "Hodnoty, ktoré vyžadujú službu so zvýšenými oprávneniami, sa začnú zaznamenávať, keď bude služba k dispozícii.",
+        "always": "Systémové hodnoty",
+        "alwaysDesc": "Súhrnné údaje o CPU, pamäti, diskoch, sieti, GPU a batérii",
+        "alwaysBadge": "Zaznamenáva sa vždy",
+        "cpuExtra": "Procesor",
+        "cpuExtraDesc": "Čas jadra, rýchlosť, príkon celého procesora",
+        "sensors": "Snímače",
+        "sensorsDesc": "Teplota CPU, napätie jadra, otáčky ventilátorov a teploty zariadení",
+        "memoryDetail": "Podrobnosti o pamäti",
+        "memoryDetailDesc": "Potvrdená, vyrovnávacia a komprimovaná pamäť, stránkovaný a nestránkovaný fond",
+        "counts": "Systémové počty",
+        "countsDesc": "Procesy, vlákna, popisovače",
+        "disks": "Každý disk",
+        "disksDesc": "Rýchlosť čítania a zápisu, čas aktivity, priemerný čas odozvy",
+        "nics": "Každý sieťový adaptér",
+        "nicsDesc": "Rýchlosť prijímania a odosielania",
+        "gpus": "Každý GPU",
+        "gpusDesc": "Využitie, vyhradená pamäť GPU, príkon",
+        "batteryDetail": "Podrobnosti o batérii",
+        "batteryDetailDesc": "Napätie a teplota",
+        "processDisk": "Procesy: disk",
+        "processDiskDesc": "Rýchlosť čítania z disku a zápisu na disk pre každý zaznamenaný proces",
+        "processNetwork": "Procesy: sieť",
+        "processNetworkDesc": "Rýchlosť odosielania a prijímania pre každý zaznamenaný proces",
+        "processGpu": "Procesy: pamäť GPU a počty",
+        "processGpuDesc": "Vyhradená pamäť GPU, vlákna, popisovače",
+        "processes": "Počet procesov na snímku",
+        "processesDesc": "Viac procesov znamená úplnejšie poradie za vybratý rozsah a väčšie záznamy",
+        "processes20": "Približne 20 (predvolené)",
+        "processes40": "Približne 40",
+        "processes0": "Všetky aktívne procesy",
+        "estimate": "Pri tomto výbere zaberie celodenný záznam približne {size}."
+      },
+      "limit": {
+        "title": "Limity uchovávania",
+        "time": "Čas",
+        "space": "Miesto",
+        "none": "Bez obmedzenia",
+        "year": "1 rok",
+        "days": {
+          "one": "{count} deň",
+          "few": "{count} dni",
+          "many": "{count} dňa",
+          "other": "{count} dní"
+        },
+        "desc": "Ak nastavíte oba limity, uplatní sa ten, ktorý sa dosiahne skôr. Ako prvé sa odstránia záznamy za najstaršie dni.",
+        "estimate": {
+          "one": "Pri aktuálnom nastavení sa uchovajú záznamy približne za {count} deň ({by}, približne {size}).",
+          "few": "Pri aktuálnom nastavení sa uchovajú záznamy približne za {count} dni ({by}, približne {size}).",
+          "many": "Pri aktuálnom nastavení sa uchovajú záznamy približne za {count} dňa ({by}, približne {size}).",
+          "other": "Pri aktuálnom nastavení sa uchovajú záznamy približne za {count} dní ({by}, približne {size})."
+        },
+        "byTime": "časový limit",
+        "bySpace": "priestorový limit",
+        "unbounded": "Ak nenastavíte ani jeden limit, história bude neustále rásť.",
+        "confirmTitle": "Znížiť limit uchovávania?",
+        "confirmBody": "Z histórie sa odstránia záznamy nad nový limit, počnúc najstaršími dňami. Túto akciu nemožno vrátiť späť.",
+        "apply": "Použiť"
+      },
+      "detail": {
+        "title": "Podrobnosť starších záznamov",
+        "full": "Ponechať všetky 5-sekundové záznamy",
+        "minute7": "Po 7 dňoch jeden záznam za minútu",
+        "minute30": "Po 30 dňoch jeden záznam za minútu",
+        "mergedDesc": "Po zlúčení záznamov za jednotlivé dni sa pre každú minútu zachová priemer, maximum a najvyťaženejšie procesy. Záznamy zaberú približne osminu pôvodného miesta.",
+        "confirmTitle": "Zlúčiť staršie záznamy?",
+        "confirmBody": {
+          "one": "Záznamy staršie ako {count} deň sa zlúčia do jednej snímky za minútu. Zachovajú sa iba priemery, maximá a najvyťaženejšie procesy. Túto akciu nemožno vrátiť späť.",
+          "few": "Záznamy staršie ako {count} dni sa zlúčia do jednej snímky za minútu. Zachovajú sa iba priemery, maximá a najvyťaženejšie procesy. Túto akciu nemožno vrátiť späť.",
+          "many": "Záznamy staršie ako {count} dňa sa zlúčia do jednej snímky za minútu. Zachovajú sa iba priemery, maximá a najvyťaženejšie procesy. Túto akciu nemožno vrátiť späť.",
+          "other": "Záznamy staršie ako {count} dní sa zlúčia do jednej snímky za minútu. Zachovajú sa iba priemery, maximá a najvyťaženejšie procesy. Túto akciu nemožno vrátiť späť."
+        },
+        "merge": "Zlúčiť"
+      },
+      "place": {
+        "title": "Umiestnenie",
+        "default": "(predvolené)",
+        "open": "Otvoriť",
+        "change": "Zmeniť…",
+        "reset": "Obnoviť predvolené umiestnenie",
+        "new": "Nové umiestnenie",
+        "records": "Presunúť aj existujúce záznamy ({size}). V opačnom prípade sa v novom umiestnení začne zaznamenávať odznova",
+        "pause": "Počas presunu sa zaznamenávanie pozastaví a po jeho dokončení bude pokračovať.",
+        "moveAndChange": "Presunúť a zmeniť",
+        "changeOnly": "Zmeniť umiestnenie",
+        "moved": "Umiestnenie histórie sa zmenilo.",
+        "leftBehind": {
+          "one": "Umiestnenie histórie sa zmenilo. Z pôvodného umiestnenia sa nepodarilo odstrániť {count} súbor. Môžete ho odstrániť manuálne: {dir}",
+          "few": "Umiestnenie histórie sa zmenilo. Z pôvodného umiestnenia sa nepodarilo odstrániť {count} súbory. Môžete ich odstrániť manuálne: {dir}",
+          "many": "Umiestnenie histórie sa zmenilo. Z pôvodného umiestnenia sa nepodarilo odstrániť {count} súboru. Súbory môžete odstrániť manuálne: {dir}",
+          "other": "Umiestnenie histórie sa zmenilo. Z pôvodného umiestnenia sa nepodarilo odstrániť {count} súborov. Môžete ich odstrániť manuálne: {dir}"
+        }
+      },
+      "part": "{name} {size}",
+      "parts": {
+        "system": "Systémové hodnoty",
+        "processes": "Procesy",
+        "watch": "Sledovania"
+      }
+    },
+    "monitorPace": {
+      "desktop": "Monitor na pracovnej ploche je zapnutý. Namiesto tohto intervalu sa vzorky odoberajú v intervale {seconds} s.",
+      "taskbar": "Monitor na paneli úloh je zapnutý. Namiesto tohto intervalu sa vzorky odoberajú v intervale {seconds} s.",
+      "both": "Monitory na pracovnej ploche a na paneli úloh sú zapnuté. Namiesto tohto intervalu sa vzorky odoberajú v intervale {seconds} s."
+    }
+  },
+  "rules": {
+    "title": "Nastaviť prioritu alebo režim efektivity pri spustení programu",
+    "desc": "Uložené pravidlá sa ihneď uplatnia na spustené procesy. Pravidlo môžete pridať aj kliknutím pravým tlačidlom myši na proces v zozname a výberom možnosti Pridať pravidlo.",
+    "placeholder": "Názov programu, napr. chrome.exe",
+    "add": "Pridať",
+    "exists": "Pravidlo pre {name} už existuje.",
+    "error": "Pravidlá sa nepodarilo uložiť: {error}",
+    "priority": {
+      "label": "Priorita pre {name}",
+      "keep": "Ponechať prioritu",
+      "option": "Priorita: {priority}"
+    },
+    "efficiency": {
+      "label": "Režim efektivity pre {name}",
+      "keep": "Ponechať režim efektivity",
+      "on": "Režim efektivity zapnutý",
+      "off": "Režim efektivity vypnutý"
+    },
+    "toggle": "Povoliť pravidlo pre {name}",
+    "delete": "Odstrániť pravidlo",
+    "deleteLabel": "Odstrániť pravidlo pre {name}",
+    "summary": {
+      "noAction": "Vyberte prioritu alebo režim efektivity, ktorý sa má použiť.",
+      "disabled": "Zakázané.",
+      "notSeen": "Program sa zatiaľ nezistil.",
+      "applied": {
+        "one": "Použité na {count} proces",
+        "few": "Použité na {count} procesy",
+        "many": "Použité na {count} procesu",
+        "other": "Použité na {count} procesov"
+      },
+      "denied": {
+        "one": "{count} proces odmietol prístup. Zapnite službu so zvýšenými oprávneniami",
+        "few": "{count} procesy odmietli prístup. Zapnite službu so zvýšenými oprávneniami",
+        "many": "{count} procesu odmietlo prístup. Zapnite službu so zvýšenými oprávneniami",
+        "other": "{count} procesov odmietlo prístup. Zapnite službu so zvýšenými oprávneniami"
+      },
+      "failed": {
+        "one": "Nepodarilo sa použiť na {count} proces. Skontrolujte stav služby so zvýšenými oprávneniami a pravidlá znova uložte",
+        "few": "Nepodarilo sa použiť na {count} procesy. Skontrolujte stav služby so zvýšenými oprávneniami a pravidlá znova uložte",
+        "many": "Nepodarilo sa použiť na {count} procesu. Skontrolujte stav služby so zvýšenými oprávneniami a pravidlá znova uložte",
+        "other": "Nepodarilo sa použiť na {count} procesov. Skontrolujte stav služby so zvýšenými oprávneniami a pravidlá znova uložte"
+      },
+      "separator": ". ",
+      "sentence": "{parts}."
+    }
+  },
+  "update": {
+    "error": "Nastavenia aktualizácií sa nepodarilo uložiť: {error}",
+    "status": {
+      "loading": "Načítava sa stav aktualizácií…",
+      "disabled": "Aktualizácie sa nevyhľadávajú",
+      "idle": "Aktualizácie sa ešte nevyhľadávali",
+      "checking": "Vyhľadávajú sa aktualizácie…",
+      "upToDate": "Argus je aktuálny",
+      "available": "K dispozícii je nová verzia: {version}",
+      "downloading": "Sťahuje sa verzia {version}",
+      "downloadingPercent": "Sťahuje sa verzia {version} · {percent} %",
+      "ready": "Argus {version} je pripravený",
+      "installing": "Spúšťa sa inštalátor verzie {version}…",
+      "error": "Aktualizácia zlyhala"
+    },
+    "current": "Aktuálna verzia {version} · {build}",
+    "detail": {
+      "ready": "Inštalácia vyžaduje oprávnenia správcu. Argus sa počas inštalácie ukončí a po jej dokončení sa znova spustí.",
+      "downloaded": "Stiahnuté: {received} zo zdroja {source}.",
+      "downloadedOf": "Stiahnuté: {received} z {total} zo zdroja {source}.",
+      "checked": "Posledná kontrola: {time}.",
+      "checkedFrom": "Posledná kontrola: {time}, zdroj: {source}.",
+      "source": "Aktualizácie pochádzajú zo služby GitHub Releases alebo z oficiálneho zrkadla aplikácie Argus. Argus pred inštaláciou overí podpis inštalátora."
+    },
+    "restart": "Reštartovať a aktualizovať",
+    "download": "Stiahnuť",
+    "check": "Vyhľadať aktualizácie",
+    "auto": {
+      "title": "Automaticky vyhľadávať aktualizácie",
+      "desc": "Kontrola prebieha raz denne. Nové verzie sa stiahnu na pozadí a nainštalujú sa až po potvrdení."
+    },
+    "whatsNew": {
+      "title": "Po aktualizácii zobraziť novinky",
+      "desc": "Po vypnutí sa informácia o aktualizácii aplikácie Argus zobrazí iba ako oznámenie v pravom dolnom rohu.",
+      "view": "Zobraziť zmeny v tejto verzii"
+    },
+    "channel": {
+      "label": "Kanál aktualizácií",
+      "desc": "Kanál Beta ponúka nové funkcie skôr, ale aplikácia môže byť menej stabilná. Po prechode z kanála Beta na stabilný kanál sa Argus aktualizuje až vtedy, keď bude dostupná stabilná verzia novšia ako tá aktuálna.",
+      "stable": "Stabilný",
+      "beta": "Beta"
+    },
+    "route": {
+      "label": "Zdroj sťahovania",
+      "desc": "Servery proxy pre GitHub prevádzkujú tretie strany, ktoré vidia IP adresu tohto počítača aj súbory, ktoré sťahuje. Inštalátory musia prejsť kontrolou podpisu a verzie.",
+      "auto": "Automaticky (GitHub, oficiálne zrkadlo, potom servery proxy)",
+      "direct": "Iba GitHub",
+      "proxy": "Iba server proxy pre GitHub"
+    },
+    "proxy": {
+      "label": "Server proxy pre GitHub",
+      "fallback": "Ak GitHub ani oficiálne zrkadlo nie sú dostupné, Argus vyskúša tento server proxy a potom ostatné vstavané servery proxy.",
+      "only": "Všetky požiadavky na aktualizácie prechádzajú cez tento server proxy.",
+      "custom": "Vlastný…"
+    },
+    "custom": {
+      "title": "Vlastný server proxy",
+      "desc": "Predpona, ktorá sa pridá pred URL adresy služby GitHub. Musí používať protokol https, napr. https://example.com/.",
+      "label": "URL adresa vlastného servera proxy",
+      "save": "Uložiť"
+    },
+    "star": {
+      "title": "Pripomenutie hviezdičky",
+      "desc": "Raz denne sa v pravom dolnom rohu okna zobrazí karta s prosbou o udelenie hviezdičky na GitHube."
+    },
+    "notify": {
+      "title": "Upozorniť ma na dostupnú aktualizáciu",
+      "desc": "Keď je okno skryté v oblasti oznámení alebo nie je v popredí, na novú verziu upozorní oznámenie systému Windows. Kliknutím naň zobrazíte novinky. Po vypnutí sa upozornenie zobrazí iba v okne aplikácie.",
+      "trayHidden": "Ikona v oblasti oznámení je skrytá. Upozornenie na novú verziu sa zobrazí po otvorení okna."
+    }
+  },
+  "about": {
+    "tagline": "Rýchly a moderný správca úloh pre Windows s množstvom informácií.",
+    "admin": "Aplikácia je spustená s oprávneniami správcu.",
+    "service": "Aplikácia je spustená s oprávneniami štandardného používateľa. Pripojená služba so zvýšenými oprávneniami vykonáva akcie vyžadujúce oprávnenia správcu.",
+    "standard": "Aplikácia je spustená s oprávneniami štandardného používateľa. Informácie a dostupné akcie sú pri niektorých systémových procesoch obmedzené.",
+    "whatsNew": "Novinky",
+    "quit": "Ukončiť aplikáciu Argus",
+    "support": "Projekt a podpora",
+    "links": {
+      "website": {
+        "title": "Webová lokalita aplikácie Argus",
+        "download": "Stiahnuť",
+        "guide": "Používateľská príručka",
+        "changelog": "Prehľad zmien"
+      },
+      "repository": {
+        "title": "Repozitár na GitHube",
+        "issues": "Problémy",
+        "discussions": "Diskusie",
+        "releases": "Vydania"
+      }
+    },
+    "onboarding": {
+      "title": "Úvodný sprievodca",
+      "desc": "Znova si prejdite základné nastavenia a tipy.",
+      "open": "Otvoriť sprievodcu"
+    },
+    "community": {
+      "title": "Pripomienky a komunita",
+      "groupTitle": "Skupina QQ (v čínštine)",
+      "desc": "Pridajte sa do skupiny QQ {group}, kde môžete hlásiť problémy, navrhovať funkcie alebo zdieľať skúsenosti s ostatnými používateľmi (v čínštine).",
+      "join": "Pridať sa do skupiny QQ",
+      "copy": "Kopírovať číslo skupiny",
+      "number": "číslo skupiny"
+    },
+    "channel": {
+      "title": "Kanál na Telegrame",
+      "desc": "Pridajte sa do kanála {channel} na Telegrame a sledujte informácie o vydaniach a novinky z projektu.",
+      "join": "Pridať sa do kanála",
+      "copy": "Kopírovať prepojenie",
+      "link": "prepojenie na kanál"
+    },
+    "license": {
+      "title": "Licencia",
+      "desc": "Argus je slobodný softvér vydaný na základe licencie GNU Affero General Public License, verzie 3 alebo ktorejkoľvek novšej verzie (AGPL-3.0-or-later). Za podmienok tejto licencie ho môžete ďalej šíriť a upravovať. Argus sa dodáva bez akejkoľvek záruky.",
+      "view": "Zobraziť licenciu"
+    },
+    "notices": {
+      "title": "Súčasti tretích strán",
+      "view": "Zobraziť oznámenia",
+      "dialog": "Oznámenia tretích strán"
+    },
+    "log": {
+      "title": "Denník",
+      "desc": "Diagnostické denníky zostávajú v tomto počítači a neobsahujú príkazové riadky, prihlasovacie údaje ani obsah súborov. Pri hlásení problému priložte denník. Pred zverejnením skontrolujte, či cesty v denníku neobsahujú mená používateľov.",
+      "open": "Otvoriť priečinok denníka"
+    },
+    "diagnostics": {
+      "title": "Diagnostické informácie",
+      "desc": "Skopírujte informácie o aktuálnej verzii, stave spustenej aplikácie, hardvéri a nastaveniach zobrazenia a prilepte ich do hlásenia problému.",
+      "copy": "Kopírovať diagnostické informácie",
+      "unknown": "Neznáme",
+      "version": "Úplná verzia aplikácie Argus",
+      "windows": "Verzia systému Windows",
+      "build": "Typ zostavy",
+      "installation": "Inštalácia",
+      "installed": "Nainštalovaná verzia",
+      "portable": "Prenosná verzia",
+      "source": "Vývojová zostava",
+      "permission": "Aktuálne oprávnenia",
+      "administrator": "Správca",
+      "standard": "Štandardný používateľ",
+      "sampleTime": "Čas snímky (UTC)",
+      "cpuCores": "Jadrá / vlákna CPU",
+      "display": "Aktuálne rozlíšenie obrazovky",
+      "window": "Klientska oblasť okna",
+      "systemScale": "Mierka systému Windows",
+      "fontSize": "Veľkosť písma",
+      "language": "Jazyk rozhrania",
+      "refresh": "Interval obnovovania v popredí",
+      "paused": "Vzorkovanie pozastavené",
+      "sensorReadings": "Stav snímačov v snímke",
+      "row": "{name}: {value}"
+    },
+    "discord": {
+      "title": "Oficiálny server Discord",
+      "join": "Pridať sa na server",
+      "link": "Prepojenie na pozvánku na Discord"
+    }
+  },
+  "sensors": {
+    "title": "Snímače jadra",
+    "desc": "Načítava teplotu CPU, frekvencie a napätia jednotlivých jadier, limity príkonu a otáčky ventilátorov základnej dosky. Vyžaduje sa ovládač PawnIO, ktorý zostane nainštalovaný aj po vypnutí tejto možnosti.",
+    "off": "Vypnuté. Snímače systému Windows zostávajú k dispozícii.",
+    "resume": "Inštalácia ovládača PawnIO nie je dokončená. Aj iné aplikácie môžu stratiť prístup k údajom zo snímačov. Po reštartovaní systému Windows znova zapnite snímače jadra.",
+    "driver": "Webová lokalita PawnIO",
+    "repair": "Opraviť ovládač",
+    "preparing": "Pripravuje sa ovládač. Ak sa zobrazí výzva na udelenie oprávnení správcu, potvrďte ju. Pri prvej inštalácii sa stiahne balík.",
+    "needService": "Najprv nainštalujte službu so zvýšenými oprávneniami a potom zapnite túto možnosť.",
+    "driverUnavailable": "Ovládač PawnIO nie je k dispozícii alebo sa k nemu nedá získať prístup. Kliknutím na možnosť „Opraviť ovládač“ ho môžete znova skontrolovať, preinštalovať alebo spustiť.",
+    "moduleRejected": "Ovládač PawnIO odmietol modul snímačov. Kliknutím na možnosť „Opraviť ovládač“ môžete skontrolovať alebo aktualizovať oficiálny ovládač."
+  },
+  "administrator": {
+    "title": "Spustiť ako správca",
+    "allow": "Povoliť spustenie ako správca",
+    "desc": "Stačí jedno povolenie a Argus sa bude spúšťať ako správca pri prihlásení, pomocou skratiek aj pri otvorení cez Správcu úloh.",
+    "authorized": "Povolené",
+    "off": "Vypnuté",
+    "busy": "Prebieha spracovanie",
+    "repair": "Opraviť oprávnenie",
+    "currentAdmin": "Aktuálny proces: správca",
+    "currentStandard": "Aktuálny proces: štandardné oprávnenia",
+    "restart": "Po prepnutí sa Argus reštartuje. Nastavenia a história sa zachovajú.",
+    "afterOnboarding": "Po udelení oprávnenia pokračujte v nastavovaní. Po jeho dokončení sa Argus reštartuje s vybratými oprávneniami."
+  },
+  "appearance": {
+    "scaleTitle": "Mierka rozhrania",
+    "scaleDesc": "Zmeňte veľkosť textu, ikon a ovládacích prvkov v rozsahu od 80 % do 150 %.",
+    "fontTitle": "Veľkosť písma",
+    "fontDesc": "Základná veľkosť písma je 11–20 px. Nadpisy a doplnkový text sa upravia v rovnakom pomere.",
+    "familyTitle": "Písmo rozhrania",
+    "familyDesc": "Používa sa na všetok text rozhrania. Chýbajúce znaky sa zobrazia systémovými písmami.",
+    "monoTitle": "Písmo s pevnou šírkou",
+    "monoDesc": "Používa sa na cesty, príkazové riadky, sieťové adresy a porty.",
+    "fontDefault": "Predvolené ({name})",
+    "fontMissing": "Písmo {name} nie je nainštalované. Používa sa predvolené písmo.",
+    "fontUnsuitable": "Písmo {name} nedokáže zobraziť text rozhrania. Používa sa predvolené písmo.",
+    "reset": "Obnoviť predvolené",
+    "saveFailed": "Predvoľby rozhrania sa nepodarilo uložiť. Skontrolujte, či možno zapisovať do priečinka s konfiguráciou."
+  },
+  "leaks": {
+    "title": "Upozornenia na úniky prostriedkov",
+    "desc": "Na stránke Procesy označí programy, pri ktorých zrejme dochádza k úniku popisovačov alebo procesov.",
+    "restore": {
+      "one": "Obnoviť {count} ignorovaný program",
+      "few": "Obnoviť {count} ignorované programy",
+      "many": "Obnoviť {count} ignorovaného programu",
+      "other": "Obnoviť {count} ignorovaných programov"
+    }
+  },
+  "ai": {
+    "title": "Povoliť klientov AI",
+    "desc": "Klienti AI v tomto počítači môžu cez MCP čítať údaje o procesoch, výkone, histórii, službách a položkách pri spustení. Nemôžu ukončovať procesy ani meniť nastavenia.",
+    "scope": "Príkazové riadky, názvy kont, sieťové pripojenia a adresy sa vynechajú. Priečinky používateľov sa v cestách zobrazia ako premenné prostredia.",
+    "guide": "Príručka",
+    "error": "Nastavenie sa nepodarilo uložiť: {error}",
+    "state": {
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "failed": "Zlyhalo",
+      "checking": "Kontroluje sa"
+    },
+    "status": {
+      "title": "Stav prístupu",
+      "off": "Vypnuté. Klienti AI sa nemôžu pripojiť.",
+      "waiting": "Čaká sa na pripojenie klienta AI.",
+      "last": "Posledný prístup: {client}, {time}",
+      "unknownClient": "Klient AI",
+      "failed": "Nepodarilo sa vytvoriť lokálny komunikačný kanál (chyba {code}). Vypnite a znova zapnite túto možnosť a skúste to znova."
+    },
+    "client": {
+      "title": "Nastavenie klienta",
+      "desc": "Pridajte tento príkaz do nastavení MCP klienta AI (stdio). Kým klient číta údaje, Argus musí byť spustený.",
+      "copyConfig": "Kopírovať konfiguráciu",
+      "copyCommand": "Kopírovať príkaz",
+      "config": "Konfigurácia MCP",
+      "command": "príkaz"
+    },
+    "prompt": {
+      "title": "Zveriť nastavenie klientovi AI",
+      "desc": "Skopírujte tento pokyn a odošlite ho klientovi AI, ktorý môže spúšťať príkazy alebo upravovať súbory. Klient pridá Argus do svojej konfigurácie MCP.",
+      "copy": "Kopírovať pokyn",
+      "what": "pokyn",
+      "text": "Pridajte Argus ako lokálny server MCP (názov argus, prenos stdio, príkaz `{program}`, argumenty `{args}`) do konfigurácie MCP tohto klienta AI a vysvetlite, ako ju znova načítať, aby sa zmena prejavila."
+    }
+  },
+  "fonts": {
+    "monoDesc": "Vyberte písmo pre cesty, príkazové riadky a sieťové adresy. V zozname sú iba písma s pevnou šírkou.",
+    "search": "Hľadať písma",
+    "loading": "Načítavajú sa nainštalované písma…",
+    "noMatch": "Žiadne zodpovedajúce písma",
+    "sampleTitle": "Procesy a výkon",
+    "sample": "Sledujte procesy, výkon a históriu v reálnom čase a zistite, ktoré programy využívajú prostriedky.",
+    "lacksScript": "V tomto písme chýbajú niektoré znaky jazyka rozhrania. Zobrazia sa systémovými písmami.",
+    "proportionalDigits": "Číslice tohto písma majú rôznu šírku, preto sa meniace hodnoty môžu posúvať do strán.",
+    "notMonospaced": "Toto písmo nemá pevnú šírku, preto znaky v cestách a adresách nebudú v stĺpcoch zarovnané.",
+    "apply": "Použiť"
+  },
+  "unread": {
+    "title": "Súbor nastavení sa nepodarilo načítať",
+    "notice": "V tejto relácii sa používajú predvolené nastavenia a zmeny sa neuložia. Zaznamenávanie histórie, klávesová skratka a vyhľadávanie aktualizácií sú pozastavené. Ak chcete obnoviť svoje nastavenia, zatvorte program, ktorý súbor používa, a reštartujte Argus."
+  },
+  "search": {
+    "placeholder": "Hľadať v nastaveniach",
+    "noMatch": "Žiadne zodpovedajúce nastavenia"
+  },
+  "transfer": {
+    "title": "Konfiguračný súbor",
+    "desc": "Exportujte nastavenia a predvoľby rozhrania do súboru, ktorý môžete importovať v inom počítači alebo po preinštalovaní. Po importe sa Argus reštartuje.",
+    "excluded": "Export nezahŕňa históriu ani položky viazané na konkrétny počítač (spustenie pri prihlásení, oprávnenia, prístup pre AI, GPU, priečinky a polohy okien).",
+    "export": "Exportovať…",
+    "import": "Importovať…",
+    "filter": "Konfigurácia aplikácie Argus",
+    "fileStem": "Argus-config",
+    "exported": "Konfiguračný súbor sa exportoval.",
+    "confirm": {
+      "title": "Importovať konfiguráciu",
+      "body": "Aktuálne nastavenia a predvoľby rozhrania sa nahradia a Argus sa reštartuje.\n\nExportované z aplikácie Argus {version}, {time}",
+      "action": "Importovať a reštartovať"
+    },
+    "error": {
+      "export": "Konfiguračný súbor sa nepodarilo exportovať: {error}",
+      "read": "Konfiguračný súbor sa nepodarilo načítať: {error}",
+      "tooLarge": "Konfiguračný súbor je väčší ako 4 MiB a nedá sa importovať.",
+      "notConfig": "Vybratý súbor nie je konfiguračným súborom aplikácie Argus.",
+      "newerVersion": "Tento konfiguračný súbor sa exportoval z novšej verzie aplikácie Argus. Najskôr aktualizujte Argus.",
+      "corrupt": "Konfiguračný súbor je poškodený a nedá sa importovať.",
+      "apply": "Konfiguráciu sa nepodarilo importovať: {error}",
+      "restart": "Konfigurácia sa importovala, ale Argus sa nepodarilo reštartovať: {error}"
+    }
+  },
+  "confirmEnd": {
+    "title": "Vyžadovať potvrdenie pred ukončením úlohy"
+  }
+}

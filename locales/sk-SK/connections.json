@@ -1,0 +1,64 @@
+{
+  "filter": {
+    "all": {
+      "label": "Všetky"
+    },
+    "listen": {
+      "label": "Načúvajúce"
+    },
+    "established": {
+      "label": "Nadviazané"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "Načúva",
+    "established": "Nadviazané",
+    "synSent": "SYN odoslaný",
+    "synReceived": "SYN prijatý",
+    "finWait1": "Zatvára sa",
+    "finWait2": "Zatvára sa",
+    "closeWait": "Čaká na zatvorenie",
+    "closing": "Zatvára sa",
+    "lastAck": "Zatvára sa",
+    "timeWait": "Čaká na uplynutie lehoty",
+    "closed": "Zatvorené"
+  },
+  "menu": {
+    "end": "Ukončiť {name}",
+    "close": "Zavrieť toto pripojenie",
+    "copyLocal": "Kopírovať lokálnu adresu",
+    "copyRemote": "Kopírovať vzdialenú adresu"
+  },
+  "copied": {
+    "local": "lokálna adresa",
+    "remote": "vzdialená adresa"
+  },
+  "search": "Port, adresa alebo proces, napr. 8080",
+  "column": {
+    "process": "Proces",
+    "protocol": "Protokol",
+    "localAddress": "Lokálna adresa",
+    "localPort": "Lokálny port",
+    "remoteAddress": "Vzdialená adresa",
+    "remotePort": "Vzdialený port"
+  },
+  "exited": "Skončil",
+  "unowned": "Bez vlastníckeho procesu",
+  "loading": "Načítavajú sa pripojenia…",
+  "noMatch": "Žiadne zodpovedajúce pripojenia",
+  "noMatchPort": "Nenašli sa zodpovedajúce pripojenia. Port {port} nepoužíva žiadny program.",
+  "clearFilter": "Vymazať filtre",
+  "note": "Dvojitým kliknutím na pripojenie prejdete na jeho proces.",
+  "close": {
+    "failed": "Pripojenie {local} → {remote} sa nepodarilo zavrieť. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Systém Windows operáciu odmietol aj s oprávneniami správcu."
+    }
+  }
+}
