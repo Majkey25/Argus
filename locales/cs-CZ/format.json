@@ -1,0 +1,17 @@
+{
+  "missing": "—",
+  "uptime": {
+    "days": "{days} d {hours} h",
+    "hours": "{hours} h {minutes} min",
+    "minutes": "{minutes} min {seconds} s"
+  },
+  "uptimeExact": "{days}<u>d</u> {clock}",
+  "sinceBoot": "Při spuštění systému",
+  "monthDay": "{day}. {month}",
+  "monthNames": "led úno bře dub kvě čvn čvc srp zář říj lis pro",
+  "dateTime": "{date}, {time}",
+  "range": {
+    "times": "{from} – {to}",
+    "dates": "{from} – {to}"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "loadingProcesses": "Načítají se procesy…",
+  "nav": {
+    "expand": "Rozbalit navigaci",
+    "collapse": "Sbalit navigaci",
+    "resize": "Změnit velikost navigace"
+  },
+  "page": {
+    "processes": "Procesy",
+    "performance": "Výkon",
+    "services": "Služby",
+    "startup": "Po spuštění",
+    "network": "Připojení",
+    "history": "Historie",
+    "components": "Součásti",
+    "settings": "Nastavení",
+    "about": "O aplikaci"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Správce",
+    "service": "Služba se zvýšenými oprávněními",
+    "standard": "Běžný uživatel"
+  },
+  "interval": {
+    "label": "Frekvence obnovování",
+    "option": "Po {seconds} s"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Při minimalizaci okna Argus kvůli úspoře prostředků obnovoval údaje po {to} s místo po {from} s.",
+      "tray": "V oznamovací oblasti Argus kvůli úspoře prostředků obnovoval údaje po {to} s místo po {from} s.",
+      "adjust": "Upravit",
+      "quiet": "Nepřipomínat"
+    }
+  },
+  "pause": "Pozastavit aktualizace",
+  "resume": "Obnovit aktualizace",
+  "window": {
+    "onTop": "Vždy navrchu",
+    "onTopOff": "Vypnout zobrazení vždy navrchu"
+  },
+  "more": {
+    "label": "Další akce",
+    "runTask": "Spustit novou úlohu…",
+    "fileLock": "Najít procesy používající soubor…",
+    "fileLockDetail": "Nebo přetáhněte soubory",
+    "exportCsv": "Exportovat aktuální stránku jako CSV…",
+    "csvFile": "Soubory CSV",
+    "csvSaved": "Soubor CSV byl exportován.",
+    "csvFailed": "Soubor CSV se nepodařilo uložit. Ověřte, že do složky lze zapisovat a soubor se nepoužívá.",
+    "csvRows": {
+      "one": "{count} řádek",
+      "few": "{count} řádky",
+      "many": "{count} řádku",
+      "other": "{count} řádků"
+    }
+  },
+  "details": {
+    "label": "Panel podrobností",
+    "mode": {
+      "open": "Vždy zobrazit",
+      "auto": "Zobrazit při výběru procesu",
+      "closed": "Skrýt"
+    },
+    "current": "Panel podrobností: {mode}",
+    "next": "Kliknutím nastavíte „{mode}“. Pravým tlačítkem vyberete jiný režim"
+  },
+  "search": {
+    "processes": "Hledat název, PID, cestu nebo službu",
+    "short": "Hledat",
+    "clear": "Vymazat hledání"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Aplikace"
+    },
+    "tree": {
+      "label": "Strom"
+    },
+    "list": {
+      "label": "Seznam"
+    }
+  },
+  "status": {
+    "threads": "Vlákna",
+    "handles": "Popisovače",
+    "cached": "V mezipaměti",
+    "pagedPool": "Stránkovaný fond",
+    "uptime": "Doba běhu",
+    "orderHeld": "Řazení pozastaveno",
+    "orderHeldHint": "Ukazatel je nad seznamem procesů. Hodnoty se aktualizují, ale řádky se znovu seřadí, až ukazatel opustí seznam.",
+    "paused": "Aktualizace pozastaveny",
+    "holdHint": "Na stránce Procesy nebo Výkon můžete aktualizace krátce pozastavit podržením Ctrl",
+    "interval": "Aktualizace po {seconds} s",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\nKliknutím zobrazíte novinky této verze, pravým tlačítkem zkopírujete číslo verze"
+  },
+  "star": {
+    "title": "Dejte Argusu hvězdičku na GitHubu",
+    "body": "Argus je zdarma a má otevřený zdrojový kód. Hvězdičkou na GitHubu pomůžete dalším uživatelům Argus objevit a podpoříte jeho vývoj.",
+    "open": "Dát hvězdičku na GitHubu",
+    "quiet": "Nepřipomínat",
+    "off": "Připomenutí hvězdičky je vypnuté. Znovu ho můžete zapnout v Nastavení.",
+    "settings": "Otevřít nastavení"
+  },
+  "portable": {
+    "title": "Toto je přenosná verze",
+    "body": "Přenosná verze nemá aktualizace přímo v aplikaci, zástupce v nabídce Start ani položku pro odinstalaci. Službu neaktualizuje automaticky. Pro každodenní používání doporučujeme instalovanou verzi. Nastavení i historie zůstanou zachovány.",
+    "website": "Stáhnout z webu",
+    "github": "Stáhnout z GitHubu"
+  },
+  "pickWindow": {
+    "label": "Najít proces okna",
+    "hint": "Přetáhněte na okno a uvolněním najděte jeho proces",
+    "dragNotice": "Přetáhněte zaměřovač na požadované okno. Po uvolnění se vybere jeho proces."
+  }
+}

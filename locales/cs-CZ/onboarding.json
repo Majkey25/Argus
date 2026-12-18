@@ -1,0 +1,88 @@
+{
+  "skip": "Přeskočit",
+  "back": "Zpět",
+  "next": "Další",
+  "finish": "Začít",
+  "saveFailed": "Nastavení se nepodařilo uložit. {error}",
+  "welcome": {
+    "title": "Vítejte v Argusu",
+    "body": "Argus je moderní správce úloh pro Windows. Zobrazuje procesy, výkon, služby, aplikace po spuštění a síťová připojení a uchovává historii využití prostředků. V několika krocích si nastavíte to nejdůležitější. Každý krok můžete přeskočit a vše později změnit v Nastavení."
+  },
+  "display": {
+    "title": "Zobrazení a obnovování",
+    "navHint": "Postranní panel ve výchozím nastavení zobrazuje jen ikony. Po rozbalení uvidíte i názvy stránek.",
+    "motionHint": "Přechody při přepínání stránek a otevírání nabídek a dialogových oken.",
+    "intervalHint": "Kratší intervaly poskytují aktuálnější data, ale Argus sám spotřebuje více prostředků."
+  },
+  "background": {
+    "title": "Běh na pozadí",
+    "body": "Argus může zůstat v oznamovací oblasti, zaznamenávat historii a uplatňovat pravidla. Kdykoli ho můžete znovu otevřít.",
+    "autostartHint": "Spustí se v oznamovací oblasti bez otevření okna.",
+    "hotkey": "Stisknutím {hotkey} kdykoli zobrazíte nebo skryjete Argus. Zkratku můžete změnit v Nastavení.",
+    "hotkeyOff": "Zkratka pro zobrazení a skrytí Argusu je vypnutá. Můžete ji znovu zapnout v Nastavení.",
+    "hotkeyTaken": "Zkratku {shortcut} používá systém Windows nebo jiná aplikace (možná další spuštěná instance Argusu). V Nastavení zvolte jinou kombinaci.",
+    "hotkeyProblem": "{problem} Zkratku můžete změnit v Nastavení."
+  },
+  "components": {
+    "title": "Oznamovací oblast a monitory",
+    "body": "Sledujte stav systému bez otevření okna. Aktuální hodnoty lze zobrazovat v oznamovací oblasti, na hlavním panelu i na ploše.",
+    "trayHint": "Všechny styly kromě ikony aplikace zobrazují aktuální vytížení CPU.",
+    "taskbarHint": "Zobrazuje údaje o CPU, paměti a další hodnoty na hlavním panelu.",
+    "desktopHint": "Zobrazuje hodnoty v malém okně na ploše.",
+    "more": "Hodnoty, styly a prahové hodnoty vyberete na stránce Součásti."
+  },
+  "update": {
+    "title": "Aktualizace",
+    "body": "Argus stahuje nové verze z GitHub Releases. Ověřuje podpis instalačních programů a bez potvrzení nic nenainstaluje.",
+    "checkHint": "Asi minutu po spuštění a pak jednou denně.",
+    "notifyHint": "Když je Argus skrytý nebo neaktivní, používá oznámení Windows.",
+    "betaHint": "Kanál Beta nabízí i předběžné verze. K novým funkcím se dostanete dříve, ale aplikace může být méně stabilní.",
+    "routeAuto": "Automaticky",
+    "unavailable": "Tato verze se nemůže sama aktualizovat."
+  },
+  "privilege": {
+    "title": "Služba se zvýšenými oprávněními (volitelné)",
+    "body": "Argus ve výchozím nastavení běží jako běžný uživatel. U některých systémových procesů proto nemůže číst údaje, měnit je ani procesy ukončovat. Volitelná služba se zvýšenými oprávněními běží na pozadí pod účtem SYSTEM. Argus s ní může:",
+    "bodyElevated": "Argus běží jako správce, takže ke správě procesů službu se zvýšenými oprávněními nepotřebuje. Senzory jádra a nahrazení Správce úloh ji ale vyžadují. Tato volitelná služba běží na pozadí pod účtem SYSTEM. Argus s ní může:",
+    "features": {
+      "end": "Ukončovat, pozastavovat a obnovovat procesy jiných uživatelů kromě kritických systémových procesů",
+      "tune": "Nastavovat prioritu a režim efektivity (i pomocí pravidel) a prioritu I/O a paměti",
+      "inspect": "Zobrazovat zámky souborů, síťový a diskový provoz jednotlivých procesů a údaje SMART disků",
+      "control": "Ovládat a odstraňovat služby Windows a ukončovat síťová připojení",
+      "sensors": "Zpřístupnit senzory jádra (ovladač se zapíná samostatně)"
+    },
+    "risk": "Oprávnění platí pro aktuální účet ve Windows. Funkce může využít jakýkoli program spuštěný pod tímto účtem, čímž fakticky získá část práv správce. Službu instalujte pouze na účet, který používáte jen vy.",
+    "replace": "V dalších krocích můžete zapnout senzory jádra a nahradit Správce úloh.",
+    "manage": "V části Nastavení → Oprávnění najdete podrobnosti a můžete službu aktualizovat nebo přeinstalovat."
+  },
+  "sensors": {
+    "title": "Senzory jádra (volitelné)",
+    "body": "Čtení teploty a příkonu z vnitřních senzorů procesoru.",
+    "install": "Instalace nebo spuštění ovladače PawnIO vyžaduje oprávnění správce.",
+    "checking": "Kontroluje se stav",
+    "enabled": "Zapnuto",
+    "disabled": "Nezapnuto",
+    "needsService": "Nejprve nainstalujte a spusťte službu se zvýšenými oprávněními. Pokud se k existující službě nelze připojit, můžete ji aktualizovat v Nastavení.",
+    "configureService": "Nastavit službu",
+    "enable": "Zapnout senzory jádra",
+    "manage": "Údaje najdete na stránce Výkon. Senzory vypnete v části Nastavení → Oprávnění. Vypnutím se sdílený ovladač neodinstaluje."
+  },
+  "taskManager": {
+    "title": "Nahradit Správce úloh (volitelné)",
+    "body": "Po zapnutí se přes Ctrl+Shift+Esc, volbu Správce úloh v místní nabídce hlavního panelu i ostatní způsoby otevření Správce úloh spustí Argus.",
+    "scope": "Změna platí pro celý počítač. Ostatním účtům se dál otevře Správce úloh systému Windows. Pokud Argus nelze spustit, otevře se Správce úloh systému Windows.",
+    "undo": "Nahrazení můžete kdykoli vypnout v části Nastavení → Oprávnění. Samostatný nástroj pro obnovení funguje i v případě, že se rozhraní nebo služba nespustí.",
+    "needsService": "Nahrazení vyžaduje službu se zvýšenými oprávněními. Nejprve ji v příslušném kroku nainstalujte a spusťte."
+  },
+  "tips": {
+    "title": "Vše je připraveno",
+    "body": "Pár tipů pro rychlejší práci:",
+    "pages": "Klávesami {keys} nebo {cycle} přepnete stránku, pomocí {search} na ní vyhledáte",
+    "menu": "Kliknutím pravým tlačítkem na proces ho můžete ukončit, změnit jeho prioritu, zapnout režim efektivity nebo přidat pravidlo. Podržením Ctrl nebo Shift při kliknutí vyberete více procesů najednou",
+    "pick": "Přetáhněte zaměřovač vpravo nahoře na libovolné okno a najděte jeho proces",
+    "drop": "Přetažením souboru nebo složky do okna zjistíte, které procesy je používají",
+    "history": "Na stránce Historie najdete využití prostředků a nejnáročnější procesy v daném okamžiku. Volba Pozorovat proces v místní nabídce procesu průběžně zaznamenává údaje vybraného programu",
+    "ai": "V části Nastavení → Přístup pro AI povolíte klientům AI na tomto počítači číst údaje o procesech, výkonu a historii přes MCP",
+    "reopen": "Průvodce můžete kdykoli znovu otevřít na stránce O aplikaci."
+  }
+}

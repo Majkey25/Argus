@@ -1,0 +1,66 @@
+{
+  "title": "Co používá soubor",
+  "intro": "Přetáhněte do okna soubor nebo složku ke kontrole.",
+  "dropZone": "Přetáhněte do okna soubory nebo složky, případně",
+  "pickFile": "Vybrat soubor",
+  "pickFolder": "Vybrat složku",
+  "recheck": "Zkontrolovat znovu",
+  "checking": "Probíhá kontrola…",
+  "error": {
+    "notFound": "Soubor nebo složku se nepodařilo najít.",
+    "failed": "Kontrola selhala: {error}"
+  },
+  "none": "Nebyl nalezen žádný proces, který by používal tuto cestu.",
+  "found": {
+    "one": "Byl nalezen {count} proces, který používá tyto soubory nebo složky.",
+    "few": "Byly nalezeny {count} procesy, které používají tyto soubory nebo složky.",
+    "many": "Bylo nalezeno {count} procesu, které používají tyto soubory nebo složky.",
+    "other": "Bylo nalezeno {count} procesů, které používají tyto soubory nebo složky."
+  },
+  "kind": {
+    "service": "Služba",
+    "explorer": "Průzkumník souborů",
+    "console": "Konzola",
+    "critical": "Kritický pro systém"
+  },
+  "service": "Služba {name}",
+  "handleCount": {
+    "one": "{count} popisovač",
+    "few": "{count} popisovače",
+    "many": "{count} popisovače",
+    "other": "{count} popisovačů"
+  },
+  "showProcess": "Zobrazit v části Procesy",
+  "end": "Ukončit úlohu",
+  "checked": {
+    "one": "Byl zkontrolován {count} soubor. {handles}",
+    "few": "Byly zkontrolovány {count} soubory. {handles}",
+    "many": "Bylo zkontrolováno {count} souboru. {handles}",
+    "other": "Bylo zkontrolováno {count} souborů. {handles}"
+  },
+  "handles": {
+    "service": {
+      "one": "Služba se zvýšenými oprávněními zkontrolovala {count} popisovač.",
+      "few": "Služba se zvýšenými oprávněními zkontrolovala {count} popisovače.",
+      "many": "Služba se zvýšenými oprávněními zkontrolovala {count} popisovače.",
+      "other": "Služba se zvýšenými oprávněními zkontrolovala {count} popisovačů."
+    },
+    "local": {
+      "one": "Místně byl zkontrolován {count} popisovač.",
+      "few": "Místně byly zkontrolovány {count} popisovače.",
+      "many": "Místně bylo zkontrolováno {count} popisovače.",
+      "other": "Místně bylo zkontrolováno {count} popisovačů."
+    },
+    "unfinished": "Dotaz na popisovače nebyl dokončen."
+  },
+  "incomplete": "Výsledky nejsou úplné. Nepřístupné procesy: {denied}. Nečitelné popisovače: {skipped}. Dotazy s překročeným časovým limitem: {timeouts}. {limit}",
+  "limitReached": "Byl dosažen limit dotazů.",
+  "serviceHint": "Chcete-li zkontrolovat více systémových procesů, zapněte v Nastavení službu se zvýšenými oprávněními.",
+  "unchecked": {
+    "one": "Nepodařilo se zkontrolovat {count} další soubor.",
+    "few": "Nepodařilo se zkontrolovat {count} další soubory.",
+    "many": "Nepodařilo se zkontrolovat {count} dalšího souboru.",
+    "other": "Nepodařilo se zkontrolovat {count} dalších souborů."
+  },
+  "truncated": "Složka obsahuje příliš mnoho souborů. Zkontrolováno bylo jen prvních {count}."
+}

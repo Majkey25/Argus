@@ -1,0 +1,64 @@
+{
+  "filter": {
+    "all": {
+      "label": "Vše"
+    },
+    "listen": {
+      "label": "Naslouchá"
+    },
+    "established": {
+      "label": "Navázáno"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "Naslouchá",
+    "established": "Navázáno",
+    "synSent": "SYN odeslán",
+    "synReceived": "SYN přijat",
+    "finWait1": "Ukončuje se",
+    "finWait2": "Ukončuje se",
+    "closeWait": "Čeká na ukončení",
+    "closing": "Ukončuje se",
+    "lastAck": "Ukončuje se",
+    "timeWait": "Čeká na vypršení lhůty",
+    "closed": "Ukončeno"
+  },
+  "menu": {
+    "end": "Ukončit {name}",
+    "close": "Ukončit toto připojení",
+    "copyLocal": "Kopírovat místní adresu",
+    "copyRemote": "Kopírovat vzdálenou adresu"
+  },
+  "copied": {
+    "local": "místní adresa",
+    "remote": "vzdálená adresa"
+  },
+  "search": "Port, adresa nebo proces, např. 8080",
+  "column": {
+    "process": "Proces",
+    "protocol": "Protokol",
+    "localAddress": "Místní adresa",
+    "localPort": "Místní port",
+    "remoteAddress": "Vzdálená adresa",
+    "remotePort": "Vzdálený port"
+  },
+  "exited": "Ukončen",
+  "unowned": "Bez přiřazeného procesu",
+  "loading": "Načítání připojení…",
+  "noMatch": "Žádná odpovídající připojení",
+  "noMatchPort": "Žádná odpovídající připojení. Port {port} nepoužívá žádný program",
+  "clearFilter": "Vymazat filtry",
+  "note": "Poklikáním na připojení přejdete k jeho procesu.",
+  "close": {
+    "failed": "Připojení {local} → {remote} se nepodařilo ukončit. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Systém Windows operaci zamítl i s oprávněním správce."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Spustit novou úlohu",
+  "description": "Otevřete aplikaci, složku nebo dokument. Můžete zadat i argumenty pro spuštění.",
+  "command": "Otevřít",
+  "placeholder": "explorer.exe nebo cesta k aplikaci",
+  "browse": "Procházet…",
+  "administrator": "Spustit jako správce",
+  "administratorHint": "Před spuštěním je nutný souhlas systému Windows.",
+  "run": "Spustit",
+  "running": "Spouští se…",
+  "waiting": "Čeká se, až systém Windows dokončí spuštění úlohy nebo požádá o souhlas.",
+  "started": "Nová úloha byla odeslána ke spuštění.",
+  "code": "Kód chyby: {code}",
+  "explorer": {
+    "title": "Restartovat Průzkumníka Windows",
+    "restart": "Restartovat",
+    "confirm": "Plocha a hlavní panel na chvíli zmizí. Restartování může ovlivnit okna Průzkumníka i probíhající operace se soubory.",
+    "restarting": "Restartuje se Průzkumník Windows…",
+    "done": "Průzkumník Windows byl restartován. Plocha a hlavní panel jsou připravené.",
+    "recover": "Spustit Průzkumníka Windows",
+    "errorCode": "{error} ({code})",
+    "error": {
+      "stale": "Průzkumník Windows se ukončil nebo změnil. Aktualizujte seznam a zkuste to znovu.",
+      "unsupported": "Tato instance Průzkumníka nepodporuje bezpečné restartování. Zůstala otevřená.",
+      "permission": "K Průzkumníku aktuální plochy se nepodařilo získat přístup. Nebyl ukončen.",
+      "prepare": "Prostředí pro restartování Průzkumníka se nepodařilo připravit. Průzkumník nebyl ukončen.",
+      "shutdown": "Restartování Průzkumníka Windows se nedokončilo. Zkuste to za chvíli znovu.",
+      "restore": "Průzkumník Windows se neobnovil. Znovu ho otevřete příkazem „Spustit Průzkumníka Windows“.",
+      "busy": "Průzkumník Windows se už restartuje. Zkuste to za chvíli znovu."
+    }
+  },
+  "error": {
+    "invalid": "Zadejte platný název aplikace, cestu nebo příkaz o délce nejvýše 8192 znaků.",
+    "emptyUser": "Zadejte platné jméno cílového uživatele (například DOMAIN\\User nebo název místního účtu).",
+    "cancelled": "Žádost o souhlas ve Windows byla zrušena. Úloha nebyla spuštěna.",
+    "notFound": "Aplikaci nebo cestu se nepodařilo najít. Zkontrolujte zadané údaje nebo vyberte Procházet.",
+    "accessDenied": "Systém Windows spuštění zamítl. Zkontrolujte přístupová oprávnění.",
+    "logonFailed": "Uživatelské jméno nebo heslo není správné nebo se k tomuto účtu nelze přihlásit interaktivně.",
+    "identityUnavailable": "Pro vybranou systémovou identitu se nepodařilo získat token. Ověřte, že příslušná služba systému Windows není zakázaná.",
+    "standardUnavailable": "Prostředí pro spuštění s běžnými oprávněními se nepodařilo připravit.",
+    "elevationRequired": "Tato aplikace vyžaduje oprávnění správce. Vyberte Spustit jako správce a zkuste to znovu.",
+    "noAssociation": "K této položce není přidružena žádná aplikace.",
+    "busy": "Stále se zpracovává jiný požadavek na spuštění. Zkuste to za chvíli znovu.",
+    "os": "Systému Windows se nepodařilo spustit tuto úlohu."
+  },
+  "identity": {
+    "label": "Spustit jako",
+    "standard": "Aktuální uživatel (běžná oprávnění)",
+    "administrator": "Aktuální uživatel (správce)",
+    "otherUser": "Jiný uživatel…",
+    "system": "SYSTEM",
+    "trustedInstaller": "TrustedInstaller"
+  },
+  "allPrivileges": "Povolit všechna oprávnění",
+  "allPrivilegesHint": "Povolí všechna oprávnění obsažená v cílovém tokenu (ladění, zálohování, obnovení, převzetí vlastnictví a další).",
+  "otherUser": {
+    "user": "Uživatelské jméno",
+    "userPlaceholder": "DOMAIN\\User nebo místní účet",
+    "pickSession": "Vybrat přihlášený účet",
+    "password": "Heslo",
+    "passwordPlaceholder": "Heslo účtu (pokud účet nemá heslo, nechte prázdné)",
+    "showPassword": "Zobrazit heslo",
+    "hidePassword": "Skrýt heslo",
+    "elevatedHint": "Úloha se spustí s tokenem správce cílového účtu. Pokud Argus běží s běžnými oprávněními, nejprve požádá Windows o souhlas."
+  },
+  "danger": {
+    "hint": "Tato identita může měnit chráněné systémové soubory a registr.",
+    "title": "Upozornění na vysoká oprávnění",
+    "intro": "Úloha poběží pod vybranou identitou se zvolenými oprávněními a bude moci měnit chráněné systémové soubory i registr. Chyby mohou poškodit systém Windows nebo způsobit ztrátu dat. Než budete pokračovat, zkontrolujte níže uvedený příkaz a jeho argumenty.",
+    "identityWithPrivileges": "{identity} · Všechna oprávnění",
+    "confirm": "Přesto spustit"
+  }
+}

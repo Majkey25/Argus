@@ -1,0 +1,72 @@
+{
+  "location": {
+    "hkcuRun": "Registr (aktuální uživatel)",
+    "hklmRun": "Registr (všichni uživatelé)",
+    "hklmRun32": "Registr (všichni uživatelé, 32bitový)",
+    "userFolder": "Složka Po spuštění (aktuální uživatel)",
+    "commonFolder": "Složka Po spuštění (všichni uživatelé)",
+    "package": "Balíček aplikace (aktuální uživatel)",
+    "userTask": "Naplánovaná úloha (aktuální uživatel)",
+    "commonTask": "Naplánovaná úloha (všichni uživatelé)",
+    "systemTask": "Naplánovaná úloha (SYSTEM)",
+    "otherTask": "Naplánovaná úloha (jiný uživatel)"
+  },
+  "menu": {
+    "copyCommand": "Kopírovat příkaz"
+  },
+  "delete": {
+    "title": "Odebrat aplikaci {name} ze seznamu Po spuštění?",
+    "registry": "Položka „{entry}“ bude odstraněna z umístění {location}. Tuto akci nelze vrátit zpět. Samotný program zůstane zachován.",
+    "file": "Položka „{entry}“ v umístění {location} bude přesunuta do Koše. Samotný program zůstane zachován.",
+    "program": "Soubor „{entry}“ v umístění {location} bude přesunut do Koše. Jde přímo o program nebo skript, který se spouští při startu systému.",
+    "task": "Naplánovaná úloha „{entry}“ bude odstraněna z Plánovače úloh. Tuto akci nelze vrátit zpět. Samotný program zůstane zachován.",
+    "done": "Aplikace {name} byla odebrána ze seznamu Po spuštění.",
+    "error": {
+      "accessDenied": "Přístup byl odepřen. Aplikaci {name} se nepodařilo odebrat ze seznamu Po spuštění. U položek pro všechny uživatele musíte spustit Argus jako správce. Ostatní položky mohou být chráněné oprávněními k souborům nebo registru.",
+      "taskAccessDenied": "Přístup byl odepřen. Naplánovanou úlohu {name} se nepodařilo odstranit. Spusťte Argus jako správce a zkuste to znovu.",
+      "taskAccessDeniedElevated": "Přístup byl odepřen. Naplánovanou úlohu {name} se nepodařilo odstranit, ani když Argus běží jako správce.",
+      "notFound": "Položka {name} nebyla v seznamu Po spuštění nalezena.",
+      "refused": "Aplikaci {name} nelze odebrat ze seznamu Po spuštění. Úlohy po spuštění z balíčků aplikací lze pouze zakázat.",
+      "generic": "Aplikaci {name} se nepodařilo odebrat ze seznamu Po spuštění: {error}"
+    },
+    "disableOnly": "Lze pouze zakázat"
+  },
+  "copied": {
+    "command": "příkaz"
+  },
+  "search": "Hledat podle názvu, vydavatele nebo příkazu",
+  "column": {
+    "publisher": "Vydavatel",
+    "location": "Umístění"
+  },
+  "missing": {
+    "label": "Chybí soubor",
+    "title": "Program, na který tento příkaz odkazuje, už neexistuje. Položku můžete zakázat"
+  },
+  "toggle": {
+    "enable": "Povolit {name}",
+    "disable": "Zakázat {name}",
+    "error": {
+      "accessDenied": "Přístup byl odepřen. Položku {name} v seznamu Po spuštění se nepodařilo změnit. U položek a naplánovaných úloh pro všechny uživatele, jiné účty nebo účet SYSTEM musíte spustit Argus jako správce.",
+      "taskAccessDenied": "Přístup byl odepřen. Naplánovanou úlohu {name} se nepodařilo změnit. Spusťte Argus jako správce a zkuste to znovu.",
+      "taskAccessDeniedElevated": "Přístup byl odepřen. Naplánovanou úlohu {name} se nepodařilo změnit, ani když Argus běží jako správce.",
+      "notFound": "Položka {name} nebyla v seznamu Po spuštění nalezena.",
+      "refused": "Položku {name} v seznamu Po spuštění nelze změnit."
+    }
+  },
+  "blocked": {
+    "unavailable": "Stav této úlohy po spuštění se nepodařilo načíst. K žádným změnám nedošlo."
+  },
+  "stateUnavailable": "Nedostupné",
+  "loading": "Načítají se aplikace po spuštění…",
+  "noMatch": "Žádné odpovídající aplikace po spuštění",
+  "summary": "Povoleno: {enabled} z {total}",
+  "note": "Zakázané položky lze znovu povolit. Ke změně položky po spuštění pro všechny uživatele potřebujete oprávnění správce.",
+  "locationFilter": {
+    "all": "Všechna",
+    "registry": "Registr",
+    "folder": "Složka Po spuštění",
+    "package": "Balíček aplikace",
+    "task": "Naplánovaná úloha"
+  }
+}

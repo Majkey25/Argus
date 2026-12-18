@@ -1,0 +1,89 @@
+{
+  "state": {
+    "running": "Spuštěno",
+    "stopped": "Zastaveno",
+    "startPending": "Spouští se",
+    "stopPending": "Zastavuje se",
+    "paused": "Pozastaveno",
+    "pausePending": "Pozastavuje se",
+    "continuePending": "Obnovuje se"
+  },
+  "startType": {
+    "auto": "Automaticky",
+    "autoDelayed": "Automaticky (zpožděné spuštění)",
+    "manual": "Ručně",
+    "disabled": "Zakázáno",
+    "boot": "Při zavádění",
+    "system": "Systém",
+    "pending": "Po restartování: {type}"
+  },
+  "filter": {
+    "all": "Všechny",
+    "running": "Spuštěné",
+    "stopped": "Zastavené"
+  },
+  "search": "Hledat podle názvu, popisu nebo PID",
+  "control": {
+    "start": "Spustit službu",
+    "stop": "Zastavit službu",
+    "restart": "Restartovat službu",
+    "openConsoleTitle": "Otevřít konzolu Služby systému Windows"
+  },
+  "menu": {
+    "startType": "Typ spouštění: {type}",
+    "copyName": "Kopírovat název služby"
+  },
+  "delete": {
+    "title": "Odstranit službu {name}?",
+    "body": "Služba {service} bude odstraněna včetně nastavení. Tuto akci nelze vrátit zpět. Programové soubory služby zůstanou zachovány.",
+    "running": "Služba se ještě nezastavila. Systém Windows ji odstraní, jakmile se zastaví.",
+    "system": "Spustitelný soubor služby je ve složce Windows. Po odstranění služby mohou některé systémové funkce přestat fungovat nebo se systém Windows nemusí spustit.",
+    "done": "Služba {name} byla odstraněna.",
+    "pending": "Služba {name} je označená k odstranění. Systém Windows ji odstraní, jakmile se zastaví a nebude ji používat žádný jiný program.",
+    "error": {
+      "accessDenied": "Přístup byl odepřen. Službu {name} se nepodařilo odstranit. Zapněte v Nastavení službu se zvýšenými oprávněními nebo spusťte Argus jako správce.",
+      "notFound": "Služba {name} nebyla nalezena.",
+      "refused": "Službu {name} nelze odstranit.",
+      "serviceOutdated": "Přístup byl odepřen. Službu {name} se nepodařilo odstranit. Verze služby se zvýšenými oprávněními není kompatibilní. Aktualizujte službu a zkuste to znovu.",
+      "generic": "Službu {name} se nepodařilo odstranit: {error}",
+      "accessDeniedPrivileged": "Systém Windows zamítl požadavek na odstranění služby „{name}“. Služba může být chráněná systémem Windows nebo bezpečnostním softwarem."
+    }
+  },
+  "copied": {
+    "name": "název služby"
+  },
+  "column": {
+    "display": "Služba",
+    "startType": "Typ spouštění",
+    "description": "Popis"
+  },
+  "loading": "Načítají se služby…",
+  "noMatch": "Žádné odpovídající služby",
+  "clearFilter": "Zrušit filtry",
+  "summary": "Spuštěno: {running} z {total}",
+  "manageHint": "Ke správě většiny služeb je potřeba služba se zvýšenými oprávněními nebo oprávnění správce.",
+  "packaged": {
+    "title": "Změnit typ spouštění v registru?",
+    "body": "Systém Windows zamítl změnu typu spouštění služby „{name}“, která je součástí balíčku aplikace. Argus může uložit hodnotu „{type}“ do klíče služby v registru.\n\nPokud je nutné restartovat Windows, uvidíte to v seznamu služeb. Aktualizace aplikace může obnovit předchozí typ spouštění.",
+    "confirm": "Zapsat do registru",
+    "done": "Typ spouštění byl zapsán do registru."
+  },
+  "error": {
+    "accessDenied": "Přístup ke službě „{name}“ byl odepřen. Zapněte v Nastavení službu se zvýšenými oprávněními nebo spusťte Argus jako správce.",
+    "notFound": "Služba {name} nebyla nalezena.",
+    "refused": "Argus nemůže změnit službu {name}.",
+    "serviceOutdated": "Službu {name} se nepodařilo změnit, protože přístup byl odepřen. Verze služby se zvýšenými oprávněními není kompatibilní. Aktualizujte službu a zkuste to znovu.",
+    "accessDeniedPrivileged": "Systém Windows zamítl změnu služby „{name}“. Služba může být chráněná systémem Windows nebo bezpečnostním softwarem."
+  },
+  "failed": {
+    "start": "Službu {name} se nepodařilo spustit: {error}",
+    "stop": "Službu {name} se nepodařilo zastavit: {error}",
+    "restart": "Službu {name} se nepodařilo restartovat: {error}",
+    "startType": "Typ spouštění služby {name} se nepodařilo změnit: {error}"
+  },
+  "cause": {
+    "notFound": "Služba nebyla nalezena.",
+    "refused": "Argus neumožňuje provést tuto operaci s danou službou.",
+    "accessDeniedPrivileged": "Systém Windows operaci zamítl. Služba může být chráněná systémem Windows nebo bezpečnostním softwarem."
+  }
+}

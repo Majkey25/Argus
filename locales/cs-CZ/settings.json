@@ -1,0 +1,807 @@
+{
+  "sections": {
+    "language": "Jazyk a vzhled",
+    "startup": "Spuštění a oznamovací oblast",
+    "hotkey": "Klávesové zkratky",
+    "privilege": "Oprávnění",
+    "motion": "Animace",
+    "data": "Data a historie",
+    "ai": "Přístup pro AI",
+    "rules": "Pravidla",
+    "update": "Aktualizace",
+    "transfer": "Import a export"
+  },
+  "toggle": {
+    "on": "Zapnuto",
+    "off": "Vypnuto"
+  },
+  "refreshStatus": "Obnovit stav",
+  "errorHelp": "Jak problém vyřešit",
+  "vitals": {
+    "title": "Přehled na stránce Procesy",
+    "desc": "V automatickém režimu se přehled skryje, když v okně není dost místa.",
+    "auto": "Automaticky",
+    "show": "Vždy zobrazit",
+    "hide": "Skrýt"
+  },
+  "visibility": {
+    "title": "Pravidla skrývání systémových procesů",
+    "desc": "Vyberte programy, které chcete vždy zobrazovat nebo naopak skrýt. Pravidla platí pro Procesy i Připojení. Skrývání zapnete ikonou na panelu nástrojů."
+  },
+  "userGroups": {
+    "title": "Seskupovat procesy podle uživatele",
+    "desc": "V automatickém režimu se procesy seskupí jen při přihlášení více uživatelů. Počítají se i odpojené relace.",
+    "auto": "Automaticky",
+    "on": "Vždy seskupovat",
+    "off": "Neseskupovat"
+  },
+  "holdOrder": {
+    "title": "Pozastavit řazení při najetí myší",
+    "desc": "Hodnoty se dál aktualizují. Řádky se znovu seřadí, až ukazatel opustí seznam."
+  },
+  "language": {
+    "title": "Jazyk zobrazení",
+    "notSaved": "Jazyk se změnil, ale nepodařilo se ho uložit. Při příštím spuštění se Argus může vrátit k předchozímu jazyku. {error}"
+  },
+  "theme": {
+    "title": "Motiv",
+    "system": "Podle Windows",
+    "light": "Světlý",
+    "dark": "Tmavý",
+    "notSaved": "Motiv se změnil, ale nepodařilo se ho uložit. Při příštím spuštění se Argus může vrátit k předchozímu motivu. {error}"
+  },
+  "navigation": {
+    "title": "Umístění navigace",
+    "desc": "Postranní panel ve výchozím nastavení zobrazuje jen ikony. Rozbalíte ho tlačítkem ☰ vlevo nahoře.",
+    "side": "Po straně",
+    "top": "Nahoře"
+  },
+  "startup": {
+    "autostart": {
+      "title": "Spustit při přihlášení do Windows",
+      "desc": "Spustí se na pozadí s ikonou v oznamovací oblasti.",
+      "error": "Nepodařilo se změnit nastavení spouštění. {error}"
+    },
+    "startPage": {
+      "title": "Výchozí stránka"
+    },
+    "trayPage": {
+      "title": "Opětovné otevření z oznamovací oblasti",
+      "desc": "Platí pro otevření přes ikonu v oznamovací oblasti nebo klávesovou zkratkou.",
+      "current": "Ponechat aktuální stránku",
+      "default": "Otevřít výchozí stránku"
+    },
+    "closeToTray": {
+      "title": "Po zavření ponechat v oznamovací oblasti",
+      "desc": "Záznam historie i pravidla fungují dál, i když je okno skryté.",
+      "error": "Nastavení se nepodařilo uložit. {error}"
+    }
+  },
+  "shortcuts": {
+    "title": "Klávesové zkratky",
+    "view": "Zobrazit zkratky",
+    "scope": "Zkratky pro běžné akce, navigaci a práci se seznamy.",
+    "global": "Globální",
+    "globalHint": "Aktuální nastavení. Funguje i v jiných aplikacích.",
+    "inputHint": "Zkratky v aplikaci neovlivní jiné aplikace. V textových polích, dialogových oknech a nabídkách jsou zkratky pro ukončení procesů neaktivní.",
+    "disabled": "Nezapnuto",
+    "navigation": "Přepínání stránek",
+    "cyclePages": "Další / předchozí stránka",
+    "pauseTitle": "Pozastavit po dobu držení",
+    "searchTitle": "Hledání",
+    "search": "Hledat na aktuální stránce. Pokud na ní není vyhledávací pole, otevře se hledání v procesech. Když nepíšete, funguje i klávesa /. Na stránce Procesy stačí napsat písmeno nebo číslici.",
+    "runTask": "Spustit program nebo otevřít soubor či složku z libovolné stránky. Nefunguje při psaní.",
+    "pause": "Podržením pozastavíte aktualizace na stránce Procesy nebo Výkon. Uvolněním obnovíte předchozí stav.",
+    "end": "Po potvrzení ukončit vybraný proces nebo skupinu aplikací.",
+    "taskManager": "Otevřít Argus, pokud nahrazuje Správce úloh.",
+    "close": "Zavřít přehled zkratek",
+    "table": "Při práci se seznamem",
+    "select": "Vybrat předchozí / další položku",
+    "page": "Přejít o stránku nahoru / dolů",
+    "ends": "Vybrat první / poslední položku",
+    "selectRange": "Procesy – rozšířit výběr nahoru / dolů",
+    "selectAll": "Procesy – vybrat vše",
+    "pickRow": "Procesy – přidat položku do výběru nebo ji odebrat",
+    "pickRange": "Procesy – vybrat rozsah od poslední položky, na kterou jste klikli, po tuto položku",
+    "expand": "Procesy – sbalit / rozbalit skupinu či kategorii nebo vybrat nadřazený / podřízený proces",
+    "details": "Procesy – otevřít podrobnosti",
+    "copyName": "Kopírovat název vybrané položky",
+    "copyDetails": "Kopírovat podrobnosti o výběru",
+    "endTable": "Procesy – ukončit vybrané po potvrzení",
+    "endDirect": "Procesy – ukončit vybrané bez potvrzení",
+    "clear": "Zrušit výběr. Pokud hledáte v procesech, nejprve se vymaže hledaný výraz. Pokud není co zrušit, okno se minimalizuje na hlavní panel.",
+    "scrollSideways": "S ukazatelem nad seznamem posunout zobrazení do stran k dalším sloupcům",
+    "history": "Při práci s grafem historie",
+    "time": "Vybrat předchozí / další časový bod",
+    "timeJump": "Posunout se o větší úsek zpět / vpřed",
+    "timeFirst": "Vybrat nejstarší bod grafu",
+    "latest": "Vrátit se k nejnovějším hodnotám a pokračovat v aktualizaci",
+    "zoom": "Přiblížit / oddálit",
+    "zoomReset": "Zobrazit celý rozsah",
+    "clearCursor": "Skrýt kurzor a zrušit výběr",
+    "historyMouse": "Ovládání grafu historie myší",
+    "mouse": {
+      "hover": "Najetí myší",
+      "hoverText": "Zobrazit hodnoty a procesy v daném okamžiku",
+      "click": "Kliknutí",
+      "clickText": "Připnout kurzor. Pokud křivka ukazuje průměry, vybere se příslušný interval",
+      "drag": "Tažení v grafu",
+      "dragText": "Vybrat rozsah",
+      "right": "Kliknutí pravým tlačítkem do grafu",
+      "rightText": "Vrátit se k nejnovějším hodnotám a pokračovat v aktualizaci",
+      "pin": "Kliknutí na značku kurzoru",
+      "pinText": "Skrýt kurzor a zrušit výběr",
+      "wheel": "Kolečko",
+      "wheelText": "Přiblížit nebo oddálit časový rozsah. Při sledování nejnovějších hodnot se pravý okraj neposouvá",
+      "shiftWheel": "Shift + kolečko",
+      "shiftWheelText": "Posunout časový rozsah a pozastavit aktualizace",
+      "ctrlClick": "Ctrl + kliknutí",
+      "shiftClick": "Shift + kliknutí",
+      "double": "Dvojité kliknutí do grafu",
+      "doubleText": "Zobrazit celý rozsah",
+      "navigator": "Tažení v navigátoru",
+      "navigatorText": "Posunout nebo změnit měřítko. Aktualizace se pozastaví a zobrazení se samo nevrátí k nejnovějším hodnotám",
+      "divider": "Tažení čáry mezi pásy",
+      "dividerText": "Změnit výšku pásů",
+      "grip": "Tažení úchytu vlevo od názvu pásu",
+      "gripText": "Změnit pořadí pásů",
+      "reading": "Přetažení hodnoty do grafu",
+      "readingText": "Překrýt křivky v pásu nebo přidat nový pás"
+    }
+  },
+  "hotkey": {
+    "title": "Zobrazit nebo skrýt Argus",
+    "help": "Stisknutím a uvolněním kombinace kláves ji uložíte. Klávesou Esc záznam zrušíte, klávesou Backspace zkratku vypnete.",
+    "recording": "Stiskněte novou kombinaci kláves…",
+    "change": "Změnit",
+    "reset": "Obnovit výchozí",
+    "retry": "Zkusit znovu",
+    "confirmUse": "Přesto použít",
+    "rerecord": "Zadat znovu",
+    "done": {
+      "saved": "Uloženo. Nová zkratka je {keys}",
+      "off": "Zkratka je vypnutá. Znovu ji zapnete přepínačem."
+    },
+    "unknownKey": "Tato klávesa",
+    "hint": {
+      "order": "Nejprve podržte modifikační klávesy (Ctrl, Alt, Shift nebo Win) a poté stiskněte další klávesu.",
+      "multipleKeys": "Globální zkratka může obsahovat jen jednu běžnou klávesu.",
+      "lockKey": "Klávesy Caps Lock, Num Lock a Scroll Lock nejsou součástí kombinace a ignorují se.",
+      "maybeTaken": "Pokud se po stisknutí kombinace nic nestane, může ji používat systém Windows nebo jiná aplikace."
+    },
+    "warning": {
+      "common": "Zkratka {shortcut} má v mnoha aplikacích vlastní funkci. Pokud ji nastavíte jako globální, přestane v nich fungovat.",
+      "inApp": "Zkratka {shortcut} v Argusu přepíná stránky nebo vyhledává. Pokud ji nastavíte jako globální, o tuto funkci přijde.",
+      "imeSwitch": "Ctrl+Space obvykle přepíná metodu zadávání. Pokud tuto zkratku nastavíte jako globální, přestane metodu přepínat.",
+      "numpad": "Číslice a desetinný oddělovač na numerické klávesnici spustí zkratku jen při zapnutém zámku Num Lock.",
+      "printScreen": "Zkratka {shortcut} může kolidovat s pořizováním snímků obrazovky ve Windows nebo v jiné aplikaci."
+    },
+    "error": {
+      "invalid": "Zkratku {shortcut} nelze použít. {reason}",
+      "taken": "Zkratku {shortcut} používá systém Windows nebo jiná aplikace (možná další spuštěná instance Argusu). Zvolte jinou kombinaci.",
+      "failed": "Zkratku {shortcut} se nepodařilo zaregistrovat (chyba {code}).",
+      "saveFailed": "Nastavení se nepodařilo uložit. Zkratka zůstala beze změny."
+    },
+    "issue": {
+      "invalid": "Nerozpoznaná kombinace kláves.",
+      "noKey": "Samotné modifikační klávesy nestačí. Přidejte běžnou klávesu.",
+      "unsupported": "Klávesu {key} nelze použít v globální zkratce.",
+      "lockKey": "Kombinace nemůže obsahovat klávesy Caps Lock, Num Lock ani Scroll Lock.",
+      "needsModifier": "Kombinace musí obsahovat Ctrl, Alt nebo Win (kromě F13–F24 a Shift+F1–F11). Ostatní kombinace jen s klávesou Shift by narušovaly psaní ve všech aplikacích.",
+      "reserved": "Zkratku {shortcut} používá systém Windows nebo většina aplikací.",
+      "taskManager": "Ctrl+Shift+Esc otevře Správce úloh. Pokud chcete otevřít Argus, zapněte v části Nastavení → Oprávnění volbu „Nahradit Správce úloh“.",
+      "editing": "Zkratka {shortcut} slouží ke kopírování, vkládání a dalším úpravám."
+    }
+  },
+  "privilege": {
+    "desc": "Umožňuje Argusu pod běžným uživatelským účtem spravovat systémové procesy a služby a získávat data vyžadující oprávnění správce.",
+    "statusDesc": "Argus se k běžící službě připojí automaticky.",
+    "state": {
+      "busy": "Čeká se na oprávnění správce nebo probíhá úprava služby…",
+      "checking": "Kontroluje se stav služby…",
+      "unknown": "Stav teď nelze zjistit",
+      "notInstalled": "Nenainstalováno",
+      "connected": "Připojeno · {version}",
+      "incompatible": "Spuštěna nekompatibilní verze",
+      "unreachable": "Služba běží, ale teď se nelze připojit",
+      "stopped": "Zastaveno",
+      "startPending": "Spouští se",
+      "stopPending": "Zastavuje se",
+      "unavailable": "Nedostupné",
+      "broken": "Poškozeno",
+      "deletePending": "Odebírá se"
+    },
+    "outdated": "Verze služby {service} neodpovídá verzi Argusu {app}. Klikněte na Aktualizovat službu.",
+    "incompatible": "Kliknutím na Aktualizovat službu nainstalujete odpovídající verzi. Argus se k ní pak připojí.",
+    "install": {
+      "title": "Zapnout službu se zvýšenými oprávněními?",
+      "body": "Služba na pozadí se spouští s Windows a aktuálnímu účtu ve Windows umožní bez dalšího potvrzení:\n· ukončit, pozastavit nebo obnovit procesy všech uživatelů kromě kritických systémových procesů a měnit jejich prioritu, jádra CPU a režim efektivity,\n· spouštět, zastavovat a odstraňovat libovolné služby Windows a měnit typ jejich spouštění, a to i u bezpečnostního softwaru a služby Windows Update,\n· zavřít libovolné připojení TCP přes IPv4, zobrazit zámky souborů, síťový provoz a čtení i zápis na disk u všech procesů,\n· číst údaje SMART disků a data ze senzorů jádra.\n\nSlužbu mohou volat i jiné programy pod tímto účtem, čímž fakticky získají část oprávnění správce. Instalujte ji jen na osobním účtu. Instalace vyžaduje oprávnění správce. Službu můžete kdykoli odinstalovat v Nastavení.",
+      "action": "Nainstalovat a zapnout"
+    },
+    "uninstall": {
+      "title": "Odinstalovat službu se zvýšenými oprávněními?",
+      "body": "{lead} Možnosti správy systémových procesů a služeb pak budou omezené aktuálními oprávněními Argusu. Odinstalace vyžaduje oprávnění správce.",
+      "confirm": "Odinstalovat službu",
+      "action": "Odinstalovat",
+      "leadRestore": "Nejprve se obnoví Správce úloh systému Windows, pak se služba na pozadí zastaví a odebere.",
+      "leadNative": "Služba na pozadí se zastaví a odebere.",
+      "leadOther": "Služba na pozadí se zastaví a odebere. Nastavení Správce úloh provedené jiným programem se nezmění.",
+      "leadUnknown": "Pokud Argus nahradil Správce úloh, nejprve se obnoví Správce úloh systému Windows. Pak se služba na pozadí zastaví a odebere."
+    },
+    "start": "Spustit službu",
+    "update": "Aktualizovat službu",
+    "ready": "Služba se zvýšenými oprávněními je připravena.",
+    "uninstalled": "Služba se zvýšenými oprávněními byla odinstalována.",
+    "broken": {
+      "repair": "Kliknutím na Opravit službu znovu nainstalujete soubory služby a obnovíte spojení. Kliknutím na Odinstalovat odstraníte zbývající registraci služby. Obě akce vyžadují oprávnění správce.",
+      "remove": "Kliknutím na Odinstalovat odeberete zbývající registraci služby. Pak ji můžete znovu nainstalovat. Odinstalace vyžaduje oprávnění správce.",
+      "notice": "Služba se zvýšenými oprávněními je poškozená a nelze ji spustit. Přejděte do části Nastavení → Oprávnění.",
+      "view": "Zobrazit"
+    },
+    "stopped": "Služba se zvýšenými oprávněními se zastavila, takže hodnoty senzorů jádra nejsou dostupné. Spusťte ji znovu v části Nastavení → Oprávnění.",
+    "deletePending": "Služba byla odinstalována. Windows dokončí odebrání po zavření programů, které službu zobrazují, například konzoly Služby. Výsledek ověříte obnovením stavu. Odebrání dokončí i restart Windows.",
+    "repair": {
+      "title": "Opravit službu se zvýšenými oprávněními?",
+      "body": "Chybí záznam o autorizaci. Dříve oprávněný účet nelze ověřit. Oprava znovu nainstaluje soubory služby a udělí oprávnění aktuálnímu účtu ve Windows. Službu budou moct volat i jiné programy pod tímto účtem. Pokračujte jen na osobním účtu. Pokud je Správce úloh nahrazen, nejprve se obnoví. Akce vyžaduje oprávnění správce.",
+      "confirm": "Opravit a zapnout",
+      "action": "Opravit službu"
+    }
+  },
+  "taskManager": {
+    "title": "Nahradit Správce úloh",
+    "desc": "Klávesami Ctrl+Shift+Esc a dalšími zkratkami Správce úloh otevřete Argus.",
+    "confirm": {
+      "title": "Nahradit Správce úloh?",
+      "body": "Pomocí Ctrl+Shift+Esc i dalších způsobů spuštění Správce úloh otevřete Argus. Změna platí pro celý počítač. Ostatním účtům se dál otevře Správce úloh systému Windows. Zapnutí vyžaduje oprávnění správce. Pokud se Argus nespustí, pokusí se otevřít vestavěného Správce úloh. Ponechte si samostatný nástroj pro obnovení, abyste mohli změnu vrátit, i když se rozhraní nebo služba nespustí."
+    },
+    "enable": "Zapnout nahrazení",
+    "restore": "Obnovit Správce úloh systému Windows",
+    "openNative": "Jednou otevřít Správce úloh systému Windows",
+    "openingNative": "Otevírá se…",
+    "openNativeHint": "Otevře Správce úloh systému Windows bez změny nastavení nahrazení.",
+    "openNativeFailed": "Správce úloh systému Windows se nepodařilo otevřít. {error}",
+    "enabled": "Nahrazení Správce úloh je zapnuté.",
+    "restored": "Správce úloh systému Windows byl obnoven.",
+    "busy": "Používá se nastavení Správce úloh…",
+    "checking": "Kontroluje se nastavení Správce úloh…",
+    "unknown": "Stav nahrazení se nepodařilo zjistit",
+    "state": {
+      "disabled": "Používá se Správce úloh systému Windows",
+      "revoked": "Nahrazení odebráno",
+      "enabled": "Nahrazen aplikací Argus",
+      "recoveryNeeded": "Vyžaduje obnovení",
+      "conflict": "Nastaveno jiným programem"
+    },
+    "retry": "Obnovte stav a zkuste to znovu.",
+    "recovery": "Pokud se rozhraní neotevře, spusťte samostatný nástroj pro obnovení na adrese {path}"
+  },
+  "motion": {
+    "window": {
+      "title": "Přechody okna",
+      "desc": "Plynulé zobrazení, skrytí, minimalizace a obnovení okna. Výchozí volba se řídí nastavením efektů animací ve Windows."
+    },
+    "ui": {
+      "title": "Animace rozhraní",
+      "desc": "Přechody mezi stránkami a dialogy, posun značky výběru a pohyb ikon. Výchozí volba se řídí nastavením efektů animací ve Windows."
+    },
+    "chart": {
+      "title": "Animace grafů",
+      "desc": "Vyšší snímková frekvence zajistí plynulejší pohyb grafů, ale zvýší spotřebu prostředků.",
+      "fluid": "Plynulé ({fps} fps)",
+      "balanced": "Vyvážené ({fps} fps)",
+      "pixel": "Úsporné (po pixelech)",
+      "off": "Vypnuté (po vzorcích)"
+    },
+    "acceleration": {
+      "title": "Hardwarová akcelerace",
+      "desc": "Při vypnutí vykresluje rozhraní CPU místo GPU a jeho vytížení se zvýší.",
+      "error": "Hardwarovou akceleraci se nepodařilo změnit. {error}",
+      "recovery": "Předchozí spuštění se zastavilo při vykreslování rozhraní. Argus teď používá CPU. Pokud se problém opakuje, vypněte hardwarovou akceleraci."
+    },
+    "gpu": {
+      "title": "GPU pro vykreslování",
+      "desc": "Vyberte GPU pro vykreslování rozhraní při zapnuté hardwarové akceleraci. Výchozí volba se řídí systémem. Pokud vybraný GPU není dostupný, použije se jiný dostupný GPU.",
+      "auto": "Automaticky",
+      "numbered": "{name} #{index}",
+      "unavailable": "{name} (nedostupný)",
+      "error": "GPU pro vykreslování se nepodařilo změnit. {error}"
+    }
+  },
+  "data": {
+    "intervalDesc": "Kratší intervaly zpřesní grafy, ale zvýší využití prostředků samotným Argusem.",
+    "minimized": {
+      "title": "Obnovování při minimalizaci"
+    },
+    "tray": {
+      "title": "Obnovování v oznamovací oblasti"
+    },
+    "background": {
+      "error": "Frekvenci obnovování se nepodařilo uložit. {error}",
+      "desc": "Delší intervaly sníží zátěž na pozadí. Úměrně se zpomalí uplatňování pravidel na nové procesy i záznam historie.",
+      "fastHint": "Při intervalech kratších než 5 sekund se na pozadí zvyšuje využití CPU i spotřeba energie."
+    },
+    "releaseHidden": {
+      "title": "Uvolnit paměť při skrytí",
+      "desc": "Po uplynutí této doby v minimalizovaném stavu nebo v oznamovací oblasti uvolní Argus paměť grafů. Opětovné otevření okna pak může chvíli trvat.",
+      "option": "Po {minutes} min",
+      "never": "Nikdy"
+    },
+    "byteUnit": {
+      "title": "Jednotky bajtů",
+      "desc": "Jednotky paměti, kapacity úložiště, rychlosti přenosu a dalších údajů v bajtech. Bitové rychlosti vždy používají násobky 1000.",
+      "iec": "Binární IEC (1 MiB = 1024 KiB)",
+      "si": "Desítkové SI (1 MB = 1000 KB)",
+      "traditional": "Tradiční (1 MB = 1024 KB)"
+    },
+    "netUnit": {
+      "title": "Jednotky rychlosti sítě",
+      "desc": "Bajty odpovídají údajům o rychlosti disků, bity rychlostem síťových adaptérů a tarifům připojení k internetu."
+    },
+    "history": {
+      "title": "Zaznamenávat historii",
+      "on": "Obvykle každých 5 sekund zaznamená využití prostředků a nejnáročnější procesy. Data zůstávají na tomto počítači.",
+      "off": "Vypnuto. Stávající záznamy se dál mažou podle limitů uchovávání. Můžete je také smazat hned.",
+      "error": "Nastavení historie se nepodařilo změnit. {error}",
+      "saved": "Uložená historie",
+      "counting": "Počítá se…",
+      "size": "Zabírá {size}.",
+      "sizeSince": "Záznamy od {date} zabírají {size}.",
+      "empty": "Zatím žádné záznamy.",
+      "clear": "Vymazat",
+      "confirm": {
+        "title": "Vymazat historii?",
+        "body": "Smaže se celá zaznamenaná historie ({size}). Tuto akci nelze vrátit zpět."
+      },
+      "cleared": "Historie byla vymazána.",
+      "clearError": "Historii se nepodařilo vymazat. {error}",
+      "record": {
+        "title": "Co zaznamenávat",
+        "desc": "Údaje vyžadující službu se zvýšenými oprávněními se začnou zaznamenávat, jakmile bude služba dostupná.",
+        "always": "Systémové údaje",
+        "alwaysDesc": "Celkové hodnoty CPU, paměti, disků, sítě, GPU a baterie",
+        "alwaysBadge": "Vždy se zaznamenává",
+        "cpuExtra": "Procesor",
+        "cpuExtraDesc": "Čas jádra, rychlost, příkon procesoru",
+        "sensors": "Senzory",
+        "sensorsDesc": "Teplota CPU, napětí jádra, otáčky ventilátorů a teploty zařízení",
+        "memoryDetail": "Podrobnosti o paměti",
+        "memoryDetailDesc": "Přidělená paměť, mezipaměť, komprese, stránkovaný a nestránkovaný fond",
+        "counts": "Systémové počty",
+        "countsDesc": "Procesy, vlákna, popisovače",
+        "disks": "Jednotlivé disky",
+        "disksDesc": "Rychlost čtení a zápisu, aktivní čas, průměrná doba odezvy",
+        "nics": "Jednotlivé síťové adaptéry",
+        "nicsDesc": "Rychlost příjmu a odesílání",
+        "gpus": "Jednotlivé GPU",
+        "gpusDesc": "Využití, vyhrazená paměť GPU, příkon",
+        "batteryDetail": "Podrobnosti o baterii",
+        "batteryDetailDesc": "Napětí a teplota",
+        "processDisk": "Procesy – disk",
+        "processDiskDesc": "Rychlost čtení a zápisu na disk u každého zaznamenaného procesu",
+        "processNetwork": "Procesy – síť",
+        "processNetworkDesc": "Rychlost odesílání a příjmu u každého zaznamenaného procesu",
+        "processGpu": "Procesy – paměť GPU a počty",
+        "processGpuDesc": "Vyhrazená paměť GPU, vlákna, popisovače",
+        "processes": "Počet procesů na snímek",
+        "processesDesc": "Více procesů zpřesní pořadí za dané období, ale zvětší záznamy",
+        "processes20": "Přibližně 20 (výchozí)",
+        "processes40": "Přibližně 40",
+        "processes0": "Všechny aktivní procesy",
+        "estimate": "Při tomto výběru zabere záznam celého dne přibližně {size}."
+      },
+      "limit": {
+        "title": "Limity uchovávání",
+        "time": "Doba",
+        "space": "Místo",
+        "none": "Bez omezení",
+        "year": "1 rok",
+        "days": {
+          "one": "{count} den",
+          "few": "{count} dny",
+          "many": "{count} dne",
+          "other": "{count} dní"
+        },
+        "desc": "Při nastavení obou limitů platí ten, kterého dosáhnete dříve. Nejdříve se smažou nejstarší dny.",
+        "estimate": {
+          "one": "Při současném nastavení se uchová přibližně {count} den ({by}, asi {size}).",
+          "few": "Při současném nastavení se uchovají přibližně {count} dny ({by}, asi {size}).",
+          "many": "Při současném nastavení se uchová přibližně {count} dne ({by}, asi {size}).",
+          "other": "Při současném nastavení se uchová přibližně {count} dní ({by}, asi {size})."
+        },
+        "byTime": "omezeno dobou",
+        "bySpace": "omezeno místem",
+        "unbounded": "Bez obou limitů se bude historie stále zvětšovat.",
+        "confirmTitle": "Snížit limit uchovávání?",
+        "confirmBody": "Historie nad nový limit se smaže od nejstarších dnů. Tuto akci nelze vrátit zpět.",
+        "apply": "Použít"
+      },
+      "detail": {
+        "title": "Podrobnost starších záznamů",
+        "full": "Zachovat všechny pětisekundové záznamy",
+        "minute7": "Po 7 dnech jeden za minutu",
+        "minute30": "Po 30 dnech jeden za minutu",
+        "mergedDesc": "Po sloučení se za každou minutu zachovají průměry, maxima a nejnáročnější procesy. Záznam zabere asi osminu místa.",
+        "confirmTitle": "Sloučit starší záznamy?",
+        "confirmBody": {
+          "one": "Ze záznamů starších než {count} den zůstane za každou minutu jediný snímek s průměry, maximy a nejnáročnějšími procesy. Tuto akci nelze vrátit zpět.",
+          "few": "Ze záznamů starších než {count} dny zůstane za každou minutu jediný snímek s průměry, maximy a nejnáročnějšími procesy. Tuto akci nelze vrátit zpět.",
+          "many": "Ze záznamů starších než {count} dne zůstane za každou minutu jediný snímek s průměry, maximy a nejnáročnějšími procesy. Tuto akci nelze vrátit zpět.",
+          "other": "Ze záznamů starších než {count} dní zůstane za každou minutu jediný snímek s průměry, maximy a nejnáročnějšími procesy. Tuto akci nelze vrátit zpět."
+        },
+        "merge": "Sloučit"
+      },
+      "place": {
+        "title": "Umístění",
+        "default": "(výchozí)",
+        "open": "Otevřít",
+        "change": "Změnit…",
+        "reset": "Obnovit výchozí",
+        "new": "Nové umístění",
+        "records": "Přesunout i stávající záznamy ({size}). Jinak se v novém umístění začne zaznamenávat od začátku",
+        "pause": "Během přesunu se záznam pozastaví a po dokončení se obnoví.",
+        "moveAndChange": "Přesunout a změnit",
+        "changeOnly": "Změnit umístění",
+        "moved": "Umístění historie se změnilo.",
+        "leftBehind": {
+          "one": "Umístění historie se změnilo. V původní složce se nepodařilo smazat {count} soubor. Můžete ho smazat ručně ve složce {dir}",
+          "few": "Umístění historie se změnilo. V původní složce se nepodařilo smazat {count} soubory. Můžete je smazat ručně ve složce {dir}",
+          "many": "Umístění historie se změnilo. V původní složce se nepodařilo smazat {count} souboru. Zbytek můžete smazat ručně ve složce {dir}",
+          "other": "Umístění historie se změnilo. V původní složce se nepodařilo smazat {count} souborů. Můžete je smazat ručně ve složce {dir}"
+        }
+      },
+      "part": "{name} {size}",
+      "parts": {
+        "system": "Systémové údaje",
+        "processes": "Procesy",
+        "watch": "Pozorování"
+      }
+    },
+    "monitorPace": {
+      "desktop": "Při zapnutém monitoru na ploše tento interval neplatí. Vzorkování probíhá po {seconds} s.",
+      "taskbar": "Při zapnutém monitoru na hlavním panelu tento interval neplatí. Vzorkování probíhá po {seconds} s.",
+      "both": "Při zapnutých monitorech na ploše a na hlavním panelu tento interval neplatí. Vzorkování probíhá po {seconds} s."
+    }
+  },
+  "rules": {
+    "title": "Nastavit prioritu nebo režim efektivity při spuštění programu",
+    "desc": "Uložená pravidla se ihned použijí i na běžící procesy. Pravidlo můžete přidat také kliknutím pravým tlačítkem na proces v seznamu a volbou Přidat pravidlo.",
+    "placeholder": "Název programu, např. chrome.exe",
+    "add": "Přidat",
+    "exists": "Pravidlo pro {name} už existuje.",
+    "error": "Pravidla se nepodařilo uložit. {error}",
+    "priority": {
+      "label": "Priorita pro {name}",
+      "keep": "Ponechat prioritu",
+      "option": "Priorita: {priority}"
+    },
+    "efficiency": {
+      "label": "Režim efektivity pro {name}",
+      "keep": "Ponechat režim efektivity",
+      "on": "Zapnout režim efektivity",
+      "off": "Vypnout režim efektivity"
+    },
+    "toggle": "Povolit pravidlo pro {name}",
+    "delete": "Odstranit pravidlo",
+    "deleteLabel": "Odstranit pravidlo pro {name}",
+    "summary": {
+      "noAction": "Zvolte prioritu nebo režim efektivity, který se má použít.",
+      "disabled": "Vypnuto.",
+      "notSeen": "Program zatím nebyl zjištěn.",
+      "applied": {
+        "one": "Použito na {count} proces",
+        "few": "Použito na {count} procesy",
+        "many": "Použito na {count} procesu",
+        "other": "Použito na {count} procesů"
+      },
+      "denied": {
+        "one": "Odepřen přístup k {count} procesu. Zapněte službu se zvýšenými oprávněními",
+        "few": "Odepřen přístup ke {count} procesům. Zapněte službu se zvýšenými oprávněními",
+        "many": "Odepřen přístup k {count} procesu. Zapněte službu se zvýšenými oprávněními",
+        "other": "Odepřen přístup k {count} procesům. Zapněte službu se zvýšenými oprávněními"
+      },
+      "failed": {
+        "one": "Nelze použít na {count} proces. Zkontrolujte stav služby se zvýšenými oprávněními a znovu uložte pravidla",
+        "few": "Nelze použít na {count} procesy. Zkontrolujte stav služby se zvýšenými oprávněními a znovu uložte pravidla",
+        "many": "Nelze použít na {count} procesu. Zkontrolujte stav služby se zvýšenými oprávněními a znovu uložte pravidla",
+        "other": "Nelze použít na {count} procesů. Zkontrolujte stav služby se zvýšenými oprávněními a znovu uložte pravidla"
+      },
+      "separator": ". ",
+      "sentence": "{parts}."
+    }
+  },
+  "update": {
+    "error": "Nastavení aktualizací se nepodařilo uložit. {error}",
+    "status": {
+      "loading": "Zjišťuje se stav aktualizací…",
+      "disabled": "Aktualizace se nekontrolují",
+      "idle": "Aktualizace zatím nebyly zkontrolovány",
+      "checking": "Vyhledávají se aktualizace…",
+      "upToDate": "Argus je aktuální",
+      "available": "Je dostupná nová verze {version}",
+      "downloading": "Stahuje se verze {version}",
+      "downloadingPercent": "Stahuje se verze {version} · {percent} %",
+      "ready": "Argus {version} je připraven",
+      "installing": "Spouští se instalace verze {version}…",
+      "error": "Aktualizace se nezdařila"
+    },
+    "current": "Aktuální verze {version} · {build}",
+    "detail": {
+      "ready": "Instalace vyžaduje oprávnění správce. Argus se během instalace ukončí a po jejím dokončení se znovu spustí.",
+      "downloaded": "Staženo {received} ze zdroje {source}.",
+      "downloadedOf": "Staženo {received} z {total} ze zdroje {source}.",
+      "checked": "Poslední kontrola proběhla {time}.",
+      "checkedFrom": "Poslední kontrola proběhla {time} ze zdroje {source}.",
+      "source": "Aktualizace pocházejí z GitHub Releases nebo z oficiálního zrcadla Argusu. Před instalací Argus ověří podpis instalačního programu."
+    },
+    "restart": "Restartovat a aktualizovat",
+    "download": "Stáhnout",
+    "check": "Vyhledat aktualizace",
+    "auto": {
+      "title": "Automaticky vyhledávat aktualizace",
+      "desc": "Kontrola probíhá jednou denně. Nové verze se stáhnou na pozadí a nainstalují se až po potvrzení."
+    },
+    "whatsNew": {
+      "title": "Po aktualizaci zobrazit novinky",
+      "desc": "Po vypnutí se o aktualizaci Argusu dozvíte pouze z oznámení v pravém dolním rohu.",
+      "view": "Zobrazit změny v této verzi"
+    },
+    "channel": {
+      "label": "Kanál aktualizací",
+      "desc": "Kanál Beta nabízí nové funkce dříve, ale může být méně stabilní. Po přechodu z kanálu Beta na stabilní kanál se Argus aktualizuje, až bude dostupná novější stabilní verze.",
+      "stable": "Stabilní",
+      "beta": "Beta"
+    },
+    "route": {
+      "label": "Zdroj stahování",
+      "desc": "Proxy servery pro GitHub provozují třetí strany, které vidí IP adresu tohoto počítače a stahované soubory. Instalační program musí projít kontrolou podpisu a verze.",
+      "auto": "Automaticky (GitHub, oficiální zrcadlo, pak proxy)",
+      "direct": "Jen GitHub",
+      "proxy": "Jen proxy pro GitHub"
+    },
+    "proxy": {
+      "label": "Proxy pro GitHub",
+      "fallback": "Pokud GitHub a oficiální zrcadlo nejsou dostupné, Argus zkusí tento proxy server a pak ostatní přednastavené servery.",
+      "only": "Všechny požadavky na aktualizace půjdou přes tento proxy server.",
+      "custom": "Vlastní…"
+    },
+    "custom": {
+      "title": "Vlastní proxy server",
+      "desc": "Předpona přidávaná před adresy URL na GitHubu. Musí používat https, např. https://example.com/.",
+      "label": "URL vlastního proxy serveru",
+      "save": "Uložit"
+    },
+    "star": {
+      "title": "Připomenutí hvězdičky",
+      "desc": "Jednou denně zobrazí v pravém dolním rohu okna kartu s prosbou o hvězdičku na GitHubu."
+    },
+    "notify": {
+      "title": "Upozornit na dostupnou aktualizaci",
+      "desc": "Když je okno skryté v oznamovací oblasti nebo není v popředí, na novou verzi upozorní oznámení Windows. Kliknutím zobrazíte novinky. Po vypnutí se upozornění zobrazí jen v okně.",
+      "trayHidden": "Ikona v oznamovací oblasti je skrytá. Na nové verze vás Argus upozorní po otevření okna."
+    }
+  },
+  "about": {
+    "tagline": "Rychlý a moderní správce úloh pro Windows s podrobnými údaji.",
+    "admin": "Spuštěno jako správce.",
+    "service": "Spuštěno jako běžný uživatel. Připojená služba se zvýšenými oprávněními provádí akce vyžadující oprávnění správce.",
+    "standard": "Spuštěno jako běžný uživatel. U některých systémových procesů jsou dostupné jen omezené údaje a akce.",
+    "whatsNew": "Novinky",
+    "quit": "Ukončit Argus",
+    "support": "Projekt a podpora",
+    "links": {
+      "website": {
+        "title": "Web Argusu",
+        "download": "Stáhnout",
+        "guide": "Uživatelská příručka",
+        "changelog": "Přehled změn"
+      },
+      "repository": {
+        "title": "Repozitář na GitHubu",
+        "issues": "Hlášení problémů",
+        "discussions": "Diskuze",
+        "releases": "Vydané verze"
+      }
+    },
+    "onboarding": {
+      "title": "Úvodní průvodce",
+      "desc": "Znovu si projděte základní nastavení a tipy.",
+      "open": "Otevřít průvodce"
+    },
+    "community": {
+      "title": "Zpětná vazba a komunita",
+      "groupTitle": "Skupina QQ (čínsky)",
+      "desc": "Ve skupině QQ {group} můžete v čínštině hlásit problémy, navrhovat funkce a sdílet zkušenosti s ostatními uživateli.",
+      "join": "Připojit se ke skupině QQ",
+      "copy": "Kopírovat číslo skupiny",
+      "number": "číslo skupiny"
+    },
+    "channel": {
+      "title": "Kanál na Telegramu",
+      "desc": "Připojte se ke kanálu {channel} na Telegramu a sledujte nová vydání a zprávy o projektu.",
+      "join": "Připojit se ke kanálu",
+      "copy": "Kopírovat odkaz",
+      "link": "odkaz na kanál"
+    },
+    "license": {
+      "title": "Licence",
+      "desc": "Argus je svobodný software vydaný pod licencí GNU Affero General Public License verze 3 nebo novější (AGPL-3.0-or-later). Za podmínek této licence ho můžete dále šířit a upravovat. Argus se dodává bez jakékoli záruky.",
+      "view": "Zobrazit licenci"
+    },
+    "notices": {
+      "title": "Součásti třetích stran",
+      "view": "Zobrazit upozornění",
+      "dialog": "Právní upozornění třetích stran"
+    },
+    "log": {
+      "title": "Protokol",
+      "desc": "Diagnostické protokoly zůstávají na tomto počítači a neobsahují příkazové řádky, přihlašovací údaje ani obsah souborů. K hlášení problému přiložte protokol. Před zveřejněním zkontrolujte, jestli cesty neobsahují uživatelská jména.",
+      "open": "Otevřít složku protokolů"
+    },
+    "diagnostics": {
+      "title": "Diagnostické údaje",
+      "desc": "Zkopírujte aktuální verzi, stav aplikace, údaje o hardwaru a nastavení zobrazení do hlášení problému.",
+      "copy": "Kopírovat diagnostické údaje",
+      "unknown": "Neznámé",
+      "version": "Úplná verze Argusu",
+      "windows": "Verze Windows",
+      "build": "Typ sestavení",
+      "installation": "Instalace",
+      "installed": "Nainstalovaná verze",
+      "portable": "Přenosná verze",
+      "source": "Vývojové sestavení",
+      "permission": "Aktuální oprávnění",
+      "administrator": "Správce",
+      "standard": "Běžný uživatel",
+      "sampleTime": "Čas snímku (UTC)",
+      "cpuCores": "Jádra / vlákna CPU",
+      "display": "Aktuální rozlišení displeje",
+      "window": "Klientská oblast okna",
+      "systemScale": "Měřítko Windows",
+      "fontSize": "Velikost písma",
+      "language": "Jazyk rozhraní",
+      "refresh": "Interval obnovování v popředí",
+      "paused": "Vzorkování pozastaveno",
+      "sensorReadings": "Stav senzorů ve snímku",
+      "row": "{name}: {value}"
+    },
+    "discord": {
+      "title": "Oficiální server na Discordu",
+      "join": "Připojit se k serveru",
+      "link": "Pozvánka na Discord"
+    }
+  },
+  "sensors": {
+    "title": "Senzory jádra",
+    "desc": "Čte teplotu CPU, frekvenci a napětí jednotlivých jader, limity příkonu a otáčky ventilátorů základní desky. Vyžaduje ovladač PawnIO, který po vypnutí zůstane nainstalovaný.",
+    "off": "Vypnuto. Senzory Windows zůstávají dostupné.",
+    "resume": "Instalace PawnIO není dokončená. Také jiné aplikace mohou ztratit přístup k údajům ze senzorů. Po restartování Windows znovu zapněte senzory jádra.",
+    "driver": "Web PawnIO",
+    "repair": "Opravit ovladač",
+    "preparing": "Probíhá příprava ovladače. Pokud se zobrazí výzva, potvrďte oprávnění správce. Při první instalaci se stáhne balíček.",
+    "needService": "Nejprve nainstalujte službu se zvýšenými oprávněními a pak tuto možnost zapněte.",
+    "driverUnavailable": "Ovladač PawnIO není dostupný nebo k němu chybí přístup. Kliknutím na „Opravit ovladač“ ho můžete znovu zkontrolovat, přeinstalovat nebo spustit.",
+    "moduleRejected": "PawnIO odmítl modul senzorů. Kliknutím na „Opravit ovladač“ můžete zkontrolovat nebo aktualizovat oficiální ovladač."
+  },
+  "administrator": {
+    "title": "Spustit jako správce",
+    "allow": "Povolit spuštění jako správce",
+    "desc": "Jednorázovým schválením umožníte spuštění Argusu jako správce při přihlášení, pomocí zástupců i při otevření Správce úloh.",
+    "authorized": "Schváleno",
+    "off": "Vypnuto",
+    "busy": "Probíhá zpracování",
+    "repair": "Opravit autorizaci",
+    "currentAdmin": "Aktuální proces má oprávnění správce",
+    "currentStandard": "Aktuální proces má běžná oprávnění",
+    "restart": "Po změně se Argus restartuje. Nastavení i historie zůstanou zachovány.",
+    "afterOnboarding": "Po schválení pokračujte v nastavení. Po dokončení se Argus restartuje se zvolenými oprávněními."
+  },
+  "appearance": {
+    "scaleTitle": "Měřítko rozhraní",
+    "scaleDesc": "Změní velikost textu, ikon a ovládacích prvků v rozsahu 80 až 150 %.",
+    "fontTitle": "Velikost písma",
+    "fontDesc": "Základní velikost písma je 11 až 20 px. Nadpisy a doplňkový text se mění úměrně.",
+    "familyTitle": "Písmo rozhraní",
+    "familyDesc": "Používá se pro veškerý text rozhraní. Chybějící znaky se zobrazí systémovým písmem.",
+    "monoTitle": "Neproporcionální písmo",
+    "monoDesc": "Používá se pro cesty, příkazové řádky, síťové adresy a porty.",
+    "fontDefault": "Výchozí ({name})",
+    "fontMissing": "Písmo {name} není nainstalované. Používá se výchozí písmo.",
+    "fontUnsuitable": "Písmo {name} nedokáže zobrazit text rozhraní. Používá se výchozí písmo.",
+    "reset": "Obnovit",
+    "saveFailed": "Předvolby rozhraní se nepodařilo uložit. Ověřte, že lze zapisovat do složky s konfigurací."
+  },
+  "leaks": {
+    "title": "Upozornění na úniky prostředků",
+    "desc": "Na stránce Procesy označí programy, u kterých zřejmě dochází k úniku popisovačů nebo hromadění procesů.",
+    "restore": {
+      "one": "Obnovit {count} ignorovaný program",
+      "few": "Obnovit {count} ignorované programy",
+      "many": "Obnovit {count} ignorovaného programu",
+      "other": "Obnovit {count} ignorovaných programů"
+    }
+  },
+  "ai": {
+    "title": "Povolit klienty AI",
+    "desc": "Klienti AI na tomto počítači mohou přes MCP číst údaje o procesech, výkonu, historii, službách a položkách po spuštění. Nemohou ukončovat procesy ani měnit nastavení.",
+    "scope": "Příkazové řádky, názvy účtů, síťová připojení a adresy se vynechávají. Uživatelské složky se v cestách zobrazí jako proměnné prostředí.",
+    "guide": "Příručka",
+    "error": "Nastavení se nepodařilo uložit. {error}",
+    "state": {
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "failed": "Nezdařilo se",
+      "checking": "Kontroluje se"
+    },
+    "status": {
+      "title": "Stav přístupu",
+      "off": "Vypnuto. Klienti AI se nemohou připojit.",
+      "waiting": "Čeká se na připojení klienta AI.",
+      "last": "Poslední přístup: {client}, {time}",
+      "unknownClient": "Klient AI",
+      "failed": "Nepodařilo se vytvořit místní komunikační kanál (chyba {code}). Vypněte a znovu zapněte tuto volbu."
+    },
+    "client": {
+      "title": "Nastavení klienta",
+      "desc": "Přidejte tento příkaz do nastavení MCP klienta AI (stdio). Při čtení dat musí být Argus spuštěný.",
+      "copyConfig": "Kopírovat konfiguraci",
+      "copyCommand": "Kopírovat příkaz",
+      "config": "Konfigurace MCP",
+      "command": "příkaz"
+    },
+    "prompt": {
+      "title": "Nechat nastavení na klientovi AI",
+      "desc": "Zkopírujte tento pokyn a pošlete ho klientovi AI, který může spouštět příkazy nebo upravovat soubory. Klient přidá Argus do své konfigurace MCP.",
+      "copy": "Kopírovat pokyn",
+      "what": "pokyn",
+      "text": "Přidej Argus jako místní server MCP (název argus, přenos stdio, příkaz `{program}`, argumenty `{args}`) do konfigurace MCP tohoto klienta AI a vysvětli, jak konfiguraci znovu načíst, aby se změna projevila."
+    }
+  },
+  "fonts": {
+    "monoDesc": "Vyberte písmo pro cesty, příkazové řádky a síťové adresy. V seznamu jsou jen neproporcionální písma.",
+    "search": "Hledat písma",
+    "loading": "Načítají se nainstalovaná písma…",
+    "noMatch": "Nenalezena žádná odpovídající písma",
+    "sampleTitle": "Procesy a výkon",
+    "sample": "Sledujte procesy, výkon a historii v reálném čase a zjistěte, které programy využívají prostředky.",
+    "lacksScript": "V tomto písmu chybí některé znaky jazyka rozhraní. Zobrazí se systémovým písmem.",
+    "proportionalDigits": "Číslice tohoto písma mají různou šířku, takže se hodnoty při změně mohou posouvat do stran.",
+    "notMonospaced": "Znaky tohoto písma mají různou šířku, takže se cesty a adresy nezarovnají do sloupců.",
+    "apply": "Použít"
+  },
+  "unread": {
+    "title": "Soubor nastavení se nepodařilo přečíst",
+    "notice": "V této relaci se používá výchozí nastavení a změny se neuloží. Historie, klávesová zkratka a kontrola aktualizací jsou pozastavené. Zavřete program, který soubor používá, a restartujte Argus. Tím obnovíte své nastavení."
+  },
+  "search": {
+    "placeholder": "Hledat v nastavení",
+    "noMatch": "Nenalezena žádná odpovídající nastavení"
+  },
+  "transfer": {
+    "title": "Konfigurační soubor",
+    "desc": "Exportujte nastavení a předvolby rozhraní do souboru pro import na jiném počítači nebo po přeinstalaci. Po importu se Argus restartuje.",
+    "excluded": "Nezahrnuje historii ani nastavení vázaná na počítač (spouštění při přihlášení, oprávnění, přístup pro AI, GPU, složky a polohy oken).",
+    "export": "Exportovat…",
+    "import": "Importovat…",
+    "filter": "Konfigurace Argusu",
+    "fileStem": "Argus-konfigurace",
+    "exported": "Konfigurační soubor byl exportován.",
+    "confirm": {
+      "title": "Importovat konfiguraci",
+      "body": "Tím nahradíte aktuální nastavení a předvolby rozhraní a restartujete Argus.\n\nExportováno z Argusu {version}, {time}",
+      "action": "Importovat a restartovat"
+    },
+    "error": {
+      "export": "Konfigurační soubor se nepodařilo exportovat. {error}",
+      "read": "Konfigurační soubor se nepodařilo přečíst. {error}",
+      "tooLarge": "Konfigurační soubor je větší než 4 MiB a nelze ho importovat.",
+      "notConfig": "Vybraný soubor není konfiguračním souborem Argusu.",
+      "newerVersion": "Konfiguraci exportovala novější verze Argusu. Nejprve Argus aktualizujte.",
+      "corrupt": "Konfigurační soubor je poškozený a nelze ho importovat.",
+      "apply": "Konfiguraci se nepodařilo importovat. {error}",
+      "restart": "Konfigurace byla importována, ale Argus se nepodařilo restartovat. {error}"
+    }
+  },
+  "confirmEnd": {
+    "title": "Vyžadovat potvrzení před ukončením úlohy"
+  }
+}

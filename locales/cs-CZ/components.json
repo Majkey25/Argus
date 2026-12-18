@@ -1,0 +1,513 @@
+{
+  "sections": {
+    "tray": "Oznamovací oblast",
+    "desktop": "Monitor na ploše",
+    "taskbar": "Monitor na hlavním panelu",
+    "thresholds": "Prahové hodnoty",
+    "planned": "Další součásti"
+  },
+  "tray": {
+    "icon": {
+      "title": "Ikona v oznamovací oblasti",
+      "desc": "Kromě ikony aplikace zobrazují všechny styly aktuální využití CPU. Styly Vývoj, Podíl a Číslo mění barvu podle řádku Využití CPU v části Prahové hodnoty. Barva běžce udává využití paměti. Od 70 % je jantarová, od 90 % červená.",
+      "logo": "Ikona aplikace",
+      "load": "Vývoj",
+      "share": "Podíl",
+      "number": "Číslo",
+      "runner": "Běžec"
+    },
+    "card": {
+      "title": "Karta při najetí myší",
+      "desc": "Když ponecháte ukazatel na ikoně v oznamovací oblasti, zobrazí se aktuální údaje o CPU, paměti, GPU a síti. Po vypnutí se zobrazí systémový popisek."
+    },
+    "menu": {
+      "title": "Kliknutí pravým tlačítkem na ikonu v oznamovací oblasti",
+      "desc": "Rychlý panel zobrazuje aktuální hodnoty, nejnáročnější procesy a běžné akce. Nabídka obsahuje jen běžné akce.",
+      "panel": "Rychlý panel",
+      "menu": "Nabídka"
+    },
+    "moved": {
+      "title": "Oznamovací oblast a součásti",
+      "desc": "Ikona v oznamovací oblasti, rychlý panel, chování při zavření okna a četnost aktualizací v oznamovací oblasti.",
+      "open": "Otevřít Součásti"
+    },
+    "show": {
+      "title": "Zobrazit ikonu v oznamovací oblasti",
+      "desc": "Po vypnutí Argus dál běží na pozadí, sbírá vzorky, zaznamenává historii a uplatňuje pravidla.",
+      "onlyRelaunch": "Globální klávesová zkratka, monitor na hlavním panelu i monitor na ploše jsou vypnuté. Po zavření okno otevřete pouze opětovným spuštěním aplikace Argus."
+    },
+    "hide": {
+      "title": "Skrýt ikonu v oznamovací oblasti?",
+      "confirm": "Skrýt ikonu",
+      "body": "Po skrytí ikony otevřete okno opětovným spuštěním aplikace Argus. Vzorkování a uplatňování pravidel na pozadí pokračuje jako obvykle.",
+      "toast": "Ikona v oznamovací oblasti byla skryta. Kdykoli ji můžete znovu zobrazit na stránce Součásti."
+    }
+  },
+  "metrics": {
+    "title": "Zobrazené ukazatele",
+    "desc": "Pořadí změníte přetažením kategorie nebo ukazatele. Máte-li více GPU, disků nebo síťových adaptérů, můžete ukazatele vybrat pro každé zařízení zvlášť.",
+    "taskbarDesc": "Pořadí kategorií a ukazatelů změníte přetažením. Najetím na vybraný ukazatel ho můžete přejmenovat nebo prohodit pozice čtení a zápisu.",
+    "group": {
+      "cpu": "CPU",
+      "memory": "Paměť",
+      "gpu": "GPU",
+      "disk": "Disk",
+      "network": "Síť",
+      "board": "Základní deska",
+      "other": "Ostatní"
+    },
+    "all": {
+      "disk": "Chytré zobrazení disků",
+      "diskDetail": "Celková rychlost, nejvyšší aktivita a teplota",
+      "network": "Všechny síťové adaptéry",
+      "networkDetail": "Celková rychlost",
+      "board": "Všechny ventilátory základní desky",
+      "boardDetail": "Nejvyšší otáčky"
+    },
+    "gpuMemory": "{memory} vyhrazené paměti",
+    "gpuMain": "{memory} · Výchozí GPU",
+    "diskNumber": "Disk {index}",
+    "absent": "Nepřipojeno"
+  },
+  "metric": {
+    "cpu": {
+      "name": "CPU",
+      "short": "CPU",
+      "option": "Využití",
+      "tag": "Zátěž"
+    },
+    "cpuTemperature": {
+      "name": "Teplota CPU",
+      "short": "CPU",
+      "option": "Teplota",
+      "tag": "Tepl."
+    },
+    "cpuClock": {
+      "name": "Frekvence CPU",
+      "short": "CPU",
+      "option": "Frekvence",
+      "tag": "Takt"
+    },
+    "cpuPower": {
+      "name": "Příkon CPU",
+      "short": "CPU",
+      "option": "Příkon",
+      "tag": "Příkon"
+    },
+    "memory": {
+      "name": "Paměť",
+      "short": "RAM",
+      "option": "Procenta"
+    },
+    "memoryUsed": {
+      "name": "Použitá paměť",
+      "short": "RAM",
+      "option": "Použito"
+    },
+    "gpu": {
+      "name": "GPU",
+      "short": "GPU",
+      "option": "Využití",
+      "tag": "Zátěž"
+    },
+    "gpuTemperature": {
+      "name": "Teplota GPU",
+      "short": "GPU",
+      "option": "Teplota",
+      "tag": "Tepl."
+    },
+    "gpuMemory": {
+      "name": "Paměť GPU",
+      "short": "VRAM",
+      "option": "Paměť",
+      "tag": "VRAM"
+    },
+    "gpuClock": {
+      "name": "Frekvence GPU",
+      "short": "GPU",
+      "option": "Frekvence",
+      "tag": "Takt"
+    },
+    "gpuPower": {
+      "name": "Příkon GPU",
+      "short": "GPU",
+      "option": "Příkon",
+      "tag": "Příkon"
+    },
+    "gpuFan": {
+      "name": "Ventilátor GPU",
+      "short": "Vent.",
+      "option": "Ventilátor",
+      "tag": "Vent."
+    },
+    "disk": {
+      "name": "Disk",
+      "option": "Čtení a zápis"
+    },
+    "diskActive": {
+      "name": "Doba aktivity disku",
+      "short": "Disk",
+      "option": "Doba aktivity"
+    },
+    "diskTemperature": {
+      "name": "Teplota disku",
+      "short": "Disk",
+      "option": "Teplota"
+    },
+    "network": {
+      "name": "Síť",
+      "option": "Příjem a odesílání"
+    },
+    "battery": {
+      "name": "Baterie",
+      "short": "Bat.",
+      "option": "Úroveň nabití",
+      "tag": "Nabití"
+    },
+    "batteryPower": {
+      "name": "Výkon baterie",
+      "short": "Bat.",
+      "option": "Výkon baterie",
+      "tag": "Výkon"
+    },
+    "uptime": {
+      "name": "Doba provozu",
+      "short": "Běh",
+      "option": "Doba provozu"
+    },
+    "read": "Čt.",
+    "write": "Záp.",
+    "onDevice": "{device} {metric}",
+    "gpuHotspot": {
+      "name": "Teplota nejteplejšího místa GPU",
+      "short": "Horký bod",
+      "option": "Nejteplejší místo",
+      "tag": "Horký bod"
+    },
+    "gpuMemoryTemperature": {
+      "name": "Teplota VRAM",
+      "short": "VRAM",
+      "option": "Teplota VRAM",
+      "tag": "Tepl. VRAM"
+    },
+    "memoryTemperature": {
+      "name": "Teplota paměti",
+      "short": "RAM",
+      "option": "Teplota"
+    },
+    "boardFan": {
+      "name": "Ventilátor základní desky",
+      "numbered": "Ventilátor {index}",
+      "short": "Vent.",
+      "option": "Ventilátor"
+    }
+  },
+  "desktop": {
+    "title": "Monitor na ploše",
+    "desc": "Zobrazí vybrané ukazatele v malém okně na ploše. Poklikáním otevřete Argus, kliknutím pravým tlačítkem otevřete nabídku.",
+    "color": {
+      "title": "Barva hodnot",
+      "desc": "Běžná barva hodnot. Při překročení prahu se změní podle jeho úrovně.",
+      "default": "Jednobarevné",
+      "custom": "Vlastní",
+      "pick": "Barva"
+    },
+    "layout": {
+      "title": "Rozložení",
+      "desc": "Panel řadí skupiny zařízení pod sebe. Pruh je řadí vedle sebe a při nedostatku místa přejde mezi skupinami na nový řádek.",
+      "panel": "Panel",
+      "strip": "Pruh"
+    },
+    "style": {
+      "title": "Styl",
+      "list": "Seznam",
+      "curves": "Křivky",
+      "gauges": "Měřidla"
+    },
+    "grouping": {
+      "title": "Seskupení",
+      "desc": "Způsob, jakým styly Seznam a Křivky oddělují ukazatele jednotlivých zařízení.",
+      "cards": "Karty",
+      "stripes": "Barevné proužky",
+      "rules": "Oddělovače"
+    },
+    "topmost": {
+      "title": "Vždy navrchu"
+    },
+    "locked": {
+      "title": "Zamknout polohu"
+    },
+    "clickThrough": {
+      "title": "Propouštět kliknutí",
+      "desc": "Kliknutí a přetažení se předají oknu pod monitorem. Po zapnutí lze tuto možnost vypnout pouze na této stránce."
+    },
+    "opacity": {
+      "title": "Krytí"
+    },
+    "menu": {
+      "open": "Otevřít Argus",
+      "topmost": "Vždy navrchu",
+      "locked": "Zamknout polohu",
+      "settings": "Nastavení součástí…",
+      "hide": "Vypnout monitor na ploše",
+      "look": "Rozložení",
+      "list": "Panel se seznamem",
+      "curves": "Panel s křivkami",
+      "gauges": "Panel s měřidly",
+      "strip": "Pruh"
+    }
+  },
+  "taskbar": {
+    "title": "Monitor na hlavním panelu",
+    "desc": "Zobrazí vybrané ukazatele na hlavním panelu. Kliknutím zobrazíte nebo skryjete okno. Kliknutím pravým tlačítkem otevřete panel pro změnu stylu a výběr ukazatelů.",
+    "place": {
+      "title": "Poloha",
+      "desc": "Na svislém hlavním panelu znamená „Vlevo“ nahoře. Pokud jsou tlačítka na původním hlavním panelu Windows 11 zarovnaná vlevo, monitor se i tak zobrazí vedle oznamovací oblasti.",
+      "tray": "Vedle oznamovací oblasti",
+      "start": "Vlevo"
+    },
+    "display": {
+      "title": "Obrazovka",
+      "desc": "Pokud je vybraná obrazovka odpojená nebo se na ní nezobrazuje hlavní panel, monitor se zobrazí na hlavní obrazovce.",
+      "primary": "Hlavní obrazovka",
+      "item": "{name} ({width} × {height})",
+      "unnamed": "Obrazovka {index}",
+      "absent": "Odpojená obrazovka"
+    },
+    "style": {
+      "title": "Styl",
+      "desc": "Křivky, kapsle a velké číslice potřebují místo na dva řádky textu. Na nižším hlavním panelu se zobrazí jako popisky.",
+      "labels": "Popisky",
+      "curves": "Křivky",
+      "capsules": "Kapsle",
+      "figures": "Velké číslice"
+    },
+    "panel": {
+      "settings": "Nastavení součástí…",
+      "adjust": "Upravit polohu",
+      "hide": "Vypnout monitor na hlavním panelu"
+    },
+    "rows": {
+      "title": "Řádky",
+      "desc": "Na vodorovném hlavním panelu uspořádá popisky do dvou řádků nebo do jednoho. Na nízkém panelu se vždy použije jeden řádek.",
+      "two": "Dva řádky",
+      "one": "Jeden řádek"
+    },
+    "color": {
+      "title": "Barva hodnot",
+      "desc": "Běžná barva hodnot. Při překročení prahu se změní podle jeho úrovně.",
+      "ink": "Jednobarevné",
+      "tone": "Barevné",
+      "custom": "Vlastní",
+      "pick": "Barva"
+    },
+    "labelColor": {
+      "title": "Barva popisků",
+      "desc": "Barva pouze pro popisky zařízení (CPU, RAM, GPU apod.). Prahové hodnoty na ni nemají vliv.",
+      "system": "Jednobarevné",
+      "device": "Barevné",
+      "custom": "Vlastní",
+      "pick": "Barva"
+    },
+    "size": {
+      "title": "Velikost textu",
+      "small": "Malá",
+      "medium": "Střední",
+      "large": "Velká"
+    },
+    "opacity": {
+      "title": "Krytí",
+      "desc": "Krytí textu a dlaždic monitoru. Okno nemá vlastní pozadí, takže je hlavní panel vždy vidět."
+    },
+    "format": {
+      "title": "Formát čísel",
+      "standard": {
+        "title": "Standardní",
+        "desc": "Stejně jako na monitoru na ploše"
+      },
+      "compact": {
+        "title": "Kompaktní",
+        "desc": "U rychlostí jen první písmeno jednotky"
+      },
+      "steady": {
+        "title": "Vyhlazený",
+        "desc": "Průměr z posledních 3 vzorků"
+      },
+      "custom": "Vlastní",
+      "unfold": "Zobrazit možnosti",
+      "fold": "Skrýt možnosti",
+      "brief": {
+        "title": "Zápis rychlostí",
+        "desc": "Zkrácený zápis rychlostí vynechá B a /s a ponechá jen první písmeno jednotky."
+      },
+      "megabytes": {
+        "title": "Nejmenší jednotka rychlosti",
+        "desc": "Když zvolíte {unit}, zobrazí se v {unit} i rychlosti pod 1 {unit}.",
+        "auto": "Automaticky"
+      },
+      "decimals": {
+        "title": "Desetinná místa",
+        "desc": "Počet desetinných míst u procent, teplot a rychlostí. Volba Automaticky použije stejný formát jako monitor na ploše.",
+        "auto": "Automaticky",
+        "none": "0",
+        "one": "1"
+      },
+      "percent": {
+        "title": "Znak procenta",
+        "show": "Zobrazit",
+        "hide": "Skrýt"
+      },
+      "average": {
+        "title": "Vyhlazení",
+        "desc": "Zobrazuje průměr z posledních vzorků. Vzorkování, vyhodnocování prahových hodnot ani historii neovlivní.",
+        "off": "Vypnuto",
+        "two": "Průměr ze 2",
+        "three": "Průměr ze 3"
+      },
+      "summary": {
+        "brief": "Zkrácený zápis rychlostí",
+        "megabytes": "Nejméně {unit}",
+        "whole": "Celá čísla",
+        "tenths": "1 desetinné místo",
+        "bare": "Bez znaku %"
+      }
+    },
+    "name": {
+      "open": "Přejmenovat na hlavním panelu",
+      "label": "Název na hlavním panelu",
+      "hint": "Platí jen pro monitor na hlavním panelu. Zadejte nejvýše {max} znaků. Pro výchozí název nechte pole prázdné.",
+      "preview": "Náhled hlavního panelu",
+      "reset": "Obnovit výchozí název",
+      "shown": "„{name}“"
+    },
+    "cut": {
+      "title": {
+        "one": "Na hlavní panel se nevejde {count} další ukazatel",
+        "few": "Na hlavní panel se nevejdou {count} další ukazatele",
+        "many": "Na hlavní panel se nevejde {count} dalšího ukazatele",
+        "other": "Na hlavní panel se nevejde {count} dalších ukazatelů"
+      },
+      "hint": "Kliknutím pravým tlačítkem můžete změnit pořadí ukazatelů nebo je odebrat",
+      "note": {
+        "one": "Na hlavním panelu chybí místo. Nezobrazuje se {count} ukazatel v čárkovaném rámečku",
+        "few": "Na hlavním panelu chybí místo. Nezobrazují se {count} ukazatele v čárkovaných rámečcích",
+        "many": "Na hlavním panelu chybí místo. Nezobrazuje se {count} ukazatele v čárkovaných rámečcích",
+        "other": "Na hlavním panelu chybí místo. Nezobrazuje se {count} ukazatelů v čárkovaných rámečcích"
+      },
+      "tag": "Nezobrazeno"
+    },
+    "detail": {
+      "stat": {
+        "temperature": "Teplota",
+        "clock": "Frekvence",
+        "power": "Příkon",
+        "used": "Použito",
+        "available": "K dispozici",
+        "committed": "Potvrzeno",
+        "memory": "Paměť",
+        "read": "Čtení",
+        "write": "Zápis",
+        "connection": "Připojení",
+        "kind": "Typ",
+        "link": "Rychlost linky"
+      },
+      "received": "Přijato",
+      "sent": "Odesláno",
+      "busiestDisk": "Nejvytíženější: {disk}",
+      "rest": {
+        "one": "{count} další proces",
+        "few": "{count} další procesy",
+        "many": "{count} dalšího procesu",
+        "other": "{count} dalších procesů"
+      },
+      "idle": "Žádný proces tento prostředek nevyužívá",
+      "allDiskRates": "Rychlost u každé aplikace je součtem rychlostí na všech discích.",
+      "allNetworkRates": "Rychlost u každé aplikace je součtem rychlostí všech síťových adaptérů.",
+      "networkUnavailable": "Údaje o síťovém provozu jednotlivých procesů nejsou k dispozici.",
+      "more": "Další akce",
+      "performance": "Otevřít na stránce Výkon",
+      "history": "Zobrazit historii"
+    },
+    "swap": {
+      "label": "Prohodit pořadí",
+      "undo": "Obnovit výchozí pořadí"
+    },
+    "font": {
+      "title": "Písmo",
+      "unsuitable": "Písmo „{name}“ nedokáže zobrazit ukazatele. Používá se výchozí písmo."
+    },
+    "fontWeight": {
+      "title": "Tloušťka písma",
+      "desc": "Volba Standardní použije pro popisky běžné písmo a pro hodnoty středně tučné. Volba Tučné zvýrazní tučně veškerý text monitoru na hlavním panelu.",
+      "standard": "Standardní",
+      "bold": "Tučné"
+    },
+    "offset": {
+      "title": "Posun",
+      "trayDesc": "Odstup od oznamovací oblasti při měřítku 100 %. Ponechá místo pro další widgety na hlavním panelu.",
+      "startDesc": "Odstup od levého okraje hlavního panelu při měřítku 100 %. Ponechá místo pro další widgety.",
+      "topDesc": "Odstup od horního okraje hlavního panelu při měřítku 100 %. Ponechá místo pro další widgety.",
+      "unit": "px",
+      "pixels": "Pixely",
+      "reset": "Obnovit výchozí hodnotu",
+      "roomLeft": "Ještě o {count} px doleva, než se začnou ukazatele skrývat. Značka ukazuje krajní polohu se všemi ukazateli.",
+      "roomRight": "Ještě o {count} px doprava, než se začnou ukazatele skrývat. Značka ukazuje krajní polohu se všemi ukazateli.",
+      "roomUp": "Ještě o {count} px nahoru, než se začnou ukazatele skrývat. Značka ukazuje krajní polohu se všemi ukazateli.",
+      "roomDown": "Ještě o {count} px dolů, než se začnou ukazatele skrývat. Značka ukazuje krajní polohu se všemi ukazateli.",
+      "farthest": "Monitor je v krajní poloze, ve které jsou ještě vidět všechny ukazatele.",
+      "cut": {
+        "one": "Pro nedostatek místa je skrytý {count} ukazatel (+{count}).",
+        "few": "Pro nedostatek místa jsou skryté {count} ukazatele (+{count}).",
+        "many": "Pro nedostatek místa je skryto {count} ukazatele (+{count}).",
+        "other": "Pro nedostatek místa je skryto {count} ukazatelů (+{count})."
+      },
+      "unknown": "Až se monitor na hlavním panelu zobrazí, vyznačí se zde krajní poloha, ve které jsou ještě vidět všechny ukazatele."
+    },
+    "adjust": {
+      "title": "Upravit polohu monitoru na hlavním panelu",
+      "fromTray": "Od oznamovací oblasti",
+      "fromStart": "Od levého okraje hlavního panelu",
+      "fromTop": "Od horního okraje hlavního panelu",
+      "hint": "Monitor přesunete přetažením. Přichytí se k okraji a ke krajní poloze, ve které jsou vidět všechny ukazatele. Úpravu můžete dokončit i kliknutím jinam.",
+      "done": "Hotovo"
+    }
+  },
+  "planned": {
+    "state": "V plánu",
+    "lookout": {
+      "title": "Pozorovatelna",
+      "desc": "Aktuální hodnoty a oznámení v kapsli u horního okraje obrazovky."
+    }
+  },
+  "panel": {
+    "label": "Rychlý panel aplikace Argus",
+    "open": "Otevřít Argus",
+    "busiest": "Nejnáročnější",
+    "update": "Verze {version} je připravená",
+    "updateHint": "Zobrazit novinky a nainstalovat",
+    "install": "Aktualizovat",
+    "settings": "Nastavení oznamovací oblasti",
+    "quit": "Ukončit Argus"
+  },
+  "card": {
+    "click": "Kliknutím zobrazíte nebo skryjete okno",
+    "rightPanel": "Kliknutím pravým tlačítkem otevřete rychlý panel",
+    "rightMenu": "Kliknutím pravým tlačítkem otevřete nabídku",
+    "update": "Verze {version}"
+  },
+  "thresholds": {
+    "title": "Vysoká a kritická hodnota",
+    "desc": "Monitor na ploše a monitor na hlavním panelu sdílejí stejné prahové hodnoty. Ikona v oznamovací oblasti se kromě stylu Běžec řídí řádkem Využití CPU. Při dosažení vysoké hodnoty se barva změní na jantarovou, při dosažení kritické na červenou. Doba trvání určuje, jak dlouho musí být práh překročen, než se barva změní.",
+    "reading": "Ukazatel",
+    "now": "Nyní",
+    "high": "Vysoká",
+    "critical": "Kritická",
+    "hold": "Doba trvání",
+    "atOnce": "Ihned",
+    "seconds": "{seconds} s",
+    "reported": "Automaticky",
+    "reset": "Obnovit výchozí hodnoty",
+    "resetAll": "Obnovit všechny výchozí hodnoty",
+    "note": "Výchozím prahem teploty disku je varovná teplota hlášená diskem, případně 70 °C. Práh nabití baterie platí pouze při napájení z baterie."
+  }
+}
