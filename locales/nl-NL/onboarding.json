@@ -1,0 +1,88 @@
+{
+  "skip": "Overslaan",
+  "back": "Terug",
+  "next": "Volgende",
+  "finish": "Aan de slag",
+  "saveFailed": "De instelling kan niet worden opgeslagen. {error}",
+  "welcome": {
+    "title": "Welkom bij Argus",
+    "body": "Argus is een moderne taakbeheerder voor Windows. U ziet de processen, prestaties, services, opstart-apps en netwerkverbindingen. Argus houdt ook een geschiedenis van het brongebruik bij. In de volgende stappen kiest u de belangrijkste instellingen. U kunt elke stap overslaan en later alles wijzigen via Instellingen."
+  },
+  "display": {
+    "title": "Weergave en vernieuwingsfrequentie",
+    "navHint": "Het zijpaneel toont standaard alleen pictogrammen. Vouw het uit om de paginanamen te zien.",
+    "motionHint": "Overgangen bij het wisselen van pagina en het openen van menu's en dialoogvensters.",
+    "intervalHint": "Bij kortere intervallen zijn de gegevens actueler, maar gebruikt Argus zelf meer systeembronnen."
+  },
+  "background": {
+    "title": "Op de achtergrond actief blijven",
+    "body": "Argus kan in het systeemvak actief blijven, de geschiedenis bijhouden en regels toepassen. Zo is Argus direct beschikbaar wanneer u het nodig hebt.",
+    "autostartHint": "Start zonder venster op de achtergrond in het systeemvak.",
+    "hotkey": "Druk op elk gewenst moment op {hotkey} om Argus weer te geven of te verbergen. U kunt de sneltoets wijzigen via Instellingen.",
+    "hotkeyOff": "De sneltoets om Argus weer te geven of te verbergen is uitgeschakeld. U kunt deze weer inschakelen via Instellingen.",
+    "hotkeyTaken": "{shortcut} is in gebruik door Windows of een andere app, mogelijk een tweede exemplaar van Argus. Kies een andere combinatie via Instellingen.",
+    "hotkeyProblem": "{problem} U kunt de sneltoets wijzigen via Instellingen."
+  },
+  "components": {
+    "title": "Systeemvak en monitors",
+    "body": "Bekijk hoe het systeem presteert zonder het venster te openen. U kunt actuele meetwaarden weergeven in het systeemvak, op de taakbalk en op het bureaublad.",
+    "trayHint": "Alle stijlen behalve het app-pictogram tonen het actuele CPU-gebruik.",
+    "taskbarHint": "Houdt het CPU-gebruik, het geheugengebruik en andere meetwaarden zichtbaar op de taakbalk.",
+    "desktopHint": "Toont meetwaarden in een klein venster op het bureaublad.",
+    "more": "Kies de meetwaarden, stijlen en drempelwaarden op de pagina Onderdelen."
+  },
+  "update": {
+    "title": "Up-to-date blijven",
+    "body": "Argus haalt nieuwe versies op via GitHub Releases. De handtekening van het installatieprogramma moet geldig zijn. Er wordt niets geïnstalleerd zonder bevestiging.",
+    "checkHint": "Ongeveer een minuut na het opstarten en daarna eenmaal per dag.",
+    "notifyHint": "Gebruikt Windows-meldingen als Argus verborgen of inactief is.",
+    "betaHint": "Via Bèta ontvangt u ook voorlopige versies. U krijgt nieuwe functies eerder, maar de versie kan minder stabiel zijn.",
+    "routeAuto": "Automatisch",
+    "unavailable": "Deze versie kan zichzelf niet bijwerken."
+  },
+  "privilege": {
+    "title": "Service met verhoogde rechten (optioneel)",
+    "body": "Normaal wordt Argus uitgevoerd als standaardgebruiker. Daardoor kan Argus van sommige systeemprocessen geen gegevens lezen en deze processen niet beëindigen of aanpassen. De optionele service met verhoogde rechten draait op de achtergrond als SYSTEM. Hiermee kan Argus het volgende doen:",
+    "bodyElevated": "Argus wordt uitgevoerd als administrator. Voor procesbeheer is de service met verhoogde rechten dan overbodig. De service blijft nodig voor kernelsensoren en het vervangen van Taakbeheer. Deze optionele service draait op de achtergrond als SYSTEM. Hiermee kan Argus het volgende doen:",
+    "features": {
+      "end": "Processen van andere gebruikers beëindigen, onderbreken of hervatten, behalve kritieke systeemprocessen",
+      "tune": "De prioriteit en efficiëntiemodus instellen (ook via regels), evenals de I/O- en geheugenprioriteit",
+      "inspect": "Bestandsvergrendelingen, netwerk- en schijfverkeer per proces en SMART-gegevens van schijven weergeven",
+      "control": "Windows-services beheren en verwijderen en netwerkverbindingen sluiten",
+      "sensors": "Toegang bieden tot kernelsensoren (het stuurprogramma wordt apart ingeschakeld)"
+    },
+    "risk": "De machtiging geldt voor het huidige Windows-account. Elk programma dat onder dit account wordt uitgevoerd, kan deze functies gebruiken en krijgt zo gedeeltelijke beheerdersrechten. Installeer de service alleen voor een account dat u als enige gebruikt.",
+    "replace": "In de volgende stappen kunt u kernelsensoren inschakelen en Taakbeheer vervangen.",
+    "manage": "Via Instellingen → Machtigingen kunt u de details bekijken en de service bijwerken of opnieuw installeren."
+  },
+  "sensors": {
+    "title": "Kernelsensoren (optioneel)",
+    "body": "Lees de interne sensoren van de processor uit voor gegevens over temperatuur en vermogen.",
+    "install": "Als PawnIO moet worden geïnstalleerd of gestart, wordt om toestemming van een administrator gevraagd.",
+    "checking": "Status controleren",
+    "enabled": "Ingeschakeld",
+    "disabled": "Niet ingeschakeld",
+    "needsService": "Installeer en start eerst de service met verhoogde rechten. Als Argus geen verbinding kan maken met een bestaande service, kunt u die bijwerken via Instellingen.",
+    "configureService": "Service configureren",
+    "enable": "Kernelsensoren inschakelen",
+    "manage": "Bekijk de meetwaarden op de pagina Prestaties. U kunt de sensoren uitschakelen via Instellingen → Machtigingen. Het gedeelde stuurprogramma blijft dan geïnstalleerd."
+  },
+  "taskManager": {
+    "title": "Taakbeheer vervangen (optioneel)",
+    "body": "Als deze optie aanstaat, opent u Argus met Ctrl+Shift+Esc, via Taakbeheer in het snelmenu van de taakbalk en op alle andere manieren waarop u Taakbeheer opent.",
+    "scope": "Dit geldt voor de hele pc. Voor andere accounts wordt nog steeds Windows Taakbeheer geopend. Als Argus niet kan starten, wordt Windows Taakbeheer geopend.",
+    "undo": "U kunt dit altijd uitschakelen via Instellingen → Machtigingen. Het zelfstandige herstelprogramma werkt ook als de interface of de service niet kan worden gestart.",
+    "needsService": "Voor de vervanging is de service met verhoogde rechten nodig. Installeer en start die eerst in de stap ‘Service met verhoogde rechten’."
+  },
+  "tips": {
+    "title": "Alles is klaar voor gebruik",
+    "body": "Enkele tips om sneller te werken:",
+    "pages": "Wissel van pagina met {keys} of {cycle} en doorzoek de huidige pagina met {search}",
+    "menu": "Klik met de rechtermuisknop op een proces om het te beëindigen, de prioriteit te wijzigen, de efficiëntiemodus in te schakelen of een regel toe te voegen. Selecteer meerdere processen met Ctrl + klikken of Shift + klikken om ze tegelijk te bewerken",
+    "pick": "Sleep de knop met het dradenkruis rechtsboven naar een venster om het bijbehorende proces te vinden",
+    "drop": "Sleep een bestand of map naar het venster om de processen te vinden die het bestand of de map gebruiken",
+    "history": "Op de pagina Geschiedenis ziet u per tijdstip het vastgelegde brongebruik en de drukste processen. Kies ‘Proces observeren’ in het snelmenu van een proces om de meetwaarden van dat programma continu vast te leggen",
+    "ai": "Schakel ‘AI-clients toestaan’ in via Instellingen → AI-toegang om AI-clients op deze computer via MCP gegevens over processen, prestaties en geschiedenis te laten lezen",
+    "reopen": "U kunt deze gids altijd opnieuw openen via de pagina Info."
+  }
+}

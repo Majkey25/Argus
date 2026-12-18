@@ -1,0 +1,64 @@
+{
+  "updated": "Argus is bijgewerkt naar {version}.",
+  "whatsNew": "Nieuw in deze versie",
+  "readyToast": "Argus {version} is klaar voor installatie",
+  "availableToast": "Argus {version} is beschikbaar",
+  "view": "Bekijken",
+  "openDialog": "Wijzigingen bekijken",
+  "button": {
+    "title": "Argus {version} is gereed. Klik om te zien wat er nieuw is. U kunt de nieuwe versie daarna installeren",
+    "availableTitle": "Argus {version} is beschikbaar. Klik om de wijzigingen te bekijken",
+    "downloadingTitle": "Argus {version} wordt gedownload. Na het downloaden kunt u deze versie installeren. Klik om de wijzigingen te bekijken"
+  },
+  "badge": {
+    "ready": "{version} installeren",
+    "available": "Nieuwe versie {version}"
+  },
+  "menu": {
+    "view": "Wijzigingen bekijken",
+    "dismiss": "Niet meer herinneren aan deze versie"
+  },
+  "dialog": {
+    "ready": "Argus {version} is gereed",
+    "available": "Argus {version} is beschikbaar",
+    "downloading": "Argus {version} downloaden",
+    "installing": "Installatieprogramma starten",
+    "installed": "Nieuw in Argus {version}",
+    "current": "Huidige versie",
+    "previous": "Vóór de update",
+    "next": "Nieuwe versie",
+    "stable": "Stabiel",
+    "beta": "Bèta",
+    "released": "Uitgebracht op {date}",
+    "verified": "Handtekening geverifieerd",
+    "source": "Van {source}",
+    "progress": "{received} van {total} gedownload",
+    "changes": {
+      "one": "{count} wijziging",
+      "other": "{count} wijzigingen"
+    },
+    "expandAll": "Alles uitvouwen",
+    "collapseAll": "Alles samenvouwen",
+    "earlier": "De releaseopmerkingen voor eerdere versies staan op GitHub.",
+    "empty": "Er zijn hier geen releaseopmerkingen beschikbaar. Bekijk de releases op GitHub.",
+    "language": "Sommige releaseopmerkingen zijn alleen beschikbaar in het Chinees.",
+    "hint": "Voor de installatie is toestemming van een administrator nodig. Argus wordt kort afgesloten en na de installatie weer op dezelfde pagina geopend.",
+    "portable": "De draagbare versie wordt niet automatisch bijgewerkt. Download de nieuwe versie van de releasepagina.",
+    "github": "Bekijken op GitHub",
+    "install": "Opnieuw starten en bijwerken",
+    "starting": "Starten…",
+    "download": "Downloaden",
+    "later": "Later",
+    "close": "Sluiten"
+  },
+  "service": {
+    "title": "De service met verhoogde rechten bijwerken?",
+    "body": "De service met verhoogde rechten heeft versie {serviceVersion}. Deze komt niet overeen met Argus {version}. Sommige functies werken mogelijk niet. Voor het bijwerken is toestemming van een administrator nodig.",
+    "bodyOlder": "De service met verhoogde rechten is verouderd en niet compatibel met Argus {version}. Acties en gegevens waarvoor deze service nodig is, zijn pas na het bijwerken weer beschikbaar. Voor het bijwerken is toestemming van een administrator nodig.",
+    "confirm": "Service bijwerken"
+  },
+  "notification": {
+    "ready": "De update is gedownload en de handtekening is geverifieerd. Klik om te zien wat er nieuw is. U kunt de update daarna installeren.",
+    "available": "U werkt de draagbare versie bij door de nieuwe versie van de releasepagina te downloaden. Klik om de wijzigingen te bekijken."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Nieuwe taak uitvoeren",
+  "description": "Open een app, map of document. U kunt opstartargumenten opgeven.",
+  "command": "Openen",
+  "placeholder": "explorer.exe of het pad naar een app",
+  "browse": "Bladeren…",
+  "administrator": "Als administrator uitvoeren",
+  "administratorHint": "Voor het starten is toestemming van Windows vereist.",
+  "run": "Uitvoeren",
+  "running": "Starten…",
+  "waiting": "Wachten tot Windows de taak heeft gestart of om toestemming vraagt.",
+  "started": "Nieuwe taak ingediend.",
+  "code": "Foutcode: {code}",
+  "explorer": {
+    "title": "Windows Verkenner opnieuw starten",
+    "restart": "Opnieuw starten",
+    "confirm": "Het bureaublad en de taakbalk verdwijnen even. Dit kan gevolgen hebben voor geopende Verkenner-vensters en lopende bestandsbewerkingen.",
+    "restarting": "Windows Verkenner opnieuw starten…",
+    "done": "Windows Verkenner is opnieuw gestart. Het bureaublad en de taakbalk zijn gereed.",
+    "recover": "Windows Verkenner uitvoeren",
+    "errorCode": "{error} ({code})",
+    "error": {
+      "stale": "Windows Verkenner is afgesloten of gewijzigd. Vernieuw de lijst en probeer het opnieuw.",
+      "unsupported": "Dit exemplaar van Verkenner kan niet veilig opnieuw worden gestart en is daarom niet afgesloten.",
+      "permission": "Geen toegang tot Verkenner op het huidige bureaublad. Verkenner is niet afgesloten.",
+      "prepare": "Kan de omgeving voor het opnieuw starten van Verkenner niet voorbereiden. Verkenner is niet afgesloten.",
+      "shutdown": "Het opnieuw starten van Windows Verkenner is niet voltooid. Probeer het zo meteen opnieuw.",
+      "restore": "Windows Verkenner is niet hersteld. Kies ‘Windows Verkenner uitvoeren’ om het programma opnieuw te openen.",
+      "busy": "Windows Verkenner wordt al opnieuw gestart. Probeer het zo meteen opnieuw."
+    }
+  },
+  "error": {
+    "invalid": "Voer een geldige app-naam, een geldig pad of een geldige opdracht in van maximaal 8192 tekens.",
+    "emptyUser": "Voer een geldige gebruikersnaam voor het doelaccount in (bijvoorbeeld DOMAIN\\User of een lokaal account).",
+    "cancelled": "Het verzoek om toestemming van Windows is geannuleerd. De taak is niet gestart.",
+    "notFound": "De app of het pad is niet gevonden. Controleer uw invoer of kies ‘Bladeren’.",
+    "accessDenied": "Windows heeft het starten geweigerd. Controleer de toegangsrechten.",
+    "logonFailed": "De gebruikersnaam of het wachtwoord is onjuist of het account kan zich niet interactief aanmelden.",
+    "identityUnavailable": "Kan geen token voor de geselecteerde systeemidentiteit verkrijgen. Controleer of de bijbehorende Windows-service niet is uitgeschakeld.",
+    "standardUnavailable": "Kan de omgeving voor het starten met standaardrechten niet voorbereiden.",
+    "elevationRequired": "Voor deze app zijn beheerdersrechten vereist. Selecteer ‘Als administrator uitvoeren’ en probeer het opnieuw.",
+    "noAssociation": "Er is geen toepassing aan dit item gekoppeld.",
+    "busy": "Er wordt nog een andere startaanvraag verwerkt. Probeer het zo meteen opnieuw.",
+    "os": "Windows kon deze taak niet starten."
+  },
+  "identity": {
+    "label": "Uitvoeren als",
+    "standard": "Huidige gebruiker (standaard)",
+    "administrator": "Huidige gebruiker (administrator)",
+    "otherUser": "Andere gebruiker…",
+    "system": "SYSTEM",
+    "trustedInstaller": "TrustedInstaller"
+  },
+  "allPrivileges": "Alle bevoegdheden inschakelen",
+  "allPrivilegesHint": "Alle bevoegdheden van het doeltoken inschakelen (onder meer foutopsporing, back-ups maken, herstellen en eigenaar worden).",
+  "otherUser": {
+    "user": "Gebruikersnaam",
+    "userPlaceholder": "DOMAIN\\User of lokaal account",
+    "pickSession": "Aangemeld account kiezen",
+    "password": "Wachtwoord",
+    "passwordPlaceholder": "Accountwachtwoord (leeg laten als er geen is)",
+    "showPassword": "Wachtwoord weergeven",
+    "hidePassword": "Wachtwoord verbergen",
+    "elevatedHint": "Start met het beheerderstoken van het doelaccount. Als Argus met standaardrechten wordt uitgevoerd, vraagt het eerst toestemming aan Windows."
+  },
+  "danger": {
+    "hint": "Deze identiteit kan beveiligde systeembestanden en het register wijzigen.",
+    "title": "Waarschuwing voor uitgebreide bevoegdheden",
+    "intro": "Deze taak wordt uitgevoerd met de geselecteerde identiteit en bevoegdheden en kan beveiligde systeembestanden en het register wijzigen. Fouten kunnen Windows beschadigen of gegevensverlies veroorzaken. Controleer de onderstaande opdracht en argumenten voordat u doorgaat.",
+    "identityWithPrivileges": "{identity} · Alle bevoegdheden",
+    "confirm": "Toch uitvoeren"
+  }
+}

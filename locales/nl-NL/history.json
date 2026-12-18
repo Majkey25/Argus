@@ -1,0 +1,414 @@
+{
+  "metric": {
+    "peak": "Piek {value}"
+  },
+  "copied": {
+    "name": "naam",
+    "namePid": "naam en PID"
+  },
+  "noRecordAt": "Geen gegevens voor dit tijdstip",
+  "earliest": "Eerste registratie",
+  "note": "Argus legt gewoonlijk elke 5 seconden een meting vast. Als het meetinterval op de achtergrond langer is, gebruikt Argus dat interval. Van de laatste 10 minuten is elke meting beschikbaar.",
+  "off": "De geschiedenis wordt niet bijgehouden. <link>Instellingen openen</link>",
+  "watch": {
+    "title": "Procesobservatie",
+    "empty": "Kies ‘Proces observeren’ in het snelmenu of de details van een proces om het geheugen-, CPU-, GPU-, schijf- en netwerkgebruik van het programma te blijven registreren, ook als het buiten de toplijst valt.",
+    "openProcesses": "Naar Processen",
+    "start": "Proces observeren",
+    "stop": "Registratie stoppen",
+    "delete": "Registratie verwijderen",
+    "note": "Gegevens worden maximaal 7 dagen bewaard. Na een herstart van Argus moet u de observatie opnieuw starten.",
+    "metric": {
+      "memory": "Privéwerkset",
+      "commit": "Toegewezen privégeheugen"
+    },
+    "state": {
+      "recording": "Bezig met registreren",
+      "gap": "Geen geldige meting",
+      "exited": "Deze instantie is beëindigd",
+      "stopped": "Registratie gestopt",
+      "interrupted": "Registratie onderbroken en niet hervat",
+      "limit": "Registratielimiet bereikt"
+    },
+    "error": {
+      "unavailable": "De meetmodule heeft niet op tijd gereageerd. Het resultaat is onbekend. Controleer de registratiestatus voordat u het opnieuw probeert.",
+      "identity": "Kan de identiteit van de geselecteerde instantie niet bevestigen. Vernieuw de gegevens en probeer het opnieuw.",
+      "access": "Met de huidige machtigingen kan deze instantie niet worden uitgelezen.",
+      "existing": "Er bestaat al een observatie. Stop en verwijder deze voordat u een nieuwe start.",
+      "missing": "Er is geen observatie.",
+      "storage": "Kan de registratie niet lezen of schrijven. De registratie is gestopt.",
+      "invalid": "De registratie is beschadigd of heeft een niet-ondersteunde indeling. U kunt de registratie verwijderen."
+    },
+    "runSummary": "{shown}/{total} instanties weergegeven · {points} meetpunten opgeslagen voor deze instantie",
+    "damaged": "Sommige gegevens zijn beschadigd. De betreffende intervallen blijven leeg.",
+    "earlierRuns": "Eerdere instanties",
+    "latestRuns": "Meest recente instanties",
+    "waiting": "Wachten tot het programma opnieuw wordt gestart",
+    "liveCount": "{count} actief",
+    "unconfirmed": "Aantal gelijknamige instanties waarvan de identiteit niet kon worden bevestigd: {count}. Argus probeert het elke minuut opnieuw.",
+    "column": {
+      "pid": "PID",
+      "started": "Gestart",
+      "last": "Laatste meting",
+      "duration": "Duur",
+      "points": "Meetpunten",
+      "state": "Status"
+    }
+  },
+  "instanceUnavailable": "De geregistreerde instantie van {name} (PID {pid}) is beëindigd of de identiteit ervan kan niet worden bevestigd.",
+  "range": {
+    "5m": "5 minuten",
+    "1h": "1 uur",
+    "3h": "3 uur",
+    "6h": "6 uur",
+    "1d": "1 dag",
+    "3d": "3 dagen",
+    "7d": "7 dagen",
+    "30d": "30 dagen",
+    "all": "Alles",
+    "custom": "Aangepast",
+    "customMenu": "Aangepast…"
+  },
+  "now": "Nu",
+  "withOffset": "{time} ({offset})",
+  "live": {
+    "on": "Live",
+    "onTitle": "Het volgen van de nieuwste meetwaarden onderbreken",
+    "off": "Terug naar nu",
+    "offTitle": "De nieuwste meetwaarden weer volgen (klik met de rechtermuisknop op de grafiek of druk op End)"
+  },
+  "toast": {
+    "latest": "Terug bij de nieuwste meetwaarden",
+    "paused": "Bijwerken onderbroken"
+  },
+  "menu": {
+    "band": "Bereik van laagste tot hoogste waarde weergeven",
+    "settings": "Instellingen voor geschiedenis…",
+    "needsService": "Service met verhoogde rechten vereist",
+    "notRecorded": "Niet geregistreerd",
+    "curve": "Lijn in grafiek weergeven",
+    "curveOff": "Lijn uit grafiek verwijderen",
+    "copy": "Naam en PID kopiëren",
+    "none": "Geen",
+    "showTitle": "In de huidige baan weergeven",
+    "addTitle": "Baan toevoegen",
+    "overlayTitle": "Tweede meetwaarde in dezelfde baan weergeven (rechteras)",
+    "byService": "Geleverd door de service met verhoogde rechten"
+  },
+  "group": {
+    "cpu": "Processor",
+    "memory": "Geheugen",
+    "disk": "Opslag",
+    "network": "Netwerk",
+    "gpu": "Grafische kaart",
+    "battery": "Batterij",
+    "system": "Systeem"
+  },
+  "reading": {
+    "long": {
+      "cpu": "CPU-gebruik",
+      "memUsed": "Geheugen in gebruik",
+      "disk": "Lezen van en schrijven naar schijf",
+      "network": "Verzenden en ontvangen via het netwerk",
+      "gpu": "GPU-gebruik",
+      "battery": "Batterijlading",
+      "cpuKernel": "CPU-kerneltijd",
+      "cpuClock": "CPU-snelheid",
+      "cpuPower": "Vermogen CPU-package",
+      "cpuTemp": "CPU-temperatuur",
+      "cpuVoltage": "CPU-kernspanning",
+      "commitUsed": "Toegewezen geheugen",
+      "memCached": "Geheugen in cache",
+      "memCompressed": "Gecomprimeerd geheugen",
+      "pagedPool": "Wisselbare pool",
+      "nonpagedPool": "Niet-wisselbare pool",
+      "memoryTemp": "Geheugentemperatuur",
+      "batteryRate": "Laad- en ontlaadvermogen van de batterij",
+      "batteryVoltage": "Batterijspanning",
+      "batteryTemp": "Batterijtemperatuur",
+      "processes": "Processen",
+      "threads": "Threads",
+      "handles": "Ingangen"
+    },
+    "short": {
+      "cpuKernel": "Kerneltijd",
+      "cpuClock": "CPU-snelheid",
+      "cpuPower": "CPU-vermogen",
+      "cpuTemp": "CPU-temp.",
+      "cpuVoltage": "CPU-spanning",
+      "commitUsed": "Toegewezen",
+      "memCached": "In cache",
+      "memCompressed": "Gecomprimeerd",
+      "pagedPool": "Wisselbare pool",
+      "nonpagedPool": "Niet-wisselbare pool",
+      "memoryTemp": "Geheugentemp.",
+      "batteryRate": "Batterijvermogen",
+      "batteryVoltage": "Batterijspanning",
+      "batteryTemp": "Batterijtemp."
+    }
+  },
+  "device": {
+    "fan": "Ventilator {name}",
+    "diskOf": "{name} · lezen en schrijven",
+    "nicOf": "{name} · verzenden en ontvangen",
+    "diskActive": "{name} · actieve tijd",
+    "diskResponse": "{name} · gemiddelde reactietijd",
+    "deviceTemp": "{name} · temperatuur",
+    "gpuUtil": "{name} · gebruik",
+    "gpuDedicated": "{name} · toegewezen GPU-geheugen",
+    "gpuShared": "{name} · gedeeld GPU-geheugen",
+    "gpuPower": "{name} · vermogen",
+    "gpuClock": "{name} · snelheid",
+    "gpuHotspot": "{name} · hotspottemperatuur",
+    "gpuMemoryTemp": "{name} · VRAM-temperatuur",
+    "gpuFan": "{name} · ventilator"
+  },
+  "part": {
+    "read": "Lezen",
+    "write": "Schrijven",
+    "receive": "Ontvangen",
+    "send": "Verzenden"
+  },
+  "gap": {
+    "sleep": "Slaapstand",
+    "shutdown": "Afgesloten of opnieuw gestart",
+    "notRunning": "Argus was niet actief",
+    "off": "Registratie uitgeschakeld",
+    "unknown": "Geen gegevens",
+    "tip": "Geen gegevens: {reason}",
+    "missing": "Geen geldige meting"
+  },
+  "duration": {
+    "seconds": {
+      "one": "{count} seconde",
+      "other": "{count} seconden"
+    },
+    "minutes": {
+      "one": "{count} minuut",
+      "other": "{count} minuten"
+    },
+    "hoursMinutes": "{hours} u {minutes} min",
+    "daysHours": "{days} d {hours} u"
+  },
+  "drop": {
+    "overlay": "Over deze baan leggen (rechteras)",
+    "lane": "Nieuwe baan",
+    "move": "Hierheen verplaatsen"
+  },
+  "lane": {
+    "add": "Baan",
+    "addTitle": "Baan toevoegen",
+    "grip": "Slepen om de volgorde te wijzigen",
+    "remove": "Deze baan verwijderen"
+  },
+  "overlay": {
+    "add": "Overlay",
+    "addTitle": "Tweede meetwaarde op de rechteras weergeven",
+    "shared": "Deelt de linkeras",
+    "right": "Rechteras",
+    "remove": "Overlay verwijderen",
+    "change": "Meetwaarde van overlay wijzigen"
+  },
+  "unrecorded": {
+    "title": "Geen gegevens voor {name}",
+    "hint": "Mogelijk is het vereiste apparaat of de vereiste teller niet beschikbaar.",
+    "serviceTitle": "Voor {name} is de service met verhoogde rechten vereist",
+    "serviceHint": "De registratie begint bij de eerste meting nadat de service is ingeschakeld. Eerdere intervallen blijven leeg.",
+    "install": "Service met verhoogde rechten installeren…",
+    "sensorsState": "Kernelsensoren: {state}",
+    "sensorsOff": "Kernelsensoren zijn uitgeschakeld"
+  },
+  "tip": {
+    "second": "Meetwaarde per seconde",
+    "every": "Meetwaarde om de {seconds} s",
+    "frame": "Registratie over 5 seconden",
+    "average": "Gemiddelde",
+    "allGpus": "Gebruik van alle GPU's samen (niet per GPU geregistreerd)",
+    "gpuMemoryPeaks": "Alle GPU-adapters · Som van het piekgebruik van VRAM per proces",
+    "hint": "Klik om vast te zetten · Klik met rechts voor de nieuwste waarden · Esc om te wissen",
+    "otherPrograms": {
+      "one": "{count} ander programma",
+      "other": "{count} andere programma's"
+    }
+  },
+  "tab": {
+    "add": "In een nieuwe baan weergeven",
+    "title": "Klik voor weergave in de huidige baan. Sleep naar de grafiek om een overlay of een baan toe te voegen.",
+    "more": "Meer meetwaarden"
+  },
+  "table": {
+    "latest": "Processen om {time} (meest recent)",
+    "moment": "Processen om {time}",
+    "range": "Processen in de periode {range}",
+    "pid": "PID {pid}",
+    "loading": "Lezen…",
+    "modeMoment": "Tijdstip",
+    "modeRange": "Periode",
+    "columns": "Kolommen",
+    "chooser": {
+      "moment": "Kolommen voor ‘Tijdstip’",
+      "range": "Kolommen voor ‘Periode’"
+    },
+    "trend": "Minitrendgrafieken",
+    "resetColumns": "Standaardkolommen herstellen",
+    "rest": {
+      "one": "Nog {count} proces",
+      "other": "Nog {count} processen"
+    },
+    "search": "Processen zoeken",
+    "emptyRange": "Geen processen geregistreerd in deze periode",
+    "netService": "Als u met standaardrechten werkt, is de service met verhoogde rechten nodig om het netwerkgebruik per proces te registreren.",
+    "live": "Meest recente processen"
+  },
+  "column": {
+    "moment": {
+      "cpu": "CPU",
+      "mem": "Geheugen",
+      "disk": "Schijf",
+      "diskRead": "Lezen van schijf",
+      "diskWrite": "Schrijven naar schijf",
+      "io": "I/O",
+      "net": "Netwerk",
+      "gpu": "GPU",
+      "gpuMem": "Toegewezen GPU-geheugen",
+      "power": "Energieverbruik",
+      "threads": "Threads",
+      "handles": "Ingangen"
+    },
+    "range": {
+      "cpu": "Gemiddeld CPU-gebruik",
+      "cpuMax": "Hoogste CPU-gebruik",
+      "mem": "Hoogste geheugengebruik",
+      "disk": "Gelezen van en geschreven naar schijf",
+      "diskRead": "Gelezen van schijf",
+      "diskWrite": "Geschreven naar schijf",
+      "io": "I/O-overdracht",
+      "net": "Netwerkoverdracht",
+      "gpu": "Gemiddeld GPU-gebruik",
+      "gpuMem": "Piekgebruik toegewezen GPU-geheugen",
+      "power": "Energieverbruik",
+      "seen": "Registratieduur",
+      "threads": "Threads",
+      "handles": "Ingangen"
+    },
+    "trend": "Trend · {name}",
+    "trendTitle": "Verandering van de meetwaarde in de bovenste baan gedurende de geselecteerde periode"
+  },
+  "trend": {
+    "cpu": "CPU",
+    "mem": "Geheugen",
+    "disk": "Schijf",
+    "net": "Netwerk",
+    "gpu": "GPU"
+  },
+  "clearCursor": "Cursor verwijderen (Esc)",
+  "selection": {
+    "zoom": "Inzoomen op selectie"
+  },
+  "copy": {
+    "text": "{name} (PID {pids})"
+  },
+  "error": {
+    "directory": "Geef het volledige pad op naar een map waarin u kunt schrijven. De nieuwe en de huidige map mogen geen submap van elkaar zijn.",
+    "standardRights": "Met standaardrechten kan Argus niet naar deze map schrijven. Als u Argus met die rechten start, wordt de geschiedenis dus niet opgeslagen. Kies een andere map.",
+    "move": "Kan de geschiedenis niet verplaatsen. Controleer of de doelmap bestanden met dezelfde namen bevat en controleer de toegangsrechten voor beide mappen.",
+    "save": "Kan de instellingen voor de geschiedenis niet opslaan.",
+    "open": "Kan de geschiedenismap niet openen in Verkenner.",
+    "clear": "Kan de geschiedenis niet wissen. Controleer de machtigingen voor de map en ga na of de bestanden in gebruik zijn."
+  },
+  "picker": {
+    "title": "Aangepaste periode",
+    "last5m": "Afgelopen 5 minuten",
+    "last15m": "Afgelopen 15 minuten",
+    "last1h": "Afgelopen uur",
+    "last6h": "Afgelopen 6 uur",
+    "last24h": "Afgelopen 24 uur",
+    "today": "Vandaag",
+    "yesterday": "Gisteren",
+    "last7d": "Afgelopen 7 dagen",
+    "last30d": "Afgelopen 30 dagen",
+    "all": "Alle registraties",
+    "month": "{month} {year}",
+    "weekdays": "ma di wo do vr za zo",
+    "start": "Begin",
+    "end": "Einde",
+    "apply": "Toepassen",
+    "follow": "Nieuwste registraties volgen als de periode nu eindigt",
+    "overview": "Het overzicht van 30 dagen en de gebeurtenissen weergeven",
+    "dayTip": {
+      "one": "{date} · {count} uur geregistreerd · gemiddeld CPU-gebruik {cpu}",
+      "other": "{date} · {count} uur geregistreerd · gemiddeld CPU-gebruik {cpu}"
+    },
+    "error": {
+      "format": "Voer tijden in als {example}",
+      "order": "De eindtijd moet na de begintijd liggen",
+      "none": "In deze periode is niets geregistreerd (eerste registratie op {first})",
+      "empty": "Nog geen gegevens"
+    },
+    "heatTitle": "Overzicht van 30 dagen",
+    "heatHint": "Eén cel per uur",
+    "noRecord": "Geen gegevens",
+    "heat": {
+      "cpu": "CPU-gebruik",
+      "gpu": "GPU-gebruik",
+      "mem": "Geheugengebruik",
+      "temp": "CPU-temperatuur",
+      "net": "Ontvangst via netwerk"
+    },
+    "eventsTitle": "Gebeurtenissen",
+    "eventsCount": {
+      "one": "{range} · {count} gebeurtenis",
+      "other": "{range} · {count} gebeurtenissen"
+    },
+    "noEvents": "Geen gebeurtenissen op de geselecteerde dagen",
+    "eventsLoading": "Gebeurtenissen zoeken…",
+    "filter": {
+      "all": "Alle",
+      "cpu": "CPU",
+      "temp": "Temperatuur",
+      "mem": "Geheugen",
+      "gpu": "GPU",
+      "net": "Netwerk",
+      "disk": "Schijf",
+      "gap": "Geen gegevens"
+    },
+    "event": {
+      "cpu": "Hoge CPU-belasting",
+      "temp": "CPU te heet",
+      "mem": "Geheugen onder druk",
+      "gpu": "Langdurig hoge GPU-belasting",
+      "net": "Veel downloadverkeer",
+      "disk": "Schijf zwaar belast"
+    },
+    "eventPeak": "{time} · piek {peak}"
+  },
+  "chooser": {
+    "search": "Meetwaarden zoeken",
+    "all": "Alle",
+    "empty": "Geen overeenkomende meetwaarden"
+  },
+  "devicePart": {
+    "diskOf": "Lezen en schrijven",
+    "diskActive": "Actieve tijd",
+    "diskResponse": "Gemiddelde reactietijd",
+    "deviceTemp": "Temperatuur",
+    "nicOf": "Verzenden en ontvangen",
+    "gpuUtil": "Gebruik",
+    "gpuDedicated": "Toegewezen GPU-geheugen",
+    "gpuShared": "Gedeeld GPU-geheugen",
+    "gpuPower": "Vermogen",
+    "gpuClock": "Snelheid",
+    "gpuHotspot": "Hotspottemperatuur",
+    "gpuMemoryTemp": "VRAM-temperatuur",
+    "gpuFan": "Ventilator"
+  },
+  "page": {
+    "system": "Systeemgeschiedenis"
+  },
+  "notSaved": {
+    "denied": "De geschiedenis wordt niet opgeslagen. Argus kan niet naar de geschiedenismap schrijven.",
+    "full": "De geschiedenis wordt niet opgeslagen. De schijf met de geschiedenismap is vol.",
+    "other": "De geschiedenis wordt niet opgeslagen. Schrijven naar de geschiedenismap is mislukt. Zie het diagnostische logboek voor meer informatie.",
+    "locate": "Locatie wijzigen"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "endAll": "Alles beëindigen",
+  "end": {
+    "title": "{name} beëindigen?",
+    "body": "PID {pid}. Niet-opgeslagen gegevens gaan verloren.",
+    "done": "{name} is beëindigd.",
+    "failed": "Kan {name} niet beëindigen. {error}",
+    "error": {
+      "critical": "Dit is een kritiek systeemproces. Als u het beëindigt, loopt Windows vast. De actie is daarom geblokkeerd.",
+      "criticalityUnknown": "Argus kon niet controleren of dit een kritiek systeemproces is. De actie is daarom geblokkeerd."
+    }
+  },
+  "endGroup": {
+    "body": {
+      "one": "Er wordt {count} proces van {name} beëindigd. Niet-opgeslagen gegevens gaan verloren.",
+      "other": "Alle {count} processen van {name} worden beëindigd. Niet-opgeslagen gegevens gaan verloren."
+    },
+    "done": {
+      "one": "{count} proces van {name} beëindigd.",
+      "other": "{count} processen van {name} beëindigd."
+    },
+    "partial": "{error} ({count} niet beëindigd)"
+  },
+  "endTree": {
+    "title": "De processtructuur van {name} beëindigen?",
+    "body": {
+      "one": "Het proces met PID {pid} en {count} onderliggend proces worden beëindigd. Niet-opgeslagen gegevens gaan verloren.",
+      "other": "Het proces met PID {pid} en de {count} onderliggende processen worden beëindigd. Niet-opgeslagen gegevens gaan verloren."
+    },
+    "bodyAlone": "Het proces met PID {pid} heeft geen onderliggende processen. Alleen dit proces wordt beëindigd.",
+    "done": {
+      "one": "{count} proces beëindigd.",
+      "other": "{count} processen beëindigd."
+    },
+    "partial": {
+      "one": "{count} proces beëindigd. Beëindigen mislukt bij {failed} (toegang geweigerd of al afgesloten).",
+      "other": "{count} processen beëindigd. Beëindigen mislukt bij {failed} (toegang geweigerd of al afgesloten)."
+    },
+    "unchecked": "{count} processen beëindigd en {failed} niet beëindigd. Bij {unchecked} daarvan kon niet worden gecontroleerd of het om kritieke processen ging.",
+    "failed": "Kan de processtructuur van {name} niet beëindigen. {error}"
+  },
+  "priority": {
+    "confirmTitle": "De prioriteit van {name} instellen op Realtime?",
+    "confirmBody": "Processen met de prioriteit Realtime krijgen voorrang op systeemtaken. Als zo’n proces alle processortijd gebruikt, reageren de muis en het toetsenbord mogelijk niet meer.",
+    "confirm": "Instellen op Realtime",
+    "failed": "Kan de prioriteit van {name} niet wijzigen. {error}",
+    "downgraded": "Voor de prioriteit Realtime zijn beheerdersrechten vereist. De prioriteit is daarom ingesteld op Hoog.",
+    "partial": {
+      "one": "De prioriteit van {count} proces is gewijzigd. Wijzigen mislukt bij {failed} (toegang geweigerd of al afgesloten).",
+      "other": "De prioriteit van {count} processen is gewijzigd. Wijzigen mislukt bij {failed} (toegang geweigerd of al afgesloten)."
+    },
+    "done": "De prioriteit van {name} is ingesteld op ‘{priority}’."
+  },
+  "ioPriority": {
+    "failed": "Kan de I/O-prioriteit van {name} niet wijzigen. {error}",
+    "partial": {
+      "one": "De I/O-prioriteit van {count} proces is gewijzigd. Wijzigen mislukt bij {failed}: {error}",
+      "other": "De I/O-prioriteit van {count} processen is gewijzigd. Wijzigen mislukt bij {failed}: {error}"
+    },
+    "done": "De I/O-prioriteit van {name} is ingesteld op ‘{priority}’."
+  },
+  "memoryPriority": {
+    "failed": "Kan de geheugenprioriteit van {name} niet wijzigen. {error}",
+    "partial": {
+      "one": "De geheugenprioriteit van {count} proces is gewijzigd. Wijzigen mislukt bij {failed}: {error}",
+      "other": "De geheugenprioriteit van {count} processen is gewijzigd. Wijzigen mislukt bij {failed}: {error}"
+    },
+    "done": "De geheugenprioriteit van {name} is ingesteld op ‘{priority}’."
+  },
+  "cpuSets": {
+    "failed": "Kan de kernen waarop {name} wordt uitgevoerd niet wijzigen. {error}",
+    "partial": {
+      "one": "De kernen van {count} proces zijn gewijzigd. Wijzigen mislukt bij {failed}: {error}",
+      "other": "De kernen van {count} processen zijn gewijzigd. Wijzigen mislukt bij {failed}: {error}"
+    },
+    "done": "De standaardkernen van {name} zijn ingesteld op ‘{priority}’."
+  },
+  "efficiency": {
+    "on": {
+      "failed": "Kan de efficiëntiemodus voor {name} niet inschakelen. {error}",
+      "partial": {
+        "one": "De efficiëntiemodus is ingeschakeld voor {count} proces. Wijzigen mislukt bij {failed} (toegang geweigerd of al afgesloten).",
+        "other": "De efficiëntiemodus is ingeschakeld voor {count} processen. Wijzigen mislukt bij {failed} (toegang geweigerd of al afgesloten)."
+      },
+      "done": "De efficiëntiemodus is ingeschakeld voor {name}."
+    },
+    "off": {
+      "failed": "Kan de efficiëntiemodus voor {name} niet uitschakelen. {error}",
+      "partial": {
+        "one": "De efficiëntiemodus is uitgeschakeld voor {count} proces. Wijzigen mislukt bij {failed} (toegang geweigerd of al afgesloten).",
+        "other": "De efficiëntiemodus is uitgeschakeld voor {count} processen. Wijzigen mislukt bij {failed} (toegang geweigerd of al afgesloten)."
+      },
+      "done": "De efficiëntiemodus is uitgeschakeld voor {name}."
+    }
+  },
+  "suspend": {
+    "title": "{name} onderbreken?",
+    "body": "Het proces met PID {pid} wordt onderbroken totdat u het hervat. De vensters reageren niet meer en netwerkverbindingen kunnen worden verbroken.",
+    "bodyGroup": {
+      "one": "Er wordt {count} proces van {name} onderbroken totdat u het hervat. De vensters reageren niet meer en netwerkverbindingen kunnen worden verbroken.",
+      "other": "Alle {count} processen van {name} worden onderbroken totdat u ze hervat. De vensters reageren niet meer en netwerkverbindingen kunnen worden verbroken."
+    },
+    "confirm": "Onderbreken",
+    "error": {
+      "refused": "Dit is een systeemproces, een door Windows bevroren proces of een proces dat niet kan worden onderbroken zonder dat het scherm of Argus vastloopt.",
+      "critical": "{name} is een kritiek systeemproces. Als u het onderbreekt, reageert Windows niet meer. De actie is daarom geblokkeerd.",
+      "stillSuspended": "{name} is mogelijk nog onderbroken. Sommige threads konden niet worden hervat of hun status kon niet worden gelezen. Probeer het opnieuw."
+    },
+    "on": {
+      "failed": "Kan {name} niet onderbreken. {error}",
+      "partial": {
+        "one": "{count} proces onderbroken. Onderbreken mislukt bij {failed}: {error}",
+        "other": "{count} processen onderbroken. Onderbreken mislukt bij {failed}: {error}"
+      },
+      "done": "{name} is onderbroken."
+    },
+    "off": {
+      "failed": "Kan {name} niet hervatten. {error}",
+      "partial": {
+        "one": "{count} proces hervat. Hervatten mislukt bij {failed}: {error}",
+        "other": "{count} processen hervat. Hervatten mislukt bij {failed}: {error}"
+      },
+      "done": "{name} is hervat."
+    }
+  },
+  "ruleScope": {
+    "title": "Een regel toevoegen voor alle processen met deze naam?",
+    "body": "Regels worden toegepast op basis van de naam van het uitvoerbare bestand ({name}). Deze regel geldt voor alle processen met die naam, ongeacht de host of het installatiepad.",
+    "confirm": "Doorgaan naar regelinstellingen"
+  },
+  "copied": "Gekopieerd: {what}.",
+  "staleProcess": "De gegevens van dit procesexemplaar zijn verouderd. Vernieuw de gegevens en probeer het opnieuw.",
+  "copyWhat": {
+    "path": "pad",
+    "name": "naam",
+    "windowTitle": "venstertitel",
+    "imageName": "bestandsnaam",
+    "commandLine": "opdrachtregel",
+    "details": "details",
+    "version": "versienummer"
+  },
+  "dump": {
+    "writing": "Geheugendumpbestand van {name} maken…",
+    "done": "Geheugendumpbestand van {name} gemaakt",
+    "failed": "Kan geen geheugendumpbestand van {name} maken. {error}",
+    "error": {
+      "accessDenied": "Toegang tot {name} geweigerd. Voer Argus uit als administrator om een geheugendumpbestand van dit proces te maken.",
+      "accessDeniedPrivileged": "Windows beveiligt {name}. Er kan daarom geen geheugendumpbestand van dit proces worden gemaakt.",
+      "refused": "Er kan geen geheugendumpbestand van {name} worden gemaakt."
+    }
+  },
+  "debug": {
+    "title": "Fouten opsporen in {name}?",
+    "body": "{debugger} wordt gekoppeld aan het proces met PID {pid}. Het proces kan tijdens de foutopsporing worden onderbroken en na afloop worden afgesloten. Niet-opgeslagen gegevens gaan dan verloren.",
+    "started": "{debugger} is gestart voor {name}.",
+    "failed": "Kan geen fouten opsporen in {name}. {error}",
+    "error": {
+      "accessDenied": "Toegang tot {name} geweigerd. Voer Argus uit als administrator om fouten in dit proces op te sporen.",
+      "accessDeniedPrivileged": "Windows beveiligt {name}. Foutopsporing is daarom niet mogelijk.",
+      "refused": "Foutopsporing in {name} is niet mogelijk. Als het proces wordt onderbroken, reageert het scherm of Argus niet meer.",
+      "critical": "{name} is een kritiek systeemproces. Als het proces na de foutopsporing wordt afgesloten, loopt Windows vast. De actie is daarom geblokkeerd.",
+      "criticalityUnknown": "Er kon niet worden gecontroleerd of {name} een kritiek systeemproces is. Foutopsporing is geblokkeerd."
+    }
+  },
+  "selection": {
+    "end": {
+      "title": {
+        "one": "{count} geselecteerd proces beëindigen?",
+        "other": "{count} geselecteerde processen beëindigen?"
+      },
+      "body": "De selectie bevat {names}. Niet-opgeslagen gegevens gaan verloren.",
+      "done": {
+        "one": "{count} proces beëindigd.",
+        "other": "{count} processen beëindigd."
+      }
+    },
+    "suspend": {
+      "title": {
+        "one": "{count} geselecteerd proces onderbreken?",
+        "other": "{count} geselecteerde processen onderbreken?"
+      },
+      "body": "De selectie bevat {names}. Deze processen worden onderbroken totdat u ze hervat. De vensters reageren niet meer en netwerkverbindingen kunnen worden verbroken.",
+      "on": {
+        "failed": "Kan de geselecteerde processen niet onderbreken. {error}",
+        "done": {
+          "one": "{count} proces onderbroken.",
+          "other": "{count} processen onderbroken."
+        }
+      },
+      "off": {
+        "failed": "Kan de geselecteerde processen niet hervatten. {error}",
+        "done": {
+          "one": "{count} proces hervat.",
+          "other": "{count} processen hervat."
+        }
+      }
+    },
+    "priority": {
+      "confirmTitle": {
+        "one": "De prioriteit van {count} geselecteerd proces instellen op Realtime?",
+        "other": "De prioriteit van {count} geselecteerde processen instellen op Realtime?"
+      },
+      "failed": "Kan de prioriteit van de geselecteerde processen niet wijzigen. {error}",
+      "done": {
+        "one": "De prioriteit van {count} proces is ingesteld op ‘{priority}’.",
+        "other": "De prioriteit van {count} processen is ingesteld op ‘{priority}’."
+      }
+    },
+    "ioPriority": {
+      "failed": "Kan de I/O-prioriteit van de geselecteerde processen niet wijzigen. {error}",
+      "done": {
+        "one": "De I/O-prioriteit van {count} proces is ingesteld op ‘{priority}’.",
+        "other": "De I/O-prioriteit van {count} processen is ingesteld op ‘{priority}’."
+      }
+    },
+    "memoryPriority": {
+      "failed": "Kan de geheugenprioriteit van de geselecteerde processen niet wijzigen. {error}",
+      "done": {
+        "one": "De geheugenprioriteit van {count} proces is ingesteld op ‘{priority}’.",
+        "other": "De geheugenprioriteit van {count} processen is ingesteld op ‘{priority}’."
+      }
+    },
+    "cpuSets": {
+      "failed": "Kan de kernen waarop de geselecteerde processen worden uitgevoerd niet wijzigen. {error}",
+      "done": {
+        "one": "De standaardkernen van {count} proces zijn ingesteld op ‘{priority}’.",
+        "other": "De standaardkernen van {count} processen zijn ingesteld op ‘{priority}’."
+      }
+    },
+    "efficiency": {
+      "on": {
+        "failed": "Kan de efficiëntiemodus voor de geselecteerde processen niet inschakelen. {error}",
+        "done": {
+          "one": "De efficiëntiemodus is ingeschakeld voor {count} proces.",
+          "other": "De efficiëntiemodus is ingeschakeld voor {count} processen."
+        }
+      },
+      "off": {
+        "failed": "Kan de efficiëntiemodus voor de geselecteerde processen niet uitschakelen. {error}",
+        "done": {
+          "one": "De efficiëntiemodus is uitgeschakeld voor {count} proces.",
+          "other": "De efficiëntiemodus is uitgeschakeld voor {count} processen."
+        }
+      }
+    }
+  },
+  "window": {
+    "failed": "Kan het venster van {name} niet bedienen. {error}",
+    "error": {
+      "accessDenied": "Toegang geweigerd. Voer Argus uit als administrator en probeer het opnieuw.",
+      "accessDeniedPrivileged": "Het venster heeft de bewerking geweigerd, zelfs met beheerdersrechten.",
+      "windowRejected": "Het venster heeft de bewerking geweigerd.",
+      "notFound": "Het venster is gesloten of het proces is afgesloten.",
+      "refused": "Argus staat niet toe dat u dit venster bedient."
+    }
+  },
+  "error": {
+    "accessDenied": "Toegang geweigerd. Schakel de service met verhoogde rechten in via Instellingen of voer Argus uit als administrator.",
+    "accessDeniedPrivileged": "Windows heeft de bewerking geweigerd, zelfs met beheerdersrechten. Mogelijk beveiligt Windows of uw beveiligingssoftware dit proces.",
+    "serviceOutdated": "Toegang geweigerd. De versie van de service met verhoogde rechten is niet compatibel. Werk de service bij en probeer het opnieuw.",
+    "refused": "Argus staat deze bewerking op dit proces niet toe.",
+    "notFound": "Het proces is al afgesloten.",
+    "notFoundNamed": "{name} is al afgesloten."
+  }
+}

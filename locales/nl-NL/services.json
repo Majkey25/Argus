@@ -1,0 +1,89 @@
+{
+  "state": {
+    "running": "Wordt uitgevoerd",
+    "stopped": "Gestopt",
+    "startPending": "Wordt gestart",
+    "stopPending": "Wordt gestopt",
+    "paused": "Onderbroken",
+    "pausePending": "Wordt onderbroken",
+    "continuePending": "Wordt hervat"
+  },
+  "startType": {
+    "auto": "Automatisch",
+    "autoDelayed": "Automatisch (vertraagd starten)",
+    "manual": "Handmatig",
+    "disabled": "Uitgeschakeld",
+    "boot": "Bij opstarten",
+    "system": "Systeem",
+    "pending": "{type} na opnieuw opstarten"
+  },
+  "filter": {
+    "all": "Alle",
+    "running": "Actief",
+    "stopped": "Gestopt"
+  },
+  "search": "Zoeken op naam, beschrijving of PID",
+  "control": {
+    "start": "Service starten",
+    "stop": "Service stoppen",
+    "restart": "Service opnieuw starten",
+    "openConsoleTitle": "De Windows-console Services openen"
+  },
+  "menu": {
+    "startType": "Opstarttype: {type}",
+    "copyName": "Servicenaam kopiëren"
+  },
+  "delete": {
+    "title": "Service {name} verwijderen?",
+    "body": "De service {service} en de bijbehorende instellingen worden verwijderd. U kunt dit niet ongedaan maken. De programmabestanden van de service blijven behouden.",
+    "running": "De service is nog niet gestopt. Windows verwijdert de service zodra deze stopt.",
+    "system": "Het uitvoerbare bestand van de service staat in de Windows-map. Als u de service verwijdert, werken sommige systeemfuncties mogelijk niet meer of kan Windows mogelijk niet meer opstarten.",
+    "done": "Service {name} is verwijderd.",
+    "pending": "Service {name} is gemarkeerd voor verwijdering. Windows verwijdert de service zodra deze is gestopt en geen ander programma deze meer gebruikt.",
+    "error": {
+      "accessDenied": "Toegang geweigerd. Kan service {name} niet verwijderen. Schakel de service met verhoogde rechten in via Instellingen of voer Argus uit als administrator.",
+      "notFound": "Service {name} is niet gevonden.",
+      "refused": "Service {name} kan niet worden verwijderd.",
+      "serviceOutdated": "Toegang geweigerd. Kan service {name} niet verwijderen. De versie van de service met verhoogde rechten is niet compatibel. Werk de service bij en probeer het opnieuw.",
+      "generic": "Kan service {name} niet verwijderen: {error}",
+      "accessDeniedPrivileged": "Windows heeft het verzoek om service ‘{name}’ te verwijderen geweigerd. Mogelijk beveiligt Windows of uw beveiligingssoftware deze service."
+    }
+  },
+  "copied": {
+    "name": "servicenaam"
+  },
+  "column": {
+    "display": "Service",
+    "startType": "Opstarttype",
+    "description": "Beschrijving"
+  },
+  "loading": "Services inlezen…",
+  "noMatch": "Geen overeenkomende services",
+  "clearFilter": "Filters wissen",
+  "summary": "{running} van {total} actief",
+  "manageHint": "Voor het beheren van de meeste services hebt u de service met verhoogde rechten of beheerdersrechten nodig.",
+  "packaged": {
+    "title": "Opstarttype wijzigen in het register?",
+    "body": "Windows heeft de wijziging van het opstarttype voor de service ‘{name}’ uit een app-pakket geweigerd. Argus kan ‘{type}’ opslaan in de registersleutel van de service.\n\nIn de lijst met services ziet u wanneer u Windows opnieuw moet opstarten. Bij een update van de app wordt mogelijk het vorige opstarttype hersteld.",
+    "confirm": "Naar register schrijven",
+    "done": "Het opstarttype is naar het register geschreven."
+  },
+  "error": {
+    "accessDenied": "Toegang tot service ‘{name}’ geweigerd. Schakel de service met verhoogde rechten in via Instellingen of voer Argus uit als administrator.",
+    "notFound": "Service {name} is niet gevonden.",
+    "refused": "Argus kan service {name} niet wijzigen.",
+    "serviceOutdated": "Kan service {name} niet wijzigen. Toegang geweigerd. De versie van de service met verhoogde rechten is niet compatibel. Werk de service bij en probeer het opnieuw.",
+    "accessDeniedPrivileged": "Windows heeft de wijziging van service ‘{name}’ geweigerd. Mogelijk beveiligt Windows of uw beveiligingssoftware deze service."
+  },
+  "failed": {
+    "start": "Kan service {name} niet starten: {error}",
+    "stop": "Kan service {name} niet stoppen: {error}",
+    "restart": "Kan service {name} niet opnieuw starten: {error}",
+    "startType": "Kan het opstarttype van service {name} niet wijzigen: {error}"
+  },
+  "cause": {
+    "notFound": "De service is niet gevonden.",
+    "refused": "Argus staat deze bewerking op de service niet toe.",
+    "accessDeniedPrivileged": "Windows heeft de bewerking geweigerd. Mogelijk beveiligt Windows of uw beveiligingssoftware deze service."
+  }
+}

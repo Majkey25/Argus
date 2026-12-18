@@ -1,0 +1,612 @@
+{
+  "visibility": {
+    "toggle": "Systeemprocessen verbergen",
+    "show": "Systeemprocessen weergeven",
+    "processHint": "Verberg Windows-onderdelen en processen uit de lijst ‘Ook verbergen’. Processen onder ‘Altijd weergeven’ blijven zichtbaar. Dit wijzigt alleen de weergave van de lijst.",
+    "networkHint": "Verberg verbindingen van systeemprocessen en vermeldingen zonder bijbehorend proces (PID 0). Dit wijzigt alleen de weergave van de lijst.",
+    "edit": "Regels voor verbergen bewerken",
+    "description": "Deze regels gelden voor Processen en Verbindingen. U kunt de zichtbaarheid per pagina instellen.",
+    "keep": "Altijd weergeven",
+    "keepHint": "Heeft voorrang op het filter voor systeemprocessen en de lijst ‘Ook verbergen’.",
+    "hide": "Ook verbergen",
+    "hideHint": "Geldt alleen als ‘Systeemprocessen verbergen’ is ingeschakeld.",
+    "namesHint": "Voer per lijst maximaal 128 namen van uitvoerbare bestanden in, gescheiden door komma’s of puntkomma’s. Hoofdletters en kleine letters worden gelijk behandeld.",
+    "invalid": "Voer per lijst maximaal 128 geldige namen van uitvoerbare bestanden in, zonder paden of jokertekens.",
+    "reset": "Standaardregels herstellen",
+    "empty": "Geen items voldoen aan de huidige filters.",
+    "clear": "Alles weergeven en filters wissen"
+  },
+  "identityPending": "De identiteit van het proces wordt gecontroleerd. Probeer het zo opnieuw.",
+  "countersPending": "De prestatiegegevens voor dit proces worden verzameld.",
+  "refreshPending": "De procesgegevens worden bijgewerkt. U ziet de laatste geslaagde meting.",
+  "diskUnavailable": {
+    "pending": "Schijfgegevens voor een nieuw proces verschijnen meestal na de volgende vernieuwing.",
+    "enable": "Schakel de service met verhoogde rechten in via Instellingen om schijfgegevens per proces te bekijken.",
+    "update": "De service met verhoogde rechten is niet compatibel. Werk de service bij via Instellingen om schijfgegevens te bekijken.",
+    "start": "De service met verhoogde rechten is gestopt. Start de service via Instellingen om schijfgegevens te bekijken.",
+    "service": "Kan geen schijfgegevens lezen. Controleer de service met verhoogde rechten via Instellingen.",
+    "unavailable": "Voor dit proces zijn geen schijfgegevens beschikbaar.",
+    "requests": "De service met verhoogde rechten is te oud om lees- en schrijfbewerkingen op de schijf te registreren. Werk de service bij via Instellingen om deze te bekijken."
+  },
+  "serviceHost": "Servicehost: {names}",
+  "webView": {
+    "host": "WebView2: {name}",
+    "role": {
+      "browser": "Browserproces",
+      "renderer": "Renderproces",
+      "gpu": "GPU-proces",
+      "network": "Netwerkservice",
+      "storage": "Opslagservice",
+      "audio": "Audioservice",
+      "utility": "Hulpproces",
+      "crashpad": "Crashafhandeling"
+    }
+  },
+  "total": {
+    "one": "{count} proces",
+    "other": "{count} processen"
+  },
+  "totalHidden": {
+    "one": "{total} ({count} verborgen)",
+    "other": "{total} ({count} verborgen)"
+  },
+  "filtered": "De lijst is gefilterd op de zoekopdracht",
+  "orderHeld": "Het sorteren is onderbroken. De meetwaarden worden nog steeds bijgewerkt. Verplaats de aanwijzer buiten de lijst of sluit het menu of dialoogvenster om het sorteren te hervatten.",
+  "groupIn": "{user} · {group}",
+  "groupPlace": "{index} / {total}",
+  "column": {
+    "name": {
+      "label": "Naam",
+      "title": "Naam van de app of beschrijving van het bestand. De tweede regel toont de naam van het uitvoerbare bestand."
+    },
+    "pid": {
+      "label": "PID",
+      "title": "Proces-id"
+    },
+    "cpu": {
+      "label": "CPU",
+      "title": "Aandeel in de totale processorcapaciteit"
+    },
+    "mem": {
+      "label": "Geheugen",
+      "title": "Privéwerkset: fysiek geheugen dat alleen door dit proces wordt gebruikt"
+    },
+    "diskRead": {
+      "label": "Lezen van schijf",
+      "title": "Aantal bytes dat per seconde van de schijf wordt gelezen, exclusief I/O via het netwerk en andere apparaten"
+    },
+    "diskWrite": {
+      "label": "Schrijven naar schijf",
+      "title": "Aantal bytes dat per seconde naar de schijf wordt geschreven, exclusief I/O via het netwerk en andere apparaten"
+    },
+    "io": {
+      "label": "I/O",
+      "title": "Alle lees-, schrijf- en andere I/O-bewerkingen, inclusief bestanden, netwerk en apparaten"
+    },
+    "gpu": {
+      "label": "GPU",
+      "title": "Percentage van de tijd dat het proces zijn drukst bezette GPU-engine gebruikt"
+    },
+    "net": {
+      "label": "Netwerk",
+      "title": "Aantal verzonden en ontvangen bytes per seconde"
+    },
+    "threads": {
+      "label": "Threads",
+      "title": "Aantal threads"
+    },
+    "handles": {
+      "label": "Ingangen",
+      "title": "Aantal ingangen"
+    },
+    "imageName": {
+      "label": "Bestandsnaam",
+      "title": "Naam van het uitvoerbare bestand."
+    },
+    "ppid": {
+      "label": "Bovenliggende PID",
+      "title": "Proces-id van het bovenliggende proces, vastgelegd bij het maken van dit proces."
+    },
+    "path": {
+      "label": "Bestandspad",
+      "title": "Volledig pad naar het uitvoerbare bestand van het proces."
+    },
+    "description": {
+      "label": "Beschrijving",
+      "title": "Beschrijving van het uitvoerbare bestand of naam van de verpakte app."
+    },
+    "company": {
+      "label": "Bedrijf",
+      "title": "Bedrijfsnaam uit de versiegegevens van het uitvoerbare bestand."
+    },
+    "version": {
+      "label": "Bestandsversie",
+      "title": "Bestandsversie uit de versiegegevens van het uitvoerbare bestand."
+    },
+    "architecture": {
+      "label": "Architectuur",
+      "title": "Processorarchitectuur waaronder het proces wordt uitgevoerd."
+    },
+    "elevated": {
+      "label": "Verhoogde rechten",
+      "title": "Geeft aan of het proces met beheerdersrechten wordt uitgevoerd."
+    },
+    "commandLine": {
+      "label": "Opdrachtregel",
+      "title": "Volledige opdrachtregel waarmee het proces is gestart, inclusief argumenten."
+    },
+    "sessionId": {
+      "label": "Sessie-id",
+      "title": "Windows-sessie waarin het proces wordt uitgevoerd."
+    },
+    "createTime": {
+      "label": "Begintijd",
+      "title": "Tijdstip waarop het proces is gemaakt, in de lokale tijdzone."
+    },
+    "suspended": {
+      "label": "Onderbroken",
+      "title": "Alle threads van het proces zijn onderbroken en wachten."
+    },
+    "efficiency": {
+      "label": "Efficiëntiemodus",
+      "title": "EcoQoS-status voor de energie-efficiëntie van het proces."
+    },
+    "power": {
+      "label": "Energieverbruik",
+      "title": "Huidig energieverbruik, geschat op basis van de activiteit van CPU, GPU en schijf."
+    },
+    "powerTrend": {
+      "label": "Trend in energieverbruik",
+      "title": "Geschat gemiddeld energieverbruik over ongeveer de laatste twee minuten."
+    },
+    "cpuTime": {
+      "label": "CPU-tijd",
+      "title": "Totale CPU-tijd in de gebruikers- en kernelmodus."
+    },
+    "cpuUserTime": {
+      "label": "CPU-tijd gebruiker",
+      "title": "Totale CPU-tijd in de gebruikersmodus."
+    },
+    "cpuKernelTime": {
+      "label": "CPU-tijd kernel",
+      "title": "Totale CPU-tijd in de kernelmodus."
+    },
+    "basePriority": {
+      "label": "Basisprioriteit",
+      "title": "Meestal weergegeven als prioriteitsklasse. Basisprioriteiten tussen klassen worden als getallen weergegeven."
+    },
+    "workingSet": {
+      "label": "Werkset",
+      "title": "Geheugen dat fysiek aanwezig is, inclusief gedeelde pagina’s."
+    },
+    "peakWorkingSet": {
+      "label": "Piekwerkset",
+      "title": "Grootste werkset van het proces sinds de start."
+    },
+    "commit": {
+      "label": "Toegewezen geheugen",
+      "title": "Aan het proces toegewezen privégeheugen."
+    },
+    "virtualSize": {
+      "label": "Virtuele adresruimte",
+      "title": "Gereserveerde en toegewezen adresbereiken van één proces. ‘Toegewezen geheugen’ toont het toegewezen privégeheugen."
+    },
+    "pageFaults": {
+      "label": "Paginafouten",
+      "title": "Totaal aantal paginafouten, zowel zachte als harde."
+    },
+    "memoryPriority": {
+      "label": "Geheugenprioriteit",
+      "title": "Hoe snel Windows geheugenpagina’s van het proces terugvordert bij geheugentekort. Pagina’s met een lagere prioriteit zijn het eerst aan de beurt."
+    },
+    "ioRead": {
+      "label": "I/O lezen",
+      "title": "Aantal bytes dat per seconde via I/O wordt gelezen, inclusief bestanden, netwerk en apparaten."
+    },
+    "ioWrite": {
+      "label": "I/O schrijven",
+      "title": "Aantal bytes dat per seconde via I/O wordt geschreven, inclusief bestanden, netwerk en apparaten."
+    },
+    "ioOther": {
+      "label": "Overige I/O",
+      "title": "Aantal bytes dat per seconde via andere I/O-bewerkingen wordt overgedragen."
+    },
+    "ioReadTotal": {
+      "label": "I/O gelezen in totaal",
+      "title": "Totaal aantal bytes dat sinds de start van het proces via I/O is gelezen."
+    },
+    "ioWriteTotal": {
+      "label": "I/O geschreven in totaal",
+      "title": "Totaal aantal bytes dat sinds de start van het proces via I/O is geschreven."
+    },
+    "ioOtherTotal": {
+      "label": "Overige I/O in totaal",
+      "title": "Totaal aantal bytes dat sinds de start van het proces via andere I/O-bewerkingen is overgedragen."
+    },
+    "ioPriority": {
+      "label": "I/O-prioriteit",
+      "title": "Voorgestelde prioriteit voor schijfverzoeken en andere I/O-verzoeken van het proces."
+    },
+    "netReceived": {
+      "label": "Ontvangst via netwerk",
+      "title": "Hoeveelheid netwerkverkeer die het proces per seconde ontvangt."
+    },
+    "netSent": {
+      "label": "Verzending via netwerk",
+      "title": "Hoeveelheid netwerkverkeer die het proces per seconde verzendt."
+    },
+    "gpuEngine": {
+      "label": "GPU-engine",
+      "title": "Drukst bezette GPU-engine van het proces."
+    },
+    "gpuDedicated": {
+      "label": "Toegewezen GPU-geheugen",
+      "title": "Toegewezen GPU-geheugen van het proces dat momenteel fysiek aanwezig is."
+    },
+    "gpuShared": {
+      "label": "Gedeeld GPU-geheugen",
+      "title": "Gedeeld GPU-geheugen van het proces dat momenteel fysiek aanwezig is."
+    },
+    "peakThreads": {
+      "label": "Piekaantal threads",
+      "title": "Hoogste aantal gelijktijdige threads van het proces sinds de start."
+    },
+    "children": {
+      "label": "Onderliggende processen",
+      "title": "Actieve processen die door dit proces zijn gestart."
+    },
+    "runtime": {
+      "label": "Looptijd",
+      "title": "Verstreken tijd sinds de start van het proces."
+    },
+    "cpuKernel": {
+      "label": "CPU (kernel)",
+      "title": "Aandeel van de kernelmodus in het CPU-gebruik."
+    },
+    "cpuUser": {
+      "label": "CPU (gebruiker)",
+      "title": "Aandeel van de gebruikersmodus in het CPU-gebruik."
+    },
+    "contextSwitchRate": {
+      "label": "Contextwisselingen/s",
+      "title": "Aantal contextwisselingen per seconde van de threads van het proces."
+    },
+    "contextSwitches": {
+      "label": "Contextwisselingen",
+      "title": "Totaal aantal contextwisselingen van de huidige threads van het proces."
+    },
+    "sharedWs": {
+      "label": "Gedeelde werkset",
+      "title": "Deel van de werkset dat met andere processen kan worden gedeeld."
+    },
+    "peakCommit": {
+      "label": "Piek toegewezen geheugen",
+      "title": "Grootste hoeveelheid toegewezen privégeheugen van het proces sinds de start."
+    },
+    "peakVirtualSize": {
+      "label": "Piek virtuele adresruimte",
+      "title": "Grootste hoeveelheid gereserveerde en toegewezen adresruimte sinds de start."
+    },
+    "pagedPool": {
+      "label": "Wisselbare pool",
+      "title": "Geheugen uit de wisselbare kernelpool dat aan het proces wordt toegerekend."
+    },
+    "nonPagedPool": {
+      "label": "Niet-wisselbare pool",
+      "title": "Geheugen uit de niet-wisselbare kernelpool dat aan het proces wordt toegerekend. Dit blijft altijd in het fysieke geheugen."
+    },
+    "pageFaultRate": {
+      "label": "Paginafouten/s",
+      "title": "Aantal paginafouten per seconde, zowel zachte als harde."
+    },
+    "hardFaults": {
+      "label": "Harde fouten",
+      "title": "Totaal aantal harde paginafouten dat is opgelost door gegevens van de schijf te lezen."
+    },
+    "hardFaultRate": {
+      "label": "Harde fouten/s",
+      "title": "Aantal harde paginafouten per seconde. Aanhoudend hoge waarden wijzen meestal op een tekort aan fysiek geheugen."
+    },
+    "diskReadOps": {
+      "label": "Leesverzoeken schijf/s",
+      "title": "Aantal leesverzoeken aan de schijf per seconde, exclusief I/O via het netwerk en andere apparaten."
+    },
+    "diskWriteOps": {
+      "label": "Schrijfverzoeken schijf/s",
+      "title": "Aantal schrijfverzoeken aan de schijf per seconde, exclusief I/O via het netwerk en andere apparaten."
+    },
+    "diskReadTotal": {
+      "label": "Totaal gelezen van schijf",
+      "title": "Totaal aantal bytes dat sinds de start van het proces van de schijf is gelezen."
+    },
+    "diskWriteTotal": {
+      "label": "Totaal geschreven naar schijf",
+      "title": "Totaal aantal bytes dat sinds de start van het proces naar de schijf is geschreven."
+    },
+    "diskReadOpsTotal": {
+      "label": "Leesverzoeken schijf in totaal",
+      "title": "Totaal aantal leesverzoeken aan de schijf sinds de start van het proces."
+    },
+    "diskWriteOpsTotal": {
+      "label": "Schrijfverzoeken schijf in totaal",
+      "title": "Totaal aantal schrijfverzoeken aan de schijf sinds de start van het proces."
+    },
+    "ioReadOps": {
+      "label": "I/O-leesbewerkingen/s",
+      "title": "Aantal I/O-leesbewerkingen per seconde, inclusief bestanden, netwerk en apparaten."
+    },
+    "ioWriteOps": {
+      "label": "I/O-schrijfbewerkingen/s",
+      "title": "Aantal I/O-schrijfbewerkingen per seconde, inclusief bestanden, netwerk en apparaten."
+    },
+    "ioOtherOps": {
+      "label": "Overige I/O-bewerkingen/s",
+      "title": "Aantal I/O-bewerkingen per seconde buiten lezen en schrijven, zoals verzoeken om apparaten aan te sturen."
+    },
+    "ioReadOpsTotal": {
+      "label": "I/O-leesbewerkingen in totaal",
+      "title": "Totaal aantal I/O-leesbewerkingen sinds de start van het proces."
+    },
+    "ioWriteOpsTotal": {
+      "label": "I/O-schrijfbewerkingen in totaal",
+      "title": "Totaal aantal I/O-schrijfbewerkingen sinds de start van het proces."
+    },
+    "ioOtherOpsTotal": {
+      "label": "Overige I/O-bewerkingen in totaal",
+      "title": "Totaal aantal overige I/O-bewerkingen sinds de start van het proces."
+    },
+    "type": {
+      "label": "Type",
+      "title": "Indeling van Taakbeheer: app, achtergrondproces of Windows-proces."
+    }
+  },
+  "noMatch": "Geen processen gevonden voor ‘{query}’",
+  "efficiencyCount": {
+    "one": "{count} proces in de efficiëntiemodus",
+    "other": "{count} processen in de efficiëntiemodus"
+  },
+  "suspended": "Onderbroken",
+  "netRates": "Verzonden {sent}, ontvangen {received}",
+  "section": {
+    "apps": "Apps",
+    "background": "Achtergrondprocessen",
+    "windows": "Windows-processen"
+  },
+  "user": {
+    "system": "Systeem",
+    "disconnected": "Verbinding verbroken",
+    "manage": "Gebruikersaccounts beheren",
+    "manageFailed": "Kan Gebruikersaccounts niet openen in het Configuratiescherm.",
+    "signOut": {
+      "action": "Afmelden",
+      "title": "{name} afmelden?",
+      "body": "Alle programma’s die deze gebruiker uitvoert, worden gesloten. Niet-opgeslagen gegevens kunnen verloren gaan.",
+      "bodyCurrent": "Alle programma’s die onder het huidige account worden uitgevoerd, inclusief Argus, worden gesloten. Niet-opgeslagen gegevens kunnen verloren gaan.",
+      "needsAdmin": "Beheerdersrechten vereist",
+      "done": "{name} is afgemeld",
+      "denied": "Kan {name} niet afmelden. Toegang geweigerd. Voer Argus uit als administrator en probeer het opnieuw.",
+      "gone": "{name} is niet meer aangemeld.",
+      "failed": "Kan {name} niet afmelden: {error}"
+    }
+  },
+  "sectionSearching": "Tijdens het zoeken ziet u alle resultaten. Wis de zoekopdracht om groepen samen te vouwen.",
+  "servicesSummary": "{names} en andere ({count} services)",
+  "pidExited": "Het proces met PID {pid} is al afgesloten.",
+  "priority": {
+    "realtime": "Realtime",
+    "high": "Hoog",
+    "aboveNormal": "Hoger dan normaal",
+    "normal": "Normaal",
+    "belowNormal": "Lager dan normaal",
+    "idle": "Laag"
+  },
+  "ioPriority": {
+    "veryLow": "Zeer laag",
+    "low": "Laag",
+    "normal": "Normaal",
+    "high": "Hoog",
+    "critical": "Kritiek"
+  },
+  "memoryPriority": {
+    "veryLow": "Zeer laag",
+    "low": "Laag",
+    "medium": "Gemiddeld",
+    "belowNormal": "Lager dan normaal",
+    "normal": "Normaal"
+  },
+  "cpuSets": {
+    "all": "Alle kernen",
+    "performance": "Alleen P-kernen",
+    "efficient": "Alleen E-kernen",
+    "custom": "Aangepast"
+  },
+  "power": {
+    "veryLow": "Zeer laag",
+    "low": "Laag",
+    "moderate": "Gemiddeld",
+    "high": "Hoog",
+    "veryHigh": "Zeer hoog"
+  },
+  "menu": {
+    "endAll": {
+      "one": "{count} proces beëindigen",
+      "other": "Alle {count} processen beëindigen"
+    },
+    "setPriority": "Prioriteit instellen",
+    "priorityAndCores": "Prioriteit en kernen",
+    "ioPriority": "I/O-prioriteit",
+    "memoryPriority": "Geheugenprioriteit",
+    "cpuSets": "CPU-kernen",
+    "suspend": "Proces onderbreken",
+    "resume": "Proces hervatten",
+    "advanced": "Geavanceerd",
+    "addRule": "Regel toevoegen",
+    "debug": "Fouten opsporen",
+    "createDump": "Geheugendumpbestand maken",
+    "dumpCredentials": "Bevat aanmeldingsgegevens",
+    "copyPid": "PID kopiëren",
+    "copyPidWhat": "PID",
+    "copyColumn": "‘{column}’ kopiëren",
+    "columnWhat": "‘{column}’",
+    "details": "Details"
+  },
+  "tree": {
+    "expandAll": "Alles uitvouwen",
+    "collapseAll": "Alles samenvouwen"
+  },
+  "vitals": {
+    "open": "{device} bekijken in Prestaties",
+    "diskActive": "Actief {value}%",
+    "netTitle": "O: ontvangen, V: verzonden",
+    "netRates": "O: {received} V: {sent}"
+  },
+  "memoryScope": {
+    "vital": "Het fysieke geheugengebruik van het hele systeem is het totale geheugen min het beschikbare geheugen. Dit omvat zowel gebruikt als gewijzigd geheugen.",
+    "header": "Het percentage geeft het fysieke geheugengebruik van het hele systeem aan. De rijen tonen de privéwerksets, voor groepen bij elkaar opgeteld.",
+    "section": "Som van de privéwerksets in deze categorie. Gedeeld geheugen en systeemgeheugen worden apart geteld."
+  },
+  "columns": {
+    "choose": "Kolommen selecteren",
+    "autoWidth": "Automatische breedte",
+    "fullWidth": "Volledige breedte",
+    "fitWidth": "Breedte van deze kolom automatisch aanpassen",
+    "edgeHint": "Sleep om de breedte te wijzigen of dubbelklik om deze automatisch aan te passen",
+    "yes": "Ja",
+    "no": "Nee",
+    "reset": "Standaardkolommen herstellen",
+    "apply": "OK",
+    "chooseMore": "Kolommen selecteren…",
+    "sortAscending": "Oplopend sorteren",
+    "sortDescending": "Aflopend sorteren",
+    "hide": "Kolom {name} verbergen",
+    "description": "Sleep items in de rechterlijst of sleep de kolomkoppen om de volgorde van de kolommen te wijzigen.",
+    "networkUnavailable": "De geselecteerde netwerkkolommen verschijnen zodra er verkeersgegevens beschikbaar zijn.",
+    "networkSlotsFull": "Windows heeft geen vrije sessies meer voor het traceren van gebeurtenissen. Daardoor kan Argus het netwerkverkeer per proces tijdelijk niet meten. Argus probeert het automatisch opnieuw. Ook sessies die andere programma’s hebben achtergelaten, nemen ruimte in. Start de computer opnieuw op om deze sessies vrij te geven.",
+    "gpuUnavailable": "Geen GPU gedetecteerd. De geselecteerde GPU-kolommen zijn verborgen.",
+    "category": {
+      "general": "Algemeen",
+      "cpu": "CPU",
+      "memory": "Geheugen",
+      "io": "Schijf en I/O",
+      "network": "Netwerk",
+      "gpu": "GPU",
+      "all": "Alle"
+    },
+    "order": "Kolomvolgorde",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "remove": "Verwijderen",
+    "search": "Kolommen of beschrijvingen zoeken",
+    "selectAll": "Alles selecteren",
+    "clear": "Wissen",
+    "noMatch": "Geen overeenkomende kolommen",
+    "fixed": "Vast",
+    "selectionSummary": "{count} geselecteerd",
+    "virtualAliases": "virtueel geheugen virtuele bytes adresruimte adresreservering"
+  },
+  "basePriorityBetween": "Door Windows ingestelde basisprioriteit tussen {below} en {above}.",
+  "basePriorityCustom": "Basisprioriteit die Windows voor dit proces heeft ingesteld.",
+  "leak": {
+    "kind": {
+      "handles": "Ingangslek",
+      "children": "Opeenhoping van onderliggende processen",
+      "orphans": "Achtergebleven proces"
+    },
+    "mark": {
+      "one": "{count} mogelijk bronlek",
+      "other": "{count} mogelijke bronlekken"
+    },
+    "handlesExtreme": "Heeft {handles} ingangen, veel meer dan gebruikelijk voor een proces",
+    "handlesExtremeGrowing": "Heeft {handles} ingangen, veel meer dan gebruikelijk voor een proces. In {span} kwamen er nog {growth} bij",
+    "handlesGrowing": "Het aantal ingangen bleef {span} lang stijgen. Er kwamen {growth} ingangen bij, tot een totaal van {handles}",
+    "childrenGrowing": "Heeft in {span} tijd {growth} onderliggende processen gestart die niet zijn afgesloten. Nu zijn er {children} actief",
+    "orphansIdle": "Er zijn {instances} processen van {name} blijven draaien nadat het bovenliggende proces is afgesloten. Ze hebben al minstens {span} geen processortijd gebruikt",
+    "brief": {
+      "handles": "{handles} ingangen",
+      "children": "{children} onderliggende processen",
+      "orphans": "{instances} achtergebleven exemplaren"
+    },
+    "title": {
+      "handles": "Mogelijk ingangslek",
+      "children": "Onderliggende processen blijven zich ophopen",
+      "orphans": "Achtergebleven processen"
+    },
+    "advice": {
+      "handles": "Beëindig het proces of start het opnieuw om deze ingangen vrij te geven. Als het probleem terugkeert, werkt u de bijbehorende software bij of verwijdert u deze.",
+      "children": "Vouw het proces uit om de onderliggende processen te bekijken en beëindig de processen die u niet meer nodig hebt. Als het probleem terugkeert, werkt u de bijbehorende software bij of verwijdert u deze.",
+      "orphans": "Dit zijn meestal processen die zijn achtergebleven na het sluiten van terminals of hulpprogramma’s. Beëindig ze zodra u zeker weet dat u ze niet meer nodig hebt."
+    },
+    "trend": {
+      "handles": "Ingangen · afgelopen {span}",
+      "children": "Onderliggende processen · afgelopen {span}"
+    },
+    "ignore": "Dit programma negeren",
+    "ignored": "Argus meldt geen bronlekken meer voor {name}. U kunt dit ongedaan maken via Instellingen.",
+    "undo": "Ongedaan maken",
+    "settings": "Instellingen voor lekwaarschuwingen"
+  },
+  "selection": {
+    "end": {
+      "one": "{count} geselecteerd proces beëindigen",
+      "other": "{count} geselecteerde processen beëindigen"
+    },
+    "names": {
+      "one": "{names} ({count} item)",
+      "other": "{names} en meer, in totaal {count} items"
+    },
+    "count": {
+      "one": "{count} item geselecteerd",
+      "other": "{count} items geselecteerd"
+    },
+    "items": "Geselecteerde items ({count})",
+    "only": "Alleen dit item selecteren"
+  },
+  "window": {
+    "label": "Venster",
+    "bringToFront": "Naar de voorgrond",
+    "restore": "Vorig formaat",
+    "minimize": "Minimaliseren",
+    "maximize": "Maximaliseren",
+    "close": "Venster sluiten",
+    "copyTitle": "Titel kopiëren"
+  },
+  "type": {
+    "apps": "App",
+    "background": "Achtergrondproces",
+    "windows": "Windows-proces"
+  },
+  "appMark": {
+    "windows": {
+      "one": "App: {count} venster op de taakbalk",
+      "other": "App: {count} vensters op de taakbalk"
+    },
+    "suspended": "App: onderbroken door Windows"
+  },
+  "featured": {
+    "title": "Uitgelichte processen",
+    "description": "Voeg de programma’s die u in beeld wilt houden een voor een toe. Een proces wordt uitgelicht als de bestandsnaam de ingevoerde tekst bevat, ongeacht hoofdletters en kleine letters. Zo vindt u met argus zowel argus.exe als argus-helper.exe.",
+    "entryHint": "Bestandsnaam of deel ervan. Scheid namen met | (argus|code.exe)",
+    "addEntry": "Toevoegen",
+    "removeEntry": "‘{name}’ verwijderen",
+    "emptyList": "Nog geen uitgelichte processen",
+    "notRunning": "Niet actief",
+    "duplicate": "Deze vermelding staat al in de lijst.",
+    "full": "U kunt maximaal 100 vermeldingen uitlichten.",
+    "done": "Gereed",
+    "showOnly": "Alleen uitgelichte processen weergeven",
+    "showAll": "Alle processen weergeven",
+    "manage": "Uitgelichte processen…",
+    "manageHint": "Beheer uitgelichte processen via het menu ‘Meer acties’.",
+    "addProcess": "Toevoegen aan uitgelichte processen",
+    "removeProcess": "Verwijderen uit uitgelichte processen",
+    "none": "Geen van de uitgelichte processen is actief."
+  },
+  "subprocess": {
+    "more": "{title} (+{count})",
+    "role": {
+      "extension": "Extensieproces",
+      "media": "Mediaservice",
+      "plugin": "Plug-inproces"
+    }
+  }
+}

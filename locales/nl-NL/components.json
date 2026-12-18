@@ -1,0 +1,505 @@
+{
+  "sections": {
+    "tray": "Systeemvak",
+    "desktop": "Bureaubladmonitor",
+    "taskbar": "Taakbalkmonitor",
+    "thresholds": "Drempelwaarden",
+    "planned": "Meer onderdelen"
+  },
+  "tray": {
+    "icon": {
+      "title": "Systeemvakpictogram",
+      "desc": "Alle stijlen behalve ‘App-pictogram’ tonen het actuele CPU-gebruik. De kleur van ‘Trend’, ‘Aandeel’ en ‘Getal’ volgt de rij ‘CPU-gebruik’ onder ‘Drempelwaarden’. De kleur van ‘Hardloper’ geeft het geheugengebruik aan: oranjegeel vanaf 70%, rood vanaf 90%.",
+      "logo": "App-pictogram",
+      "load": "Trend",
+      "share": "Aandeel",
+      "number": "Getal",
+      "runner": "Hardloper"
+    },
+    "card": {
+      "title": "Kaart bij aanwijzen",
+      "desc": "Toont actuele meetwaarden voor CPU, geheugen, GPU en netwerk zolang u het systeemvakpictogram aanwijst. Als deze optie is uitgeschakeld, ziet u de knopinfo van het systeem."
+    },
+    "menu": {
+      "title": "Rechtsklikken op het systeemvakpictogram",
+      "desc": "Het snelpaneel toont actuele meetwaarden, de drukste processen en veelgebruikte acties. Het menu toont alleen de veelgebruikte acties.",
+      "panel": "Snelpaneel",
+      "menu": "Menu"
+    },
+    "moved": {
+      "title": "Systeemvak en onderdelen",
+      "desc": "Het systeemvakpictogram, het snelpaneel, wat er gebeurt bij het sluiten van het venster en de vernieuwingsfrequentie in het systeemvak.",
+      "open": "Onderdelen openen"
+    },
+    "show": {
+      "title": "Systeemvakpictogram weergeven",
+      "desc": "Als deze optie is uitgeschakeld, blijft Argus op de achtergrond actief. Metingen, geschiedenisregistratie en regels blijven werken.",
+      "onlyRelaunch": "De algemene sneltoets, de taakbalkmonitor en de bureaubladmonitor zijn allemaal uitgeschakeld. Na het sluiten kunt u het venster alleen opnieuw openen door Argus nogmaals te starten."
+    },
+    "hide": {
+      "title": "Systeemvakpictogram verbergen?",
+      "confirm": "Pictogram verbergen",
+      "body": "Nadat u het pictogram hebt verborgen, kunt u het venster opnieuw openen door Argus nogmaals te starten. Metingen en regels blijven op de achtergrond werken zoals gewoonlijk.",
+      "toast": "Het systeemvakpictogram is verborgen. U kunt het op elk moment weergeven via de pagina Onderdelen."
+    }
+  },
+  "metrics": {
+    "title": "Weergegeven meetwaarden",
+    "desc": "Sleep een categorie of meetwaarde om de volgorde te wijzigen. Bij meerdere GPU’s, schijven of netwerkadapters kunt u de meetwaarden per apparaat kiezen.",
+    "taskbarDesc": "Sleep categorieën of meetwaarden om de volgorde te wijzigen. Wijs een geselecteerde meetwaarde aan om de naam te wijzigen of lezen en schrijven om te wisselen.",
+    "group": {
+      "cpu": "CPU",
+      "memory": "Geheugen",
+      "gpu": "GPU",
+      "disk": "Schijf",
+      "network": "Netwerk",
+      "board": "Moederbord",
+      "other": "Overig"
+    },
+    "all": {
+      "disk": "Slimme schijfweergave",
+      "diskDetail": "Totale snelheid, hoogste activiteit en temperatuur",
+      "network": "Alle netwerkadapters",
+      "networkDetail": "Totale snelheid",
+      "board": "Alle moederbordventilatoren",
+      "boardDetail": "Hoogste toerental"
+    },
+    "gpuMemory": "{memory} toegewezen",
+    "gpuMain": "{memory} · Standaard-GPU",
+    "diskNumber": "Schijf {index}",
+    "absent": "Niet aangesloten"
+  },
+  "metric": {
+    "cpu": {
+      "name": "CPU",
+      "short": "CPU",
+      "option": "Gebruik",
+      "tag": "Belasting"
+    },
+    "cpuTemperature": {
+      "name": "CPU-temperatuur",
+      "short": "CPU",
+      "option": "Temperatuur",
+      "tag": "Temp."
+    },
+    "cpuClock": {
+      "name": "CPU-klokfrequentie",
+      "short": "CPU",
+      "option": "Klokfrequentie",
+      "tag": "Klok"
+    },
+    "cpuPower": {
+      "name": "CPU-vermogen",
+      "short": "CPU",
+      "option": "Vermogen",
+      "tag": "Vermogen"
+    },
+    "memory": {
+      "name": "Geheugen",
+      "short": "RAM",
+      "option": "Percentage"
+    },
+    "memoryUsed": {
+      "name": "Geheugen in gebruik",
+      "short": "RAM",
+      "option": "In gebruik"
+    },
+    "gpu": {
+      "name": "GPU",
+      "short": "GPU",
+      "option": "Gebruik",
+      "tag": "Belasting"
+    },
+    "gpuTemperature": {
+      "name": "GPU-temperatuur",
+      "short": "GPU",
+      "option": "Temperatuur",
+      "tag": "Temp."
+    },
+    "gpuMemory": {
+      "name": "GPU-geheugen",
+      "short": "VRAM",
+      "option": "Geheugen",
+      "tag": "VRAM"
+    },
+    "gpuClock": {
+      "name": "GPU-klokfrequentie",
+      "short": "GPU",
+      "option": "Klokfrequentie",
+      "tag": "Klok"
+    },
+    "gpuPower": {
+      "name": "GPU-vermogen",
+      "short": "GPU",
+      "option": "Vermogen",
+      "tag": "Vermogen"
+    },
+    "gpuFan": {
+      "name": "GPU-ventilator",
+      "short": "Vent.",
+      "option": "Ventilator",
+      "tag": "Vent."
+    },
+    "disk": {
+      "name": "Schijf",
+      "option": "Lezen en schrijven"
+    },
+    "diskActive": {
+      "name": "Actieve tijd schijf",
+      "short": "Schijf",
+      "option": "Actieve tijd"
+    },
+    "diskTemperature": {
+      "name": "Schijftemperatuur",
+      "short": "Schijf",
+      "option": "Temperatuur"
+    },
+    "network": {
+      "name": "Netwerk",
+      "option": "Ontvangen en verzenden"
+    },
+    "battery": {
+      "name": "Batterij",
+      "short": "Batt.",
+      "option": "Laadniveau",
+      "tag": "Lading"
+    },
+    "batteryPower": {
+      "name": "Batterijvermogen",
+      "short": "Batt.",
+      "option": "Batterijvermogen",
+      "tag": "Vermogen"
+    },
+    "uptime": {
+      "name": "Bedrijfstijd",
+      "short": "Actief",
+      "option": "Bedrijfstijd"
+    },
+    "read": "L",
+    "write": "S",
+    "onDevice": "{device} {metric}",
+    "gpuHotspot": {
+      "name": "GPU-hotspottemperatuur",
+      "short": "Hotspot",
+      "option": "Hotspot",
+      "tag": "Hotspot"
+    },
+    "gpuMemoryTemperature": {
+      "name": "VRAM-temperatuur",
+      "short": "VRAM",
+      "option": "VRAM-temperatuur",
+      "tag": "VRAM-temp."
+    },
+    "memoryTemperature": {
+      "name": "Geheugentemperatuur",
+      "short": "RAM",
+      "option": "Temperatuur"
+    },
+    "boardFan": {
+      "name": "Moederbordventilator",
+      "numbered": "Ventilator {index}",
+      "short": "Vent.",
+      "option": "Ventilator"
+    }
+  },
+  "desktop": {
+    "title": "Bureaubladmonitor",
+    "desc": "Toont de gekozen meetwaarden in een klein venster op het bureaublad. Dubbelklik erop om Argus te openen of klik met de rechtermuisknop om het menu te openen.",
+    "color": {
+      "title": "Waardekleur",
+      "desc": "Kleur van de waarden in de normale toestand. Bij overschrijding van een drempelwaarde verandert de kleur.",
+      "default": "Monochroom",
+      "custom": "Aangepast",
+      "pick": "Kleur"
+    },
+    "layout": {
+      "title": "Indeling",
+      "desc": "In een paneel staan de apparaatgroepen onder elkaar. In een strook staan ze naast elkaar. Bij ruimtegebrek gaat de volgende groep naar een nieuwe regel.",
+      "panel": "Paneel",
+      "strip": "Strook"
+    },
+    "style": {
+      "title": "Stijl",
+      "list": "Lijst",
+      "curves": "Curven",
+      "gauges": "Meters"
+    },
+    "grouping": {
+      "title": "Groepering",
+      "desc": "Hoe de stijlen ‘Lijst’ en ‘Curven’ de meetwaarden van verschillende apparaten van elkaar onderscheiden.",
+      "cards": "Kaarten",
+      "stripes": "Kleurstroken",
+      "rules": "Scheidingslijnen"
+    },
+    "topmost": {
+      "title": "Altijd op de voorgrond"
+    },
+    "locked": {
+      "title": "Positie vergrendelen"
+    },
+    "clickThrough": {
+      "title": "Klikken doorlaten",
+      "desc": "Klik- en sleepacties gaan naar het onderliggende venster. U kunt deze optie alleen op deze pagina weer uitschakelen."
+    },
+    "opacity": {
+      "title": "Dekking"
+    },
+    "menu": {
+      "open": "Argus openen",
+      "topmost": "Altijd op de voorgrond",
+      "locked": "Positie vergrendelen",
+      "settings": "Instellingen voor onderdelen…",
+      "hide": "Bureaubladmonitor uitschakelen",
+      "look": "Indeling",
+      "list": "Lijstpaneel",
+      "curves": "Curvenpaneel",
+      "gauges": "Meterpaneel",
+      "strip": "Strook"
+    }
+  },
+  "taskbar": {
+    "title": "Taakbalkmonitor",
+    "desc": "Toont de gekozen meetwaarden op de taakbalk. Klik om het venster weer te geven of te verbergen. Klik met de rechtermuisknop om een paneel te openen waarin u de stijl en de weergegeven meetwaarden kunt wijzigen.",
+    "place": {
+      "title": "Positie",
+      "desc": "Op een verticale taakbalk betekent ‘Linkerkant’ de bovenkant. Als de knoppen van de standaardtaakbalk van Windows 11 links zijn uitgelijnd, verschijnt de monitor toch naast het systeemvak.",
+      "tray": "Naast het systeemvak",
+      "start": "Linkerkant"
+    },
+    "display": {
+      "title": "Beeldscherm",
+      "desc": "Als het gekozen beeldscherm niet is aangesloten of geen taakbalk weergeeft, verschijnt de monitor op het hoofdbeeldscherm.",
+      "primary": "Hoofdbeeldscherm",
+      "item": "{name} ({width} × {height})",
+      "unnamed": "Beeldscherm {index}",
+      "absent": "Niet-aangesloten beeldscherm"
+    },
+    "style": {
+      "title": "Stijl",
+      "desc": "Curven, capsules en grote cijfers hebben ruimte nodig voor twee regels tekst. Op een lagere taakbalk verschijnen ze als labels.",
+      "labels": "Labels",
+      "curves": "Curven",
+      "capsules": "Capsules",
+      "figures": "Grote cijfers"
+    },
+    "panel": {
+      "settings": "Instellingen voor onderdelen…",
+      "adjust": "Positie aanpassen",
+      "hide": "Taakbalkmonitor uitschakelen"
+    },
+    "rows": {
+      "title": "Rijen",
+      "desc": "Op een horizontale taakbalk staan de labels in één of twee rijen. Op een lage taakbalk staan ze altijd in één rij.",
+      "two": "Twee rijen",
+      "one": "Eén rij"
+    },
+    "color": {
+      "title": "Waardekleur",
+      "desc": "Kleur van de waarden in de normale toestand. Bij overschrijding van een drempelwaarde verandert de kleur.",
+      "ink": "Monochroom",
+      "tone": "Gekleurd",
+      "custom": "Aangepast",
+      "pick": "Kleur"
+    },
+    "labelColor": {
+      "title": "Labelkleur",
+      "desc": "Kleur van alleen de apparaatlabels (CPU, RAM, GPU enz.). Drempelwaarden hebben geen invloed op deze kleur.",
+      "system": "Monochroom",
+      "device": "Gekleurd",
+      "custom": "Aangepast",
+      "pick": "Kleur"
+    },
+    "size": {
+      "title": "Tekstgrootte",
+      "small": "Klein",
+      "medium": "Normaal",
+      "large": "Groot"
+    },
+    "opacity": {
+      "title": "Dekking",
+      "desc": "Dekking van de tekst en tegels van de monitor. Het venster heeft geen achtergrond, zodat de taakbalk altijd zichtbaar blijft."
+    },
+    "format": {
+      "title": "Getalnotatie",
+      "standard": {
+        "title": "Standaard",
+        "desc": "Zoals op de bureaubladmonitor"
+      },
+      "compact": {
+        "title": "Compact",
+        "desc": "Bij snelheden alleen de eerste letter van de eenheid"
+      },
+      "steady": {
+        "title": "Stabiel",
+        "desc": "Gemiddelde van de laatste 3 metingen"
+      },
+      "custom": "Aangepast",
+      "unfold": "Opties weergeven",
+      "fold": "Opties verbergen",
+      "brief": {
+        "title": "Notatie van snelheden",
+        "desc": "In de korte notatie vervallen B en /s en blijft alleen de eerste letter van de eenheid over."
+      },
+      "megabytes": {
+        "title": "Kleinste snelheidseenheid",
+        "desc": "Als u {unit} kiest, worden ook snelheden onder 1 {unit} weergegeven in {unit}.",
+        "auto": "Automatisch"
+      },
+      "decimals": {
+        "title": "Decimalen",
+        "desc": "Aantal decimalen voor percentages, temperaturen en snelheden. Met ‘Automatisch’ volgt u de notatie van de bureaubladmonitor.",
+        "auto": "Automatisch",
+        "none": "0",
+        "one": "1"
+      },
+      "percent": {
+        "title": "Procentteken",
+        "show": "Weergeven",
+        "hide": "Verbergen"
+      },
+      "average": {
+        "title": "Afvlakking",
+        "desc": "Toont het gemiddelde van de laatste metingen. Dit heeft geen invloed op de metingen, de controle van drempelwaarden of de geschiedenis.",
+        "off": "Uit",
+        "two": "Gemiddelde van 2",
+        "three": "Gemiddelde van 3"
+      },
+      "summary": {
+        "brief": "Korte snelheidsnotatie",
+        "megabytes": "Minimaal {unit}",
+        "whole": "Gehele getallen",
+        "tenths": "1 decimaal",
+        "bare": "Zonder %-teken"
+      }
+    },
+    "name": {
+      "open": "Naam op de taakbalk wijzigen",
+      "label": "Naam op de taakbalk",
+      "hint": "Alleen voor de taakbalkmonitor, maximaal {max} tekens. Laat dit veld leeg om de standaardnaam te gebruiken.",
+      "preview": "Taakbalkvoorbeeld",
+      "reset": "Standaardnaam herstellen",
+      "shown": "‘{name}’"
+    },
+    "cut": {
+      "title": {
+        "one": "Geen ruimte op de taakbalk voor nog {count} meetwaarde",
+        "other": "Geen ruimte op de taakbalk voor nog {count} meetwaarden"
+      },
+      "hint": "Klik met de rechtermuisknop om de volgorde te wijzigen of meetwaarden te verwijderen",
+      "note": {
+        "one": "Geen ruimte op de taakbalk. {count} meetwaarde met een streepjesrand wordt niet weergegeven",
+        "other": "Geen ruimte op de taakbalk. {count} meetwaarden met een streepjesrand worden niet weergegeven"
+      },
+      "tag": "Niet weergegeven"
+    },
+    "detail": {
+      "stat": {
+        "temperature": "Temperatuur",
+        "clock": "Klokfrequentie",
+        "power": "Vermogen",
+        "used": "In gebruik",
+        "available": "Beschikbaar",
+        "committed": "Toegewezen",
+        "memory": "Geheugen",
+        "read": "Lezen",
+        "write": "Schrijven",
+        "connection": "Verbinding",
+        "kind": "Type",
+        "link": "Verbindingssnelheid"
+      },
+      "received": "Ontvangen",
+      "sent": "Verzonden",
+      "busiestDisk": "Drukste schijf: {disk}",
+      "rest": {
+        "one": "Nog {count} proces",
+        "other": "Nog {count} processen"
+      },
+      "idle": "Geen enkel proces maakt hier gebruik van",
+      "allDiskRates": "De snelheden per app zijn de totalen van alle schijven.",
+      "allNetworkRates": "De snelheden per app zijn de totalen van alle netwerkadapters.",
+      "networkUnavailable": "Er zijn geen gegevens beschikbaar over het netwerkverkeer per proces.",
+      "more": "Meer acties",
+      "performance": "Openen in Prestaties",
+      "history": "Geschiedenis bekijken"
+    },
+    "swap": {
+      "label": "Volgorde omwisselen",
+      "undo": "Standaardvolgorde herstellen"
+    },
+    "font": {
+      "title": "Lettertype",
+      "unsuitable": "Het lettertype {name} kan de meetwaarden niet weergeven. Het standaardlettertype wordt gebruikt."
+    },
+    "fontWeight": {
+      "title": "Tekendikte",
+      "desc": "‘Standaard’ gebruikt normale tekst voor labels en een gemiddelde dikte voor waarden. ‘Vet’ maakt alle tekst van de taakbalkmonitor vet.",
+      "standard": "Standaard",
+      "bold": "Vet"
+    },
+    "offset": {
+      "title": "Verschuiving",
+      "trayDesc": "Afstand tot het systeemvak (bij een schaal van 100%) om ruimte vrij te laten voor andere taakbalkwidgets.",
+      "startDesc": "Afstand tot de linkerrand van de taakbalk (bij een schaal van 100%) om ruimte vrij te laten voor andere widgets.",
+      "topDesc": "Afstand tot de bovenrand van de taakbalk (bij een schaal van 100%) om ruimte vrij te laten voor andere widgets.",
+      "unit": "px",
+      "pixels": "Pixels",
+      "reset": "Standaardwaarde herstellen",
+      "roomLeft": "Nog {count} px naar links voordat meetwaarden wegvallen. Het streepje markeert de uiterste positie waarop alles zichtbaar blijft.",
+      "roomRight": "Nog {count} px naar rechts voordat meetwaarden wegvallen. Het streepje markeert de uiterste positie waarop alles zichtbaar blijft.",
+      "roomUp": "Nog {count} px omhoog voordat meetwaarden wegvallen. Het streepje markeert de uiterste positie waarop alles zichtbaar blijft.",
+      "roomDown": "Nog {count} px omlaag voordat meetwaarden wegvallen. Het streepje markeert de uiterste positie waarop alles zichtbaar blijft.",
+      "farthest": "De monitor staat op de uiterste positie waarop alle meetwaarden zichtbaar blijven.",
+      "cut": {
+        "one": "Onvoldoende ruimte. {count} meetwaarde verborgen (+{count}).",
+        "other": "Onvoldoende ruimte. {count} meetwaarden verborgen (+{count})."
+      },
+      "unknown": "Zodra de taakbalkmonitor zichtbaar is, wordt hier de uiterste positie gemarkeerd waarop alle meetwaarden zichtbaar blijven."
+    },
+    "adjust": {
+      "title": "Positie van de taakbalkmonitor aanpassen",
+      "fromTray": "Vanaf het systeemvak",
+      "fromStart": "Vanaf de linkerrand van de taakbalk",
+      "fromTop": "Vanaf de bovenrand van de taakbalk",
+      "hint": "Sleep de monitor om deze te verplaatsen. De monitor klikt vast aan de rand en op de uiterste positie waarop alle meetwaarden zichtbaar blijven. U kunt ook ergens anders klikken om af te ronden.",
+      "done": "Gereed"
+    }
+  },
+  "planned": {
+    "state": "Gepland",
+    "lookout": {
+      "title": "Kraaiennest",
+      "desc": "Actuele meetwaarden en meldingen in een capsule bovenaan het scherm."
+    }
+  },
+  "panel": {
+    "label": "Snelpaneel van Argus",
+    "open": "Argus openen",
+    "busiest": "Drukste processen",
+    "update": "Versie {version} is gereed",
+    "updateHint": "Wijzigingen bekijken en installeren",
+    "install": "Bijwerken",
+    "settings": "Systeemvakinstellingen",
+    "quit": "Argus afsluiten"
+  },
+  "card": {
+    "click": "Klik om het venster weer te geven of te verbergen",
+    "rightPanel": "Klik met de rechtermuisknop om het snelpaneel te openen",
+    "rightMenu": "Klik met de rechtermuisknop om het menu te openen",
+    "update": "Versie {version}"
+  },
+  "thresholds": {
+    "title": "Hoog en kritiek",
+    "desc": "Deze drempelwaarden gelden voor de bureaublad- en taakbalkmonitor. Het systeemvakpictogram volgt de rij ‘CPU-gebruik’, behalve bij ‘Hardloper’. Waarden worden oranjegeel bij ‘Hoog’ en rood bij ‘Kritiek’. Met ‘Wachttijd’ stelt u in hoelang de drempel overschreden moet zijn voordat de kleur verandert.",
+    "reading": "Meetwaarde",
+    "now": "Nu",
+    "high": "Hoog",
+    "critical": "Kritiek",
+    "hold": "Wachttijd",
+    "atOnce": "Direct",
+    "seconds": "{seconds} s",
+    "reported": "Automatisch",
+    "reset": "Standaardwaarden herstellen",
+    "resetAll": "Alle standaardwaarden herstellen",
+    "note": "Voor de schijftemperatuur geldt standaard de waarschuwingstemperatuur van de schijf (of 70 °C). De batterijdrempel geldt alleen bij gebruik van batterijstroom."
+  }
+}

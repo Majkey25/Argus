@@ -1,0 +1,54 @@
+{
+  "title": "Welke processen gebruiken dit bestand?",
+  "intro": "Sleep een bestand of map naar het venster om te controleren welke processen het bestand of de map gebruiken.",
+  "dropZone": "Sleep bestanden of mappen naar het venster of",
+  "pickFile": "Bestand kiezen",
+  "pickFolder": "Map kiezen",
+  "recheck": "Opnieuw controleren",
+  "checking": "Controleren…",
+  "error": {
+    "notFound": "Kan het bestand of de map niet vinden.",
+    "failed": "Controle mislukt: {error}"
+  },
+  "none": "Er zijn geen processen gevonden die dit pad gebruiken.",
+  "found": {
+    "one": "Er is {count} proces gevonden dat deze bestanden of mappen gebruikt.",
+    "other": "Er zijn {count} processen gevonden die deze bestanden of mappen gebruiken."
+  },
+  "kind": {
+    "service": "Service",
+    "explorer": "Verkenner",
+    "console": "Console",
+    "critical": "Essentieel voor het systeem"
+  },
+  "service": "Service {name}",
+  "handleCount": {
+    "one": "{count} handle",
+    "other": "{count} handles"
+  },
+  "showProcess": "Weergeven in Processen",
+  "end": "Taak beëindigen",
+  "checked": {
+    "one": "{count} bestand gecontroleerd. {handles}",
+    "other": "{count} bestanden gecontroleerd. {handles}"
+  },
+  "handles": {
+    "service": {
+      "one": "De service met verhoogde rechten heeft {count} handle gecontroleerd.",
+      "other": "De service met verhoogde rechten heeft {count} handles gecontroleerd."
+    },
+    "local": {
+      "one": "Lokaal {count} handle gecontroleerd.",
+      "other": "Lokaal {count} handles gecontroleerd."
+    },
+    "unfinished": "Het opvragen van de handles is niet voltooid."
+  },
+  "incomplete": "De resultaten zijn onvolledig. Ontoegankelijke processen: {denied}. Onleesbare handles: {skipped}. Time-outs bij het opvragen: {timeouts}. {limit}",
+  "limitReached": "De limiet voor het aantal aanvragen is bereikt.",
+  "serviceHint": "Schakel de service met verhoogde rechten in via Instellingen om meer systeemprocessen te controleren.",
+  "unchecked": {
+    "one": "Kan {count} ander bestand niet controleren.",
+    "other": "Kan {count} andere bestanden niet controleren."
+  },
+  "truncated": "De map bevat te veel bestanden. Alleen de eerste {count} zijn gecontroleerd."
+}

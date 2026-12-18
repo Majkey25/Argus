@@ -1,0 +1,116 @@
+{
+  "loadingProcesses": "Processen lezen…",
+  "nav": {
+    "expand": "Navigatie uitvouwen",
+    "collapse": "Navigatie samenvouwen",
+    "resize": "Grootte van navigatie aanpassen"
+  },
+  "page": {
+    "processes": "Processen",
+    "performance": "Prestaties",
+    "services": "Services",
+    "startup": "Opstarten",
+    "network": "Verbindingen",
+    "history": "Geschiedenis",
+    "components": "Onderdelen",
+    "settings": "Instellingen",
+    "about": "Info"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Administrator",
+    "service": "Service met verhoogde rechten",
+    "standard": "Standaardgebruiker"
+  },
+  "interval": {
+    "label": "Vernieuwingsfrequentie",
+    "option": "Elke {seconds} s"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Toen het venster was geminimaliseerd, vernieuwde Argus de gegevens elke {to} s in plaats van elke {from} s om systeembronnen te besparen.",
+      "tray": "Toen Argus in het systeemvak stond, vernieuwde het de gegevens elke {to} s in plaats van elke {from} s om systeembronnen te besparen.",
+      "adjust": "Aanpassen",
+      "quiet": "Niet meer herinneren"
+    }
+  },
+  "pause": "Bijwerken onderbreken",
+  "resume": "Bijwerken hervatten",
+  "window": {
+    "onTop": "Altijd op de voorgrond",
+    "onTopOff": "‘Altijd op de voorgrond’ uitschakelen"
+  },
+  "more": {
+    "label": "Meer acties",
+    "runTask": "Nieuwe taak uitvoeren…",
+    "fileLock": "Processen zoeken die een bestand gebruiken…",
+    "fileLockDetail": "Of sleep bestanden hierheen",
+    "exportCsv": "Huidige pagina als CSV exporteren…",
+    "csvFile": "CSV-bestanden",
+    "csvSaved": "CSV-bestand geëxporteerd.",
+    "csvFailed": "Het CSV-bestand kan niet worden opgeslagen. Controleer of u naar de map kunt schrijven en of het bestand niet in gebruik is.",
+    "csvRows": {
+      "one": "{count} rij",
+      "other": "{count} rijen"
+    }
+  },
+  "details": {
+    "label": "Detailvenster",
+    "mode": {
+      "open": "Altijd weergeven",
+      "auto": "Weergeven bij selectie van een proces",
+      "closed": "Verbergen"
+    },
+    "current": "Detailvenster: {mode}",
+    "next": "Klik voor ‘{mode}’ of klik met de rechtermuisknop om te kiezen"
+  },
+  "search": {
+    "processes": "Zoeken op naam, PID, pad of service",
+    "short": "Zoeken",
+    "clear": "Zoekopdracht wissen"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Apps"
+    },
+    "tree": {
+      "label": "Boomstructuur"
+    },
+    "list": {
+      "label": "Lijst"
+    }
+  },
+  "status": {
+    "threads": "Threads",
+    "handles": "Ingangen",
+    "cached": "In cache",
+    "pagedPool": "Wisselbare pool",
+    "uptime": "Bedrijfstijd",
+    "orderHeld": "Sorteren onderbroken",
+    "orderHeldHint": "De aanwijzer staat boven de proceslijst. De rijen blijven op hun plaats terwijl de meetwaarden worden bijgewerkt. Zodra de aanwijzer de lijst verlaat, worden de rijen opnieuw gesorteerd.",
+    "paused": "Bijwerken onderbroken",
+    "holdHint": "Houd Ctrl ingedrukt op de pagina Processen of Prestaties om het bijwerken kort te onderbreken",
+    "interval": "Elke {seconds} s bijgewerkt",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\nKlik om te zien wat er nieuw is in deze versie. Klik met de rechtermuisknop om het versienummer te kopiëren"
+  },
+  "star": {
+    "title": "Geef Argus een ster op GitHub",
+    "body": "Argus is gratis opensourcesoftware. Met een ster op GitHub helpt u anderen Argus te vinden en steunt u de verdere ontwikkeling.",
+    "open": "Ster geven op GitHub",
+    "quiet": "Niet meer herinneren",
+    "off": "De herinnering om een ster te geven is uitgeschakeld. U kunt deze weer inschakelen via Instellingen.",
+    "settings": "Instellingen openen"
+  },
+  "portable": {
+    "title": "Dit is de draagbare versie",
+    "body": "De draagbare versie heeft geen ingebouwde updatefunctie, snelkoppeling in het menu Start of vermelding in de lijst met te verwijderen apps. De service wordt niet automatisch bijgewerkt. Voor dagelijks gebruik raden we de geïnstalleerde versie aan. Uw instellingen en geschiedenis blijven behouden.",
+    "website": "Downloaden van de website",
+    "github": "Downloaden van GitHub"
+  },
+  "pickWindow": {
+    "label": "Proces van venster zoeken",
+    "hint": "Sleep de knop naar een venster en laat los om het bijbehorende proces te vinden",
+    "dragNotice": "Sleep het dradenkruis naar het gewenste venster en laat los om het bijbehorende proces te vinden."
+  }
+}

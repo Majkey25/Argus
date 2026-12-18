@@ -1,0 +1,72 @@
+{
+  "location": {
+    "hkcuRun": "Register (huidige gebruiker)",
+    "hklmRun": "Register (alle gebruikers)",
+    "hklmRun32": "Register (alle gebruikers, 32-bits)",
+    "userFolder": "Map Opstarten (huidige gebruiker)",
+    "commonFolder": "Map Opstarten (alle gebruikers)",
+    "package": "App-pakket (huidige gebruiker)",
+    "userTask": "Geplande taak (huidige gebruiker)",
+    "commonTask": "Geplande taak (alle gebruikers)",
+    "systemTask": "Geplande taak (SYSTEM)",
+    "otherTask": "Geplande taak (andere gebruiker)"
+  },
+  "menu": {
+    "copyCommand": "Opdracht kopiëren"
+  },
+  "delete": {
+    "title": "Opstart-app {name} verwijderen?",
+    "registry": "‘{entry}’ wordt verwijderd uit {location}. U kunt dit niet ongedaan maken. Het programma zelf blijft behouden.",
+    "file": "‘{entry}’ in {location} wordt naar de Prullenbak verplaatst. Het programma zelf blijft behouden.",
+    "program": "‘{entry}’ in {location} wordt naar de Prullenbak verplaatst. Dit bestand is het programma of script dat bij het opstarten wordt uitgevoerd.",
+    "task": "De geplande taak ‘{entry}’ wordt uit Taakplanner verwijderd. U kunt dit niet ongedaan maken. Het programma zelf blijft behouden.",
+    "done": "Opstart-app {name} is verwijderd.",
+    "error": {
+      "accessDenied": "Toegang geweigerd. Kan opstart-app {name} niet verwijderen. Voor items die voor alle gebruikers gelden, moet u Argus als administrator uitvoeren. Andere items zijn mogelijk beveiligd met bestands- of registermachtigingen.",
+      "taskAccessDenied": "Toegang geweigerd. Kan de geplande taak {name} niet verwijderen. Voer Argus uit als administrator en probeer het opnieuw.",
+      "taskAccessDeniedElevated": "Toegang geweigerd. Kan de geplande taak {name} niet verwijderen, ook al wordt Argus als administrator uitgevoerd.",
+      "notFound": "Opstartitem {name} is niet gevonden.",
+      "refused": "Opstart-app {name} kan niet worden verwijderd. U kunt opstarttaken van app-pakketten alleen uitschakelen.",
+      "generic": "Kan opstart-app {name} niet verwijderen: {error}"
+    },
+    "disableOnly": "Kan alleen worden uitgeschakeld"
+  },
+  "copied": {
+    "command": "opdracht"
+  },
+  "search": "Zoeken op naam, uitgever of opdracht",
+  "column": {
+    "publisher": "Uitgever",
+    "location": "Locatie"
+  },
+  "missing": {
+    "label": "Bestand ontbreekt",
+    "title": "Het programma waarnaar deze opdracht verwijst, bestaat niet meer. U kunt dit item uitschakelen"
+  },
+  "toggle": {
+    "enable": "{name} inschakelen",
+    "disable": "{name} uitschakelen",
+    "error": {
+      "accessDenied": "Toegang geweigerd. Kan opstartitem {name} niet wijzigen. Voor items en geplande taken voor alle gebruikers, andere accounts of SYSTEM moet u Argus als administrator uitvoeren.",
+      "taskAccessDenied": "Toegang geweigerd. Kan de geplande taak {name} niet wijzigen. Voer Argus uit als administrator en probeer het opnieuw.",
+      "taskAccessDeniedElevated": "Toegang geweigerd. Kan de geplande taak {name} niet wijzigen, ook al wordt Argus als administrator uitgevoerd.",
+      "notFound": "Opstartitem {name} is niet gevonden.",
+      "refused": "Opstartitem {name} kan niet worden gewijzigd."
+    }
+  },
+  "blocked": {
+    "unavailable": "De status van deze opstarttaak kan niet worden gelezen. Er is niets gewijzigd."
+  },
+  "stateUnavailable": "Niet beschikbaar",
+  "loading": "Opstart-apps inlezen…",
+  "noMatch": "Geen overeenkomende opstart-apps",
+  "summary": "{enabled} van {total} ingeschakeld",
+  "note": "U kunt uitgeschakelde items weer inschakelen. Voor het wijzigen van een opstartitem dat voor alle gebruikers geldt, zijn beheerdersrechten vereist.",
+  "locationFilter": {
+    "all": "Alle",
+    "registry": "Register",
+    "folder": "Map Opstarten",
+    "package": "App-pakket",
+    "task": "Geplande taak"
+  }
+}

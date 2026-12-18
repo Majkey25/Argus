@@ -732,15 +732,24 @@ mod tests {
             app_commands::website_page("https://argustask.com", Locale::HeIl, "/download/"),
             app_commands::website_page("https://argustask.com", Locale::EnUs, "/download/")
         );
+        assert_eq!(
+            app_commands::website_page("https://argustask.com", Locale::NlNl, "/download/"),
+            app_commands::website_page("https://argustask.com", Locale::EnUs, "/download/")
+        );
         // Every language the website offers has its own address.
         let pages = Locale::ALL
             .iter()
-            .filter(|locale| !matches!(locale, Locale::PtBr | Locale::HeIl | Locale::ArSa))
+            .filter(|locale| {
+                !matches!(
+                    locale,
+                    Locale::PtBr | Locale::HeIl | Locale::ArSa | Locale::NlNl
+                )
+            })
             .map(|locale| {
                 app_commands::website_page("https://argustask.com", *locale, "/download/")
             })
             .collect::<std::collections::HashSet<_>>();
-        assert_eq!(pages.len(), Locale::ALL.len() - 3);
+        assert_eq!(pages.len(), Locale::ALL.len() - 4);
         assert_eq!(
             app_commands::website_page("https://argustask.com", Locale::KoKr, "/download/"),
             "https://argustask.com/ko/download/"

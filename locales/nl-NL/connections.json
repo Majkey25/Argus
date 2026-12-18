@@ -1,0 +1,64 @@
+{
+  "filter": {
+    "all": {
+      "label": "Alle"
+    },
+    "listen": {
+      "label": "Luistert"
+    },
+    "established": {
+      "label": "Verbonden"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "Luistert",
+    "established": "Verbonden",
+    "synSent": "SYN verzonden",
+    "synReceived": "SYN ontvangen",
+    "finWait1": "Bezig met sluiten",
+    "finWait2": "Bezig met sluiten",
+    "closeWait": "Wacht op sluiten",
+    "closing": "Bezig met sluiten",
+    "lastAck": "Bezig met sluiten",
+    "timeWait": "Wachttijd",
+    "closed": "Gesloten"
+  },
+  "menu": {
+    "end": "{name} beëindigen",
+    "close": "Deze verbinding sluiten",
+    "copyLocal": "Lokaal adres kopiëren",
+    "copyRemote": "Extern adres kopiëren"
+  },
+  "copied": {
+    "local": "lokaal adres",
+    "remote": "extern adres"
+  },
+  "search": "Poort, adres of proces, bijvoorbeeld 8080",
+  "column": {
+    "process": "Proces",
+    "protocol": "Protocol",
+    "localAddress": "Lokaal adres",
+    "localPort": "Lokale poort",
+    "remoteAddress": "Extern adres",
+    "remotePort": "Externe poort"
+  },
+  "exited": "Afgesloten",
+  "unowned": "Geen bijbehorend proces",
+  "loading": "Verbindingen lezen…",
+  "noMatch": "Geen overeenkomende verbindingen",
+  "noMatchPort": "Geen overeenkomende verbindingen. Geen enkel programma gebruikt poort {port}",
+  "clearFilter": "Filters wissen",
+  "note": "Dubbelklik op een verbinding om naar het bijbehorende proces te gaan.",
+  "close": {
+    "failed": "Kan de verbinding {local} → {remote} niet sluiten. {error}",
+    "error": {
+      "accessDeniedPrivileged": "Windows heeft de bewerking geweigerd, zelfs met beheerdersrechten."
+    }
+  }
+}

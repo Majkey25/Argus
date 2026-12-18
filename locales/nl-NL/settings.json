@@ -1,0 +1,791 @@
+{
+  "sections": {
+    "language": "Taal en vormgeving",
+    "startup": "Opstarten en systeemvak",
+    "hotkey": "Sneltoetsen",
+    "privilege": "Machtigingen",
+    "motion": "Animaties",
+    "data": "Gegevens en geschiedenis",
+    "ai": "AI-toegang",
+    "rules": "Regels",
+    "update": "Updates",
+    "transfer": "Importeren en exporteren"
+  },
+  "toggle": {
+    "on": "Aan",
+    "off": "Uit"
+  },
+  "refreshStatus": "Status vernieuwen",
+  "errorHelp": "Oplossing",
+  "vitals": {
+    "title": "Overzichtsbalk voor processen",
+    "desc": "In de automatische modus wordt de overzichtsbalk ingeklapt als er te weinig ruimte in het venster is.",
+    "auto": "Automatisch",
+    "show": "Altijd weergeven",
+    "hide": "Verborgen"
+  },
+  "visibility": {
+    "title": "Regels voor het verbergen van systeemprocessen",
+    "desc": "Kies welke programma's altijd zichtbaar blijven en welke u ook wilt verbergen. De regels gelden voor Processen en Verbindingen. Klik op het werkbalkpictogram om de processen te verbergen."
+  },
+  "userGroups": {
+    "title": "Processen groeperen per gebruiker",
+    "desc": "In de automatische modus worden processen alleen gegroepeerd als er meerdere gebruikers zijn aangemeld. Ook verbroken sessies tellen mee.",
+    "auto": "Automatisch",
+    "on": "Altijd groeperen",
+    "off": "Nooit groeperen"
+  },
+  "holdOrder": {
+    "title": "Sorteren pauzeren bij aanwijzen",
+    "desc": "De meetwaarden worden nog steeds bijgewerkt. De rijen worden opnieuw gesorteerd zodra de aanwijzer de lijst verlaat."
+  },
+  "language": {
+    "title": "Weergavetaal",
+    "notSaved": "De taal is gewijzigd, maar kan niet worden opgeslagen. De volgende keer dat u Argus start, wordt mogelijk weer de vorige taal gebruikt. {error}"
+  },
+  "theme": {
+    "title": "Thema",
+    "system": "Hetzelfde als Windows",
+    "light": "Licht",
+    "dark": "Donker",
+    "notSaved": "Het thema is gewijzigd, maar kan niet worden opgeslagen. De volgende keer dat u Argus start, wordt mogelijk weer het vorige thema gebruikt. {error}"
+  },
+  "navigation": {
+    "title": "Positie van de navigatie",
+    "desc": "Het zijpaneel toont standaard alleen pictogrammen. Klik linksboven op ☰ om het uit te vouwen.",
+    "side": "Aan de zijkant",
+    "top": "Bovenaan"
+  },
+  "startup": {
+    "autostart": {
+      "title": "Starten wanneer u zich aanmeldt bij Windows",
+      "desc": "Argus start op de achtergrond in het systeemvak.",
+      "error": "De opstartinstelling kan niet worden gewijzigd. {error}"
+    },
+    "startPage": {
+      "title": "Standaardpagina"
+    },
+    "trayPage": {
+      "title": "Opnieuw openen vanuit het systeemvak",
+      "desc": "Geldt als u Argus opnieuw opent via het systeemvak of een snelkoppeling.",
+      "current": "Huidige pagina behouden",
+      "default": "Standaardpagina openen"
+    },
+    "closeToTray": {
+      "title": "Bij sluiten in het systeemvak houden",
+      "desc": "Ook als Argus verborgen is, wordt de geschiedenis bijgehouden en blijven de regels van kracht.",
+      "error": "De instelling kan niet worden opgeslagen. {error}"
+    }
+  },
+  "shortcuts": {
+    "title": "Sneltoetsen",
+    "view": "Sneltoetsen weergeven",
+    "scope": "Sneltoetsen voor veelgebruikte acties, navigatie en lijsten.",
+    "global": "Globaal",
+    "globalHint": "Huidige instelling. Werkt ook als u andere apps gebruikt.",
+    "inputHint": "Sneltoetsen binnen Argus hebben geen invloed op andere apps. Sneltoetsen voor het beëindigen van processen werken niet in tekstvelden, dialoogvensters en menu's.",
+    "disabled": "Niet ingeschakeld",
+    "navigation": "Van pagina wisselen",
+    "cyclePages": "Volgende / vorige pagina",
+    "pauseTitle": "Ingedrukt houden om te pauzeren",
+    "searchTitle": "Zoeken",
+    "search": "Zoeken op de huidige pagina of, als de pagina geen zoekvak heeft, naar processen zoeken. De toets / werkt ook als u niet aan het typen bent. Op de pagina Processen start u een zoekopdracht door een letter of cijfer te typen.",
+    "runTask": "Vanaf elke pagina een programma starten of een bestand of map openen. Werkt niet tijdens het typen.",
+    "pause": "Houd de toets ingedrukt om het bijwerken van Processen of Prestaties te onderbreken. Laat los om terug te keren naar de vorige toestand.",
+    "end": "Het geselecteerde proces of de geselecteerde appgroep na bevestiging beëindigen.",
+    "taskManager": "Argus openen als ‘Taakbeheer vervangen’ is ingeschakeld.",
+    "close": "Overzicht sluiten",
+    "table": "Als een lijst de focus heeft",
+    "select": "Het vorige / volgende item selecteren",
+    "page": "De selectie één pagina omhoog / omlaag verplaatsen",
+    "ends": "Het eerste / laatste item selecteren",
+    "selectRange": "Processen: de selectie naar boven / beneden uitbreiden",
+    "selectAll": "Processen: alles selecteren",
+    "pickRow": "Processen: het item aan de selectie toevoegen of eruit verwijderen",
+    "pickRange": "Processen: alle items vanaf het laatst aangeklikte item tot en met dit item selecteren",
+    "expand": "Processen: een groep of categorie samen- of uitvouwen of een bovenliggend of onderliggend item selecteren",
+    "details": "Processen: details openen",
+    "copyName": "De naam van het geselecteerde item kopiëren",
+    "copyDetails": "De details van het geselecteerde item kopiëren",
+    "endTable": "Processen: de geselecteerde processen na bevestiging beëindigen",
+    "endDirect": "Processen: de geselecteerde processen zonder bevestiging beëindigen",
+    "clear": "De selectie wissen. Een actieve zoekopdracht naar processen wordt eerst gewist. Als er niets te wissen is, wordt het venster geminimaliseerd naar de taakbalk.",
+    "scrollSideways": "Met de aanwijzer boven een lijst horizontaal naar de andere kolommen scrollen",
+    "history": "Als de geschiedenisgrafiek de focus heeft",
+    "time": "Het vorige / volgende tijdstip selecteren",
+    "timeJump": "Een grotere stap terug / vooruit zetten",
+    "timeFirst": "Het vroegste tijdstip in de grafiek selecteren",
+    "latest": "Teruggaan naar de meest recente meetwaarden en deze blijven bijwerken",
+    "zoom": "In- of uitzoomen",
+    "zoomReset": "Het volledige bereik weergeven",
+    "clearCursor": "De cursor en de selectie wissen",
+    "historyMouse": "Muisacties in de geschiedenisgrafiek",
+    "mouse": {
+      "hover": "Aanwijzen",
+      "hoverText": "De meetwaarden en processen van dat moment weergeven",
+      "click": "Klikken",
+      "clickText": "De cursor vastzetten. Als de curve gemiddelden toont, wordt het aangeklikte tijdvak geselecteerd",
+      "drag": "In de grafiek slepen",
+      "dragText": "Een bereik selecteren",
+      "right": "Met de rechtermuisknop op de grafiek klikken",
+      "rightText": "Teruggaan naar de meest recente meetwaarden en deze blijven bijwerken",
+      "pin": "Op de cursormarkering klikken",
+      "pinText": "De cursor en de selectie wissen",
+      "wheel": "Muiswiel",
+      "wheelText": "In- of uitzoomen op het tijdsbereik. Bij weergave van de meest recente meetwaarden blijft de rechterrand op zijn plaats",
+      "shiftWheel": "Shift + muiswiel",
+      "shiftWheelText": "Het tijdsbereik verschuiven en het bijwerken onderbreken",
+      "ctrlClick": "Ctrl + klikken",
+      "shiftClick": "Shift + klikken",
+      "double": "Dubbelklikken op de grafiek",
+      "doubleText": "Het volledige bereik weergeven",
+      "navigator": "De navigator slepen",
+      "navigatorText": "Verschuiven of zoomen. Het bijwerken wordt onderbroken en u keert niet automatisch terug naar de meest recente meetwaarden",
+      "divider": "De lijn tussen de banen slepen",
+      "dividerText": "De hoogte van de banen aanpassen",
+      "grip": "De greep links van de titel van een baan slepen",
+      "gripText": "De volgorde van de banen wijzigen",
+      "reading": "Een meetwaarde naar de grafiek slepen",
+      "readingText": "De meetwaarde over een bestaande baan leggen of een baan toevoegen"
+    }
+  },
+  "hotkey": {
+    "title": "Argus weergeven of verbergen",
+    "help": "Druk op een toetsencombinatie en laat los om deze op te slaan. Met Esc annuleert u de wijziging. Met Backspace schakelt u de sneltoets uit.",
+    "recording": "Druk op een nieuwe toetsencombinatie…",
+    "change": "Wijzigen",
+    "reset": "Standaardinstelling herstellen",
+    "retry": "Opnieuw proberen",
+    "confirmUse": "Toch gebruiken",
+    "rerecord": "Opnieuw vastleggen",
+    "done": {
+      "saved": "Opgeslagen. De sneltoets is nu {keys}",
+      "off": "De sneltoets is uitgeschakeld. U kunt deze met de schakelaar weer inschakelen."
+    },
+    "unknownKey": "Deze toets",
+    "hint": {
+      "order": "Houd eerst de wijzigingstoetsen (Ctrl, Alt, Shift of Win) ingedrukt en druk dan op de andere toets.",
+      "multipleKeys": "Een globale sneltoets kan maar één gewone toets bevatten.",
+      "lockKey": "Caps Lock, Num Lock en Scroll Lock maken geen deel uit van de combinatie en worden genegeerd.",
+      "maybeTaken": "Als er niets gebeurt wanneer u op een toetsencombinatie drukt, is deze mogelijk in gebruik door Windows of een andere app."
+    },
+    "warning": {
+      "common": "Veel apps gebruiken {shortcut} voor een eigen functie. Als u deze combinatie als globale sneltoets instelt, werkt de combinatie daar niet meer.",
+      "inApp": "Met {shortcut} wisselt u in Argus van pagina of start u een zoekopdracht. Als u deze combinatie als globale sneltoets instelt, vervalt die functie.",
+      "imeSwitch": "Met Ctrl+Space wisselt u doorgaans van invoermethode. Als u deze combinatie als globale sneltoets instelt, vervalt die functie.",
+      "numpad": "De cijfers en het decimaalteken op het numerieke toetsenblok activeren de sneltoets alleen als Num Lock aanstaat.",
+      "printScreen": "{shortcut} kan conflicteren met de sneltoets voor schermafbeeldingen van Windows of een andere app."
+    },
+    "error": {
+      "invalid": "{shortcut} kan niet als sneltoets worden gebruikt. {reason}",
+      "taken": "{shortcut} is in gebruik door Windows of een andere app, mogelijk een tweede exemplaar van Argus. Kies een andere combinatie.",
+      "failed": "Kan {shortcut} niet registreren (fout {code}).",
+      "saveFailed": "De instelling kan niet worden opgeslagen. De sneltoets is niet gewijzigd."
+    },
+    "issue": {
+      "invalid": "De combinatie wordt niet herkend.",
+      "noKey": "Een sneltoets kan niet alleen uit wijzigingstoetsen bestaan. Voeg een gewone toets toe.",
+      "unsupported": "{key} kan niet in een globale sneltoets worden gebruikt.",
+      "lockKey": "Caps Lock, Num Lock en Scroll Lock kunnen geen deel uitmaken van een combinatie.",
+      "needsModifier": "Een combinatie moet Ctrl, Alt of Win bevatten, behalve bij F13–F24 en Shift+F1–F11. Andere combinaties met alleen Shift zouden het typen in alle apps verstoren.",
+      "reserved": "Windows of de meeste apps gebruiken {shortcut}.",
+      "taskManager": "Met Ctrl+Shift+Esc opent u Taakbeheer. Wilt u hiermee Argus openen? Schakel dan ‘Taakbeheer vervangen’ in via Instellingen → Machtigingen.",
+      "editing": "{shortcut} wordt gebruikt voor kopiëren, plakken en andere bewerkingen."
+    }
+  },
+  "privilege": {
+    "desc": "Hiermee kan Argus als standaardgebruiker systeemprocessen en services beheren en gegevens verzamelen waarvoor beheerdersrechten nodig zijn.",
+    "statusDesc": "Argus maakt automatisch verbinding met de service zodra deze actief is.",
+    "state": {
+      "busy": "Wachten op toestemming van een administrator of bezig met de service…",
+      "checking": "Servicestatus controleren…",
+      "unknown": "De status kan nu niet worden gelezen",
+      "notInstalled": "Niet geïnstalleerd",
+      "connected": "Verbonden · {version}",
+      "incompatible": "Actief, incompatibele versie",
+      "unreachable": "Actief, maar verbinding maken is nu niet mogelijk",
+      "stopped": "Gestopt",
+      "startPending": "Wordt gestart",
+      "stopPending": "Wordt gestopt",
+      "unavailable": "Niet beschikbaar",
+      "broken": "Beschadigd",
+      "deletePending": "Wordt verwijderd"
+    },
+    "outdated": "Serviceversie {service} komt niet overeen met Argus {app}. Klik op ‘Service bijwerken’.",
+    "incompatible": "Klik op ‘Service bijwerken’ om de versie te installeren die bij Argus past. Argus maakt daarna verbinding met de service.",
+    "install": {
+      "title": "De service met verhoogde rechten inschakelen?",
+      "body": "De achtergrondservice start samen met Windows. Met het huidige Windows-account kunt u dan zonder verdere toestemmingsvragen de volgende acties uitvoeren:\n· Processen van elke gebruiker beëindigen, onderbreken of hervatten en de prioriteit, CPU-kernen en efficiëntiemodus ervan wijzigen. Kritieke systeemprocessen zijn hiervan uitgesloten.\n· Elke Windows-service starten, stoppen en verwijderen en het opstarttype ervan wijzigen. Dit geldt ook voor services van beveiligingssoftware en Windows Update.\n· Elke TCP-verbinding via IPv4 sluiten en per proces de bestandsvergrendelingen, het netwerkverkeer en de lees- en schrijfbewerkingen op schijf bekijken.\n· SMART-gegevens van schijven en gegevens van kernelsensoren opvragen (alleen-lezen).\n\nAndere programma's die onder dit account worden uitgevoerd, kunnen de service ook aanroepen en krijgen zo gedeeltelijke beheerdersrechten. Installeer de service alleen voor een persoonlijk account. Voor de installatie is toestemming van een administrator nodig. U kunt de service op elk moment verwijderen via Instellingen.",
+      "action": "Installeren en inschakelen"
+    },
+    "uninstall": {
+      "title": "De service met verhoogde rechten verwijderen?",
+      "body": "{lead} Wat u daarna met systeemprocessen en services kunt doen, hangt af van de huidige machtigingen van Argus. Voor het verwijderen is toestemming van een administrator nodig.",
+      "confirm": "Service verwijderen",
+      "action": "Verwijderen",
+      "leadRestore": "Eerst wordt Windows Taakbeheer hersteld. Daarna wordt de achtergrondservice gestopt en verwijderd.",
+      "leadNative": "De achtergrondservice wordt gestopt en verwijderd.",
+      "leadOther": "De achtergrondservice wordt gestopt en verwijderd. De configuratie van Taakbeheer door een ander programma blijft ongewijzigd.",
+      "leadUnknown": "Als Argus Taakbeheer heeft vervangen, wordt eerst Windows Taakbeheer hersteld. Daarna wordt de achtergrondservice gestopt en verwijderd."
+    },
+    "start": "Service starten",
+    "update": "Service bijwerken",
+    "ready": "De service met verhoogde rechten is gereed.",
+    "uninstalled": "De service met verhoogde rechten is verwijderd.",
+    "broken": {
+      "repair": "Klik op ‘Service herstellen’ om de servicebestanden opnieuw te installeren en opnieuw verbinding te maken. Klik op ‘Verwijderen’ om de achtergebleven serviceregistratie te verwijderen. Voor beide acties is toestemming van een administrator nodig.",
+      "remove": "Klik op ‘Verwijderen’ om de achtergebleven serviceregistratie te verwijderen. U kunt de service daarna opnieuw installeren. Voor het verwijderen is toestemming van een administrator nodig.",
+      "notice": "De service met verhoogde rechten is beschadigd en kan niet worden gestart. Ga naar Instellingen → Machtigingen.",
+      "view": "Bekijken"
+    },
+    "stopped": "De service met verhoogde rechten is gestopt. Daardoor zijn de meetwaarden van de kernelsensoren niet beschikbaar. Start de service opnieuw via Instellingen → Machtigingen.",
+    "deletePending": "De service is verwijderd. Windows rondt de verwijdering af zodra alle programma's die de service weergeven, zoals de console Services, zijn gesloten. Vernieuw de status om dit te controleren. Ook als u Windows opnieuw start, wordt de verwijdering voltooid.",
+    "repair": {
+      "title": "De service met verhoogde rechten herstellen?",
+      "body": "De autorisatiegegevens ontbreken. Daardoor kan niet worden gecontroleerd welk account eerder was gemachtigd. Bij het herstel worden de servicebestanden opnieuw geïnstalleerd en krijgt het huidige Windows-account toegang. Andere programma's die onder dit account worden uitgevoerd, kunnen de service ook aanroepen. Ga alleen verder met een persoonlijk account. Als Taakbeheer is vervangen, wordt dit eerst ongedaan gemaakt. Hiervoor is toestemming van een administrator nodig.",
+      "confirm": "Herstellen en inschakelen",
+      "action": "Service herstellen"
+    }
+  },
+  "taskManager": {
+    "title": "Taakbeheer vervangen",
+    "desc": "Met Ctrl+Shift+Esc en andere sneltoetsen voor Taakbeheer opent u Argus.",
+    "confirm": {
+      "title": "Taakbeheer vervangen?",
+      "body": "Met Ctrl+Shift+Esc en alle andere manieren om Taakbeheer te openen, opent u voortaan Argus. De wijziging geldt voor de hele pc. Voor andere accounts wordt nog steeds Windows Taakbeheer geopend. Voor het inschakelen is toestemming van een administrator nodig. Als Argus niet kan starten, probeert het de ingebouwde versie van Taakbeheer te openen. Bewaar het zelfstandige herstelprogramma om de wijziging ongedaan te kunnen maken als de interface of de service niet kan worden gestart."
+    },
+    "enable": "Vervanging inschakelen",
+    "restore": "Windows Taakbeheer herstellen",
+    "openNative": "Windows Taakbeheer eenmalig openen",
+    "openingNative": "Openen…",
+    "openNativeHint": "Opent Windows Taakbeheer eenmalig en behoudt de huidige instelling voor de vervanging.",
+    "openNativeFailed": "Windows Taakbeheer kan niet worden geopend. {error}",
+    "enabled": "De vervanging van Taakbeheer is ingeschakeld.",
+    "restored": "Windows Taakbeheer is hersteld.",
+    "busy": "Instellingen voor Taakbeheer toepassen…",
+    "checking": "Instellingen voor Taakbeheer controleren…",
+    "unknown": "De status van de vervanging kan niet worden gelezen",
+    "state": {
+      "disabled": "Windows Taakbeheer wordt gebruikt",
+      "revoked": "Vervanging ongedaan gemaakt",
+      "enabled": "Vervangen door Argus",
+      "recoveryNeeded": "Herstel vereist",
+      "conflict": "Elders geconfigureerd"
+    },
+    "retry": "Vernieuw de status en probeer het opnieuw.",
+    "recovery": "Als de interface niet opent, voert u het zelfstandige herstelprogramma uit: {path}"
+  },
+  "motion": {
+    "window": {
+      "title": "Vensterovergangen",
+      "desc": "Het venster geleidelijk laten verschijnen of verdwijnen bij weergeven, verbergen, minimaliseren of herstellen. Volgt standaard de Windows-instelling ‘Animatie-effecten’."
+    },
+    "ui": {
+      "title": "Interfaceanimaties",
+      "desc": "Overgangen tussen pagina's en dialoogvensters, de verschuivende selectiemarkering en bewegende pictogrammen. Volgt standaard de Windows-instelling ‘Animatie-effecten’."
+    },
+    "chart": {
+      "title": "Grafiekanimaties",
+      "desc": "Een hogere beeldsnelheid zorgt voor vloeiendere grafieken, maar vraagt meer systeembronnen.",
+      "fluid": "Vloeiend ({fps} fps)",
+      "balanced": "Gebalanceerd ({fps} fps)",
+      "pixel": "Energiebesparing (per pixel)",
+      "off": "Uit (één stap per meting)"
+    },
+    "acceleration": {
+      "title": "Hardwareversnelling",
+      "desc": "Als deze optie is uitgeschakeld, neemt de CPU de weergave van de interface over van de GPU. Daardoor stijgt het CPU-gebruik.",
+      "error": "De hardwareversnelling kan niet worden gewijzigd. {error}",
+      "recovery": "Bij de vorige start is Argus gestopt tijdens het weergeven van de interface. Argus gebruikt hiervoor deze sessie de CPU. Schakel hardwareversnelling uit als dit opnieuw gebeurt."
+    },
+    "gpu": {
+      "title": "GPU voor weergave",
+      "desc": "Kies welke GPU de interface weergeeft als hardwareversnelling is ingeschakeld. Standaard volgt Argus de systeemkeuze. Als de gekozen GPU niet beschikbaar is, gebruikt Argus een andere beschikbare GPU.",
+      "auto": "Automatisch",
+      "numbered": "{name} #{index}",
+      "unavailable": "{name} (niet beschikbaar)",
+      "error": "De GPU voor weergave kan niet worden gewijzigd. {error}"
+    }
+  },
+  "data": {
+    "intervalDesc": "Kortere intervallen leveren gedetailleerdere grafieken op, maar zorgen ervoor dat Argus zelf meer systeembronnen gebruikt.",
+    "minimized": {
+      "title": "Vernieuwen bij geminimaliseerd venster"
+    },
+    "tray": {
+      "title": "Vernieuwen in het systeemvak"
+    },
+    "background": {
+      "error": "De vernieuwingsfrequentie kan niet worden opgeslagen. {error}",
+      "desc": "Langere intervallen verlagen de achtergrondbelasting. Regels voor nieuwe processen worden dan minder snel toegepast en er zijn minder metingen voor de geschiedenis.",
+      "fastHint": "Bij intervallen korter dan 5 seconden nemen het CPU-gebruik op de achtergrond en het energieverbruik toe."
+    },
+    "releaseHidden": {
+      "title": "Geheugen vrijgeven bij verbergen",
+      "desc": "Als het venster zo lang is geminimaliseerd of in het systeemvak staat, geeft Argus het geheugen van de grafieken vrij. Het kan dan even duren voordat het venster opnieuw wordt geopend.",
+      "option": "Na {minutes} min",
+      "never": "Nooit"
+    },
+    "byteUnit": {
+      "title": "Byte-eenheden",
+      "desc": "De eenheden voor geheugen, opslagcapaciteit, overdrachtssnelheden en andere hoeveelheden in bytes. Bitsnelheden gebruiken altijd veelvouden van 1000.",
+      "iec": "Binair volgens IEC (1 MiB = 1024 KiB)",
+      "si": "Decimaal volgens SI (1 MB = 1000 KB)",
+      "traditional": "Traditioneel (1 MB = 1024 KB)"
+    },
+    "netUnit": {
+      "title": "Eenheid voor netwerksnelheid",
+      "desc": "Bytes sluiten aan bij schijfsnelheden. Bits sluiten aan bij de verbindingssnelheid van netwerkadapters en de snelheden van breedbandabonnementen."
+    },
+    "history": {
+      "title": "Geschiedenis bijhouden",
+      "on": "Argus legt doorgaans elke 5 seconden het brongebruik en de drukste processen vast. De gegevens blijven op deze pc.",
+      "off": "Uit. Bestaande gegevens worden nog steeds volgens de bewaarlimieten verwijderd. U kunt ze ook nu wissen.",
+      "error": "De instelling voor de geschiedenis kan niet worden gewijzigd. {error}",
+      "saved": "Opgeslagen geschiedenis",
+      "counting": "Berekenen…",
+      "size": "Neemt {size} in beslag.",
+      "sizeSince": "Neemt {size} in beslag en bevat gegevens vanaf {date}.",
+      "empty": "Nog geen gegevens vastgelegd.",
+      "clear": "Wissen",
+      "confirm": {
+        "title": "Geschiedenis wissen?",
+        "body": "De volledige geschiedenis ({size}) wordt verwijderd. Dit kan niet ongedaan worden gemaakt."
+      },
+      "cleared": "Geschiedenis gewist.",
+      "clearError": "De geschiedenis kan niet worden gewist. {error}",
+      "record": {
+        "title": "Vast te leggen gegevens",
+        "desc": "Meetwaarden waarvoor de service met verhoogde rechten nodig is, worden vastgelegd zodra de service beschikbaar is.",
+        "always": "Systeemwaarden",
+        "alwaysDesc": "Totalen voor CPU, geheugen, schijven, netwerk, GPU en batterij",
+        "alwaysBadge": "Altijd vastgelegd",
+        "cpuExtra": "Processor",
+        "cpuExtraDesc": "Kerneltijd, snelheid, vermogen van de CPU-package",
+        "sensors": "Sensoren",
+        "sensorsDesc": "CPU-temperatuur, kernspanning, ventilatorsnelheden en apparaattemperaturen",
+        "memoryDetail": "Geheugendetails",
+        "memoryDetailDesc": "Toegewezen geheugen, geheugen in cache, gecomprimeerd geheugen, wisselbare en niet-wisselbare pool",
+        "counts": "Systeemaantallen",
+        "countsDesc": "Processen, threads, ingangen",
+        "disks": "Per schijf",
+        "disksDesc": "Lees- en schrijfsnelheid, actieve tijd, gemiddelde reactietijd",
+        "nics": "Per netwerkadapter",
+        "nicsDesc": "Ontvangst- en verzendsnelheid",
+        "gpus": "Per GPU",
+        "gpusDesc": "Gebruik, toegewezen GPU-geheugen, vermogen",
+        "batteryDetail": "Batterijdetails",
+        "batteryDetailDesc": "Spanning en temperatuur",
+        "processDisk": "Processen: schijf",
+        "processDiskDesc": "Lees- en schrijfsnelheid op schijf per vastgelegd proces",
+        "processNetwork": "Processen: netwerk",
+        "processNetworkDesc": "Verzend- en ontvangstsnelheid per vastgelegd proces",
+        "processGpu": "Processen: GPU-geheugen en aantallen",
+        "processGpuDesc": "Toegewezen GPU-geheugen, threads, ingangen",
+        "processes": "Processen per meting",
+        "processesDesc": "Met meer processen zijn de ranglijsten per tijdvak vollediger, maar nemen de gegevens meer ruimte in",
+        "processes20": "Ongeveer 20 (standaard)",
+        "processes40": "Ongeveer 40",
+        "processes0": "Alle actieve processen",
+        "estimate": "Met deze selectie neemt een volledige dag aan gegevens ongeveer {size} in beslag."
+      },
+      "limit": {
+        "title": "Bewaarlimieten",
+        "time": "Tijd",
+        "space": "Ruimte",
+        "none": "Geen limiet",
+        "year": "1 jaar",
+        "days": {
+          "one": "{count} dag",
+          "other": "{count} dagen"
+        },
+        "desc": "Als u beide limieten instelt, geldt de limiet die het eerst wordt bereikt. De oudste dagen worden als eerste verwijderd.",
+        "estimate": {
+          "one": "Met de huidige instellingen blijft ongeveer {count} dag aan gegevens bewaard ({by}, circa {size}).",
+          "other": "Met de huidige instellingen blijven ongeveer {count} dagen aan gegevens bewaard ({by}, circa {size})."
+        },
+        "byTime": "beperkt door tijd",
+        "bySpace": "beperkt door ruimte",
+        "unbounded": "Als u geen van beide limieten instelt, blijft de geschiedenis groeien.",
+        "confirmTitle": "Bewaarlimiet verlagen?",
+        "confirmBody": "Gegevens die buiten de nieuwe limiet vallen, worden verwijderd, te beginnen met de oudste dagen. Dit kan niet ongedaan worden gemaakt.",
+        "apply": "Toepassen"
+      },
+      "detail": {
+        "title": "Detailniveau van oudere gegevens",
+        "full": "Alle metingen van 5 seconden bewaren",
+        "minute7": "Na 7 dagen één meting per minuut",
+        "minute30": "Na 30 dagen één meting per minuut",
+        "mergedDesc": "Na samenvoeging blijven het gemiddelde, de piekwaarde en de drukste processen per minuut bewaard. De gegevens nemen dan ongeveer een achtste van de oorspronkelijke ruimte in.",
+        "confirmTitle": "Oudere gegevens samenvoegen?",
+        "confirmBody": {
+          "one": "Gegevens ouder dan {count} dag worden samengevoegd tot één meting per minuut. Alleen gemiddelden, piekwaarden en de drukste processen blijven bewaard. Dit kan niet ongedaan worden gemaakt.",
+          "other": "Gegevens ouder dan {count} dagen worden samengevoegd tot één meting per minuut. Alleen gemiddelden, piekwaarden en de drukste processen blijven bewaard. Dit kan niet ongedaan worden gemaakt."
+        },
+        "merge": "Samenvoegen"
+      },
+      "place": {
+        "title": "Locatie",
+        "default": "(standaard)",
+        "open": "Openen",
+        "change": "Wijzigen…",
+        "reset": "Standaardlocatie herstellen",
+        "new": "Nieuwe locatie",
+        "records": "Ook de bestaande gegevens ({size}) verplaatsen. Anders begint de registratie op de nieuwe locatie opnieuw",
+        "pause": "De registratie wordt tijdens het verplaatsen onderbroken en daarna hervat.",
+        "moveAndChange": "Verplaatsen en wijzigen",
+        "changeOnly": "Locatie wijzigen",
+        "moved": "De locatie van de geschiedenis is gewijzigd.",
+        "leftBehind": {
+          "one": "De locatie van de geschiedenis is gewijzigd. {count} bestand kon niet van de vorige locatie worden verwijderd. U kunt het handmatig verwijderen uit {dir}",
+          "other": "De locatie van de geschiedenis is gewijzigd. {count} bestanden konden niet van de vorige locatie worden verwijderd. U kunt ze handmatig verwijderen uit {dir}"
+        }
+      },
+      "part": "{name} {size}",
+      "parts": {
+        "system": "Systeemwaarden",
+        "processes": "Processen",
+        "watch": "Observaties"
+      }
+    },
+    "monitorPace": {
+      "desktop": "De bureaubladmonitor staat aan. Dit interval geldt daarom niet. Argus meet elke {seconds} s.",
+      "taskbar": "De taakbalkmonitor staat aan. Dit interval geldt daarom niet. Argus meet elke {seconds} s.",
+      "both": "De bureaubladmonitor en de taakbalkmonitor staan aan. Dit interval geldt daarom niet. Argus meet elke {seconds} s."
+    }
+  },
+  "rules": {
+    "title": "Prioriteit of efficiëntiemodus instellen bij het starten van een programma",
+    "desc": "Opgeslagen regels gelden direct voor actieve processen. U kunt ook met de rechtermuisknop op een proces in de lijst klikken en ‘Regel toevoegen’ kiezen.",
+    "placeholder": "Programmanaam, bijv. chrome.exe",
+    "add": "Toevoegen",
+    "exists": "Er bestaat al een regel voor {name}.",
+    "error": "De regels kunnen niet worden opgeslagen. {error}",
+    "priority": {
+      "label": "Prioriteit voor {name}",
+      "keep": "Prioriteit behouden",
+      "option": "Prioriteit: {priority}"
+    },
+    "efficiency": {
+      "label": "Efficiëntiemodus voor {name}",
+      "keep": "Efficiëntiemodus behouden",
+      "on": "Efficiëntiemodus aan",
+      "off": "Efficiëntiemodus uit"
+    },
+    "toggle": "De regel voor {name} inschakelen",
+    "delete": "Regel verwijderen",
+    "deleteLabel": "De regel voor {name} verwijderen",
+    "summary": {
+      "noAction": "Kies een prioriteit of efficiëntiemodus om toe te passen.",
+      "disabled": "Uitgeschakeld.",
+      "notSeen": "Het programma is nog niet gedetecteerd.",
+      "applied": {
+        "one": "Toegepast op {count} proces",
+        "other": "Toegepast op {count} processen"
+      },
+      "denied": {
+        "one": "Toegang tot {count} proces geweigerd. Schakel de service met verhoogde rechten in",
+        "other": "Toegang tot {count} processen geweigerd. Schakel de service met verhoogde rechten in"
+      },
+      "failed": {
+        "one": "Kan de regel niet toepassen op {count} proces. Controleer de status van de service met verhoogde rechten en sla de regels opnieuw op",
+        "other": "Kan de regel niet toepassen op {count} processen. Controleer de status van de service met verhoogde rechten en sla de regels opnieuw op"
+      },
+      "separator": ". ",
+      "sentence": "{parts}."
+    }
+  },
+  "update": {
+    "error": "De update-instellingen kunnen niet worden opgeslagen. {error}",
+    "status": {
+      "loading": "Updatestatus lezen…",
+      "disabled": "Er wordt niet op updates gecontroleerd",
+      "idle": "Nog niet op updates gecontroleerd",
+      "checking": "Op updates controleren…",
+      "upToDate": "Argus is up-to-date",
+      "available": "Nieuwe versie beschikbaar: {version}",
+      "downloading": "{version} downloaden",
+      "downloadingPercent": "{version} downloaden · {percent}%",
+      "ready": "Argus {version} is gereed",
+      "installing": "Installatieprogramma voor {version} starten…",
+      "error": "Bijwerken mislukt"
+    },
+    "current": "Huidige versie {version} · {build}",
+    "detail": {
+      "ready": "Voor de installatie is toestemming van een administrator nodig. Argus wordt tijdens de installatie afgesloten en daarna opnieuw gestart.",
+      "downloaded": "{received} gedownload van {source}.",
+      "downloadedOf": "{received} van {total} gedownload van {source}.",
+      "checked": "Laatst gecontroleerd: {time}.",
+      "checkedFrom": "Laatst gecontroleerd: {time} via {source}.",
+      "source": "Updates komen van GitHub Releases of de officiële mirror van Argus. Argus controleert vóór de installatie de handtekening van het installatieprogramma."
+    },
+    "restart": "Opnieuw starten en bijwerken",
+    "download": "Downloaden",
+    "check": "Op updates controleren",
+    "auto": {
+      "title": "Automatisch op updates controleren",
+      "desc": "Argus controleert eenmaal per dag op updates. Nieuwe versies worden op de achtergrond gedownload en pas na bevestiging geïnstalleerd."
+    },
+    "whatsNew": {
+      "title": "Na het bijwerken nieuwe functies en wijzigingen weergeven",
+      "desc": "Als deze optie uitstaat, ziet u alleen rechtsonder in het venster een melding dat Argus is bijgewerkt.",
+      "view": "Wijzigingen in deze versie bekijken"
+    },
+    "channel": {
+      "label": "Updatekanaal",
+      "desc": "Via Bèta krijgt u nieuwe functies eerder, maar de versie kan minder stabiel zijn dan via Stabiel. Als u van Bèta naar Stabiel overschakelt, werkt Argus pas weer bij zodra er een stabiele versie is die nieuwer is dan uw huidige versie.",
+      "stable": "Stabiel",
+      "beta": "Bèta"
+    },
+    "route": {
+      "label": "Downloadbron",
+      "desc": "GitHub-proxy's worden beheerd door derden. Zij kunnen het IP-adres van deze pc zien en welke bestanden u downloadt. Argus accepteert een installatieprogramma alleen als de handtekening en de versie kloppen.",
+      "auto": "Automatisch (GitHub, officiële mirror, daarna proxy's)",
+      "direct": "Alleen GitHub",
+      "proxy": "Alleen GitHub-proxy"
+    },
+    "proxy": {
+      "label": "GitHub-proxy",
+      "fallback": "Als GitHub en de officiële mirror niet beschikbaar zijn, probeert Argus eerst deze proxy en daarna de andere ingebouwde proxy's.",
+      "only": "Alle updateverzoeken lopen via deze proxy.",
+      "custom": "Aangepast…"
+    },
+    "custom": {
+      "title": "Aangepaste proxy",
+      "desc": "Dit voorvoegsel komt vóór GitHub-URL's en moet https gebruiken, bijvoorbeeld https://example.com/.",
+      "label": "URL van aangepaste proxy",
+      "save": "Opslaan"
+    },
+    "star": {
+      "title": "Herinnering om een ster te geven",
+      "desc": "Toont eenmaal per dag rechtsonder in het venster een kaart met de vraag om Argus een ster te geven op GitHub."
+    },
+    "notify": {
+      "title": "Een melding weergeven als er een update beschikbaar is",
+      "desc": "Als het venster in het systeemvak verborgen is of op de achtergrond staat, krijgt u bij een nieuwe versie een Windows-melding. Klik erop om te zien wat er nieuw is. Als deze optie uitstaat, ziet u de melding alleen in het venster.",
+      "trayHidden": "Het systeemvakpictogram is verborgen. Zodra u het venster opent, ziet u daar een melding over nieuwe versies."
+    }
+  },
+  "about": {
+    "tagline": "Een snelle, moderne taakbeheerder voor Windows met uitgebreide systeeminformatie.",
+    "admin": "Wordt uitgevoerd als administrator.",
+    "service": "Wordt uitgevoerd als standaardgebruiker. De service met verhoogde rechten is verbonden en voert acties uit waarvoor beheerdersrechten nodig zijn.",
+    "standard": "Wordt uitgevoerd als standaardgebruiker. Voor sommige systeemprocessen zijn er minder gegevens en acties beschikbaar.",
+    "whatsNew": "Nieuw in deze versie",
+    "quit": "Argus afsluiten",
+    "support": "Project en ondersteuning",
+    "links": {
+      "website": {
+        "title": "Website van Argus",
+        "download": "Downloaden",
+        "guide": "Gebruikershandleiding",
+        "changelog": "Wijzigingslogboek"
+      },
+      "repository": {
+        "title": "GitHub-repository",
+        "issues": "Problemen",
+        "discussions": "Discussies",
+        "releases": "Releases"
+      }
+    },
+    "onboarding": {
+      "title": "Welkomstgids",
+      "desc": "Doorloop de belangrijkste instellingen en tips opnieuw.",
+      "open": "Gids openen"
+    },
+    "community": {
+      "title": "Feedback en community",
+      "groupTitle": "QQ-groep (Chinees)",
+      "desc": "Word lid van de QQ-groep {group} om problemen te melden, functies voor te stellen of ervaringen met andere gebruikers te delen (in het Chinees).",
+      "join": "Lid worden van QQ-groep",
+      "copy": "Groepsnummer kopiëren",
+      "number": "groepsnummer"
+    },
+    "channel": {
+      "title": "Telegram-kanaal",
+      "desc": "Word lid van het Telegram-kanaal {channel} voor nieuws over releases en het project.",
+      "join": "Lid worden van kanaal",
+      "copy": "Koppeling kopiëren",
+      "link": "kanaalkoppeling"
+    },
+    "license": {
+      "title": "Licentie",
+      "desc": "Argus is vrije software, uitgebracht onder de GNU Affero General Public License, versie 3 of hoger (AGPL-3.0-or-later). U mag Argus onder de voorwaarden van die licentie verder verspreiden en aanpassen. Argus wordt zonder enige garantie geleverd.",
+      "view": "Licentie bekijken"
+    },
+    "notices": {
+      "title": "Onderdelen van derden",
+      "view": "Kennisgevingen bekijken",
+      "dialog": "Kennisgevingen van derden"
+    },
+    "log": {
+      "title": "Logboek",
+      "desc": "Diagnostische logboeken blijven op deze pc en bevatten geen opdrachtregels, aanmeldingsgegevens of bestandsinhoud. Voeg het logboek toe als u een probleem meldt. Controleer de paden op gebruikersnamen voordat u het logboek openbaar maakt.",
+      "open": "Logboekmap openen"
+    },
+    "diagnostics": {
+      "title": "Diagnostische gegevens",
+      "desc": "Kopieer de huidige versie, uitvoeringsstatus, hardwaregegevens en beeldscherminstellingen om ze in een probleemmelding te plakken.",
+      "copy": "Diagnostische gegevens kopiëren",
+      "unknown": "Onbekend",
+      "version": "Volledig versienummer van Argus",
+      "windows": "Windows-versie",
+      "build": "Buildtype",
+      "installation": "Installatie",
+      "installed": "Geïnstalleerde versie",
+      "portable": "Draagbare versie",
+      "source": "Ontwikkelversie",
+      "permission": "Huidige machtigingen",
+      "administrator": "Administrator",
+      "standard": "Standaardgebruiker",
+      "sampleTime": "Tijdstip van de momentopname (UTC)",
+      "cpuCores": "CPU-kernen / threads",
+      "display": "Huidige schermresolutie",
+      "window": "Clientgebied van het venster",
+      "systemScale": "Windows-schaalfactor",
+      "fontSize": "Tekengrootte",
+      "language": "Interfacetaal",
+      "refresh": "Vernieuwingsinterval op de voorgrond",
+      "paused": "Metingen onderbroken",
+      "sensorReadings": "Sensorstatus in de momentopname",
+      "row": "{name}: {value}"
+    },
+    "discord": {
+      "title": "Officiële Discord-server",
+      "join": "Deelnemen aan server",
+      "link": "Uitnodigingslink voor Discord"
+    }
+  },
+  "sensors": {
+    "title": "Kernelsensoren",
+    "desc": "Leest de CPU-temperatuur, de kloksnelheid en spanning per kern, de vermogenslimieten en de ventilatorsnelheden van het moederbord uit. Hiervoor is het PawnIO-stuurprogramma nodig. Als u de optie uitschakelt, blijft het stuurprogramma geïnstalleerd.",
+    "off": "Uit. De Windows-sensoren blijven beschikbaar.",
+    "resume": "De installatie van PawnIO is niet voltooid. Ook andere apps kunnen daardoor meetwaarden van sensoren verliezen. Start Windows opnieuw op en schakel de kernelsensoren weer in.",
+    "driver": "Website van PawnIO",
+    "repair": "Stuurprogramma herstellen",
+    "preparing": "Het stuurprogramma wordt voorbereid. Geef toestemming als Windows om beheerdersrechten vraagt. Bij de eerste installatie wordt een pakket gedownload.",
+    "needService": "Installeer eerst de service met verhoogde rechten en schakel daarna deze optie in.",
+    "driverUnavailable": "Het PawnIO-stuurprogramma is niet beschikbaar of niet toegankelijk. Klik op ‘Stuurprogramma herstellen’ om het opnieuw te controleren, opnieuw te installeren of te starten.",
+    "moduleRejected": "PawnIO heeft de sensormodule geweigerd. Klik op ‘Stuurprogramma herstellen’ om het officiële stuurprogramma te controleren of bij te werken."
+  },
+  "administrator": {
+    "title": "Als administrator uitvoeren",
+    "allow": "Uitvoeren als administrator toestaan",
+    "desc": "Geef eenmalig toestemming om Argus als administrator uit te voeren bij het aanmelden, via snelkoppelingen en wanneer u Taakbeheer opent.",
+    "authorized": "Gemachtigd",
+    "off": "Uit",
+    "busy": "Bezig",
+    "repair": "Machtiging herstellen",
+    "currentAdmin": "Huidig proces: administrator",
+    "currentStandard": "Huidig proces: standaardmachtigingen",
+    "restart": "Na het overschakelen wordt Argus opnieuw gestart. Instellingen en geschiedenis blijven behouden.",
+    "afterOnboarding": "Ga na het verlenen van de machtiging verder met de configuratie. Zodra die is voltooid, start Argus opnieuw met de gekozen machtigingen."
+  },
+  "appearance": {
+    "scaleTitle": "Schaal van de interface",
+    "scaleDesc": "Pas de grootte van tekst, pictogrammen en besturingselementen aan van 80% tot 150%.",
+    "fontTitle": "Tekengrootte",
+    "fontDesc": "Basistekengrootte: 11–20 px. Koppen en secundaire tekst worden evenredig geschaald.",
+    "familyTitle": "Lettertype van de interface",
+    "familyDesc": "Wordt gebruikt voor alle tekst in de interface. Ontbrekende tekens worden weergegeven met systeemlettertypen.",
+    "monoTitle": "Lettertype met vaste tekenbreedte",
+    "monoDesc": "Wordt gebruikt voor paden, opdrachtregels, netwerkadressen en poorten.",
+    "fontDefault": "Standaard ({name})",
+    "fontMissing": "Het lettertype {name} is niet geïnstalleerd. Het standaardlettertype wordt gebruikt.",
+    "fontUnsuitable": "Het lettertype {name} kan de tekst van de interface niet weergeven. Het standaardlettertype wordt gebruikt.",
+    "reset": "Opnieuw instellen",
+    "saveFailed": "De interfacevoorkeuren kunnen niet worden opgeslagen. Controleer of u naar de configuratiemap kunt schrijven."
+  },
+  "leaks": {
+    "title": "Waarschuwingen voor bronlekken",
+    "desc": "Markeert op de pagina Processen programma's die ingangen of processen mogelijk niet vrijgeven.",
+    "restore": {
+      "one": "{count} genegeerd programma herstellen",
+      "other": "{count} genegeerde programma's herstellen"
+    }
+  },
+  "ai": {
+    "title": "AI-clients toestaan",
+    "desc": "AI-clients op deze computer kunnen via MCP gegevens over processen, prestaties, geschiedenis, services en opstartitems lezen. Ze kunnen geen processen beëindigen of instellingen wijzigen.",
+    "scope": "Opdrachtregels, accountnamen, netwerkverbindingen en adressen worden weggelaten. Gebruikersmappen in paden worden weergegeven als omgevingsvariabelen.",
+    "guide": "Handleiding",
+    "error": "De instelling kan niet worden opgeslagen. {error}",
+    "state": {
+      "on": "Aan",
+      "off": "Uit",
+      "failed": "Mislukt",
+      "checking": "Controleren"
+    },
+    "status": {
+      "title": "Toegangsstatus",
+      "off": "Uit. AI-clients kunnen geen verbinding maken.",
+      "waiting": "Wachten tot een AI-client verbinding maakt.",
+      "last": "Laatste toegang: {client}, {time}",
+      "unknownClient": "AI-client",
+      "failed": "De lokale pipe kan niet worden gemaakt (fout {code}). Schakel de instelling uit en weer in om het opnieuw te proberen."
+    },
+    "client": {
+      "title": "Client configureren",
+      "desc": "Voeg deze opdracht toe aan de MCP-instellingen van de AI-client (stdio). Argus moet actief zijn terwijl de client gegevens leest.",
+      "copyConfig": "Configuratie kopiëren",
+      "copyCommand": "Opdracht kopiëren",
+      "config": "MCP-configuratie",
+      "command": "opdracht"
+    },
+    "prompt": {
+      "title": "Door de AI-client laten configureren",
+      "desc": "Kopieer deze instructie en stuur deze naar een AI-client die opdrachten kan uitvoeren of bestanden kan bewerken. De client voegt Argus toe aan de eigen MCP-configuratie.",
+      "copy": "Instructie kopiëren",
+      "what": "instructie",
+      "text": "Voeg Argus als lokale MCP-server (naam argus, transport stdio, opdracht `{program}`, argumenten `{args}`) toe aan de MCP-configuratie van deze AI-client en leg uit hoe ik de configuratie opnieuw laad om de wijziging toe te passen."
+    }
+  },
+  "fonts": {
+    "monoDesc": "Kies het lettertype voor paden, opdrachtregels en netwerkadressen. Alleen lettertypen met een vaste tekenbreedte staan in de lijst.",
+    "search": "Lettertypen zoeken",
+    "loading": "Geïnstalleerde lettertypen lezen…",
+    "noMatch": "Geen overeenkomende lettertypen",
+    "sampleTitle": "Processen en prestaties",
+    "sample": "Volg processen, prestaties en geschiedenis in realtime en ontdek welke programma's systeembronnen gebruiken.",
+    "lacksScript": "In dit lettertype ontbreken enkele tekens van de interfacetaal. Deze worden weergegeven met systeemlettertypen.",
+    "proportionalDigits": "De cijfers van dit lettertype zijn niet even breed. Daardoor kunnen meetwaarden bij wijzigingen opzij schuiven.",
+    "notMonospaced": "Dit lettertype heeft geen vaste tekenbreedte. Daardoor staan de tekens van paden en adressen niet recht onder elkaar.",
+    "apply": "Toepassen"
+  },
+  "unread": {
+    "title": "Het instellingenbestand kan niet worden gelezen",
+    "notice": "In deze sessie gebruikt Argus de standaardinstellingen en worden wijzigingen niet opgeslagen. De registratie van de geschiedenis, de sneltoets en de updatecontroles zijn tijdelijk uitgeschakeld. Sluit het programma dat het bestand gebruikt en start Argus opnieuw om uw instellingen te herstellen."
+  },
+  "search": {
+    "placeholder": "Instellingen zoeken",
+    "noMatch": "Geen overeenkomende instellingen"
+  },
+  "transfer": {
+    "title": "Configuratiebestand",
+    "desc": "Exporteer instellingen en interfacevoorkeuren naar een bestand om ze op een andere computer of na een herinstallatie te importeren. Argus start na het importeren opnieuw.",
+    "excluded": "De geschiedenis en computerspecifieke instellingen worden niet meegenomen (opstarten bij aanmelding, machtigingen, AI-toegang, GPU, mappen en vensterposities).",
+    "export": "Exporteren…",
+    "import": "Importeren…",
+    "filter": "Argus-configuratie",
+    "fileStem": "Argus-config",
+    "exported": "Configuratiebestand geëxporteerd.",
+    "confirm": {
+      "title": "Configuratie importeren",
+      "body": "Hiermee vervangt u de huidige instellingen en interfacevoorkeuren en start u Argus opnieuw.\n\nGeëxporteerd uit Argus {version}, {time}",
+      "action": "Importeren en opnieuw starten"
+    },
+    "error": {
+      "export": "Het configuratiebestand kan niet worden geëxporteerd. {error}",
+      "read": "Het configuratiebestand kan niet worden gelezen. {error}",
+      "tooLarge": "Het configuratiebestand is groter dan 4 MiB en kan niet worden geïmporteerd.",
+      "notConfig": "Het geselecteerde bestand is geen configuratiebestand van Argus.",
+      "newerVersion": "Dit configuratiebestand is geëxporteerd met een nieuwere versie van Argus. Werk Argus eerst bij.",
+      "corrupt": "Het configuratiebestand is beschadigd en kan niet worden geïmporteerd.",
+      "apply": "De configuratie kan niet worden geïmporteerd. {error}",
+      "restart": "De configuratie is geïmporteerd, maar Argus kan niet opnieuw worden gestart. {error}"
+    }
+  },
+  "confirmEnd": {
+    "title": "Bevestiging vragen bij het beëindigen van een taak"
+  }
+}
