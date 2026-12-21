@@ -11,6 +11,7 @@ use argus_core::{ProcessBirthMs, Snapshot};
 use serde_json::Value;
 
 use super::*;
+use crate::automation::format::parse_time;
 
 const NOW: i64 = 1_796_365_925_000;
 const HOME: &str = r"C:\Users\Contoso";
@@ -778,9 +779,37 @@ fn half_second_series_keeps_the_mean_and_peak_within_the_point_limit() {
             assert_eq!(clock["max"], clock["mean"]);
         } else {
             assert_eq!(n, 9);
+            for (i, at) in result["at"].as_array().unwrap().iter().enumerate() {
+                assert_eq!(
+                    parse_time(at.as_str().unwrap(), NOW, |_| 0),
+                    Some(from + i as i64 * 500)
+                );
+            }
             assert_eq!(cpu["max"], cpu["mean"]);
         }
     }
+}
+
+#[test]
+fn history_series_keeps_the_gap_after_the_last_sample() {
+    let from = NOW - 9_750;
+    let to = NOW - 125;
+    let query = Query::HistorySeries {
+        metrics: SeriesMetrics::Keys(vec!["cpu".into()]),
+        from,
+        to,
+        points: 20,
+    };
+    let result = recorded_answer("off", query, |rec| {
+        record_cpu(rec, from, 20.);
+        record_cpu(rec, from + 500, 80.);
+        rec.stop(true);
+    });
+    let gap = &result["gaps"][0];
+    let read = |key: &str| parse_time(gap[key].as_str().unwrap(), NOW, |_| 0);
+    assert_eq!(gap["reason"], "off");
+    assert_eq!(read("from"), Some(from + 1000));
+    assert_eq!(read("to"), Some(to));
 }
 
 #[test]

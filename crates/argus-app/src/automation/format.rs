@@ -28,13 +28,25 @@ pub fn kibps(bytes_per_second: f64) -> f64 {
 /// Unix milliseconds as an ISO 8601 local time with its UTC offset (seconds
 /// east of UTC), to the second: `2026-12-04T14:32:05+08:00`.
 pub fn iso(ms: i64, offset: i32) -> String {
+    format_iso(ms, offset, "")
+}
+
+/// Keep sub-second history samples distinct without lengthening whole seconds.
+pub(super) fn iso_point(ms: i64, offset: i32) -> String {
+    match ms.rem_euclid(1000) {
+        0 => iso(ms, offset),
+        fraction => format_iso(ms, offset, &format!(".{fraction:03}")),
+    }
+}
+
+fn format_iso(ms: i64, offset: i32, fraction: &str) -> String {
     let seconds = ms.div_euclid(1000) + i64::from(offset);
     let (year, month, day) = civil(seconds.div_euclid(86_400));
     let time = seconds.rem_euclid(86_400);
     let sign = if offset < 0 { '-' } else { '+' };
     let offset = offset.unsigned_abs();
     format!(
-        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}{sign}{:02}:{:02}",
+        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}{fraction}{sign}{:02}:{:02}",
         time / 3600,
         time % 3600 / 60,
         time % 60,
@@ -175,6 +187,13 @@ mod tests {
         assert_eq!(iso(0, 0), "1970-01-01T00:00:00+00:00");
         // Leap day.
         assert_eq!(iso(951_782_400_000, 0), "2000-02-29T00:00:00+00:00");
+    }
+
+    #[test]
+    fn history_points_keep_milliseconds_across_the_epoch() {
+        assert_eq!(iso_point(0, 0), iso(0, 0));
+        assert_eq!(iso_point(5, 3600), "1970-01-01T01:00:00.005+01:00");
+        assert_eq!(iso_point(-1, -3600), "1969-12-31T22:59:59.999-01:00");
     }
 
     #[test]
