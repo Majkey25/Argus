@@ -107,6 +107,7 @@ pub(super) struct Window {
     interval: i64,
     pub(super) start: i64,
     pub(super) samples: u32,
+    process_network: bool,
     pub(super) cpu_peak: f32,
     procs: Vec<ProcAcc>,
     by_pid_birth: quant::FastMap<(u32, i64), u32>,
@@ -146,6 +147,7 @@ impl Window {
         self.interval = 0;
         self.start = 0;
         self.samples = 0;
+        self.process_network = false;
         self.cpu_peak = 0.0;
     }
 
@@ -340,6 +342,11 @@ impl HistoryRecorder {
 
     /// Adds a sample; writes the previous frame once a sample of the next one arrives.
     pub fn record(&mut self, s: &Snapshot) {
+        self.record_with_network_rates(s, true);
+    }
+
+    /// The sampler knows when a visible network source is still priming its counters.
+    pub fn record_with_network_rates(&mut self, s: &Snapshot, rates_ready: bool) {
         // The on-disk name uses exactly four Gregorian year digits.
         if self.stopped || !(-719_528..2_932_897).contains(&s.timestamp.div_euclid(DAY_MS)) {
             return;
@@ -434,6 +441,7 @@ impl HistoryRecorder {
         }
         let w = &mut self.window;
         if w.samples == 0 {
+            w.process_network = self.recording.groups.process_network;
             w.start = if first_sample { s.timestamp } else { slot };
             w.awake = unbiased_ms()
                 .checked_sub(s.timestamp - w.start)
@@ -453,6 +461,19 @@ impl HistoryRecorder {
                 self.live.gaps.push_back(g);
             }
         }
+        // A frame has one span for all rates. A partial interval would understate
+        // traffic, and splitting the frame would reweight unrelated system samples.
+        if w.process_network
+            && (!rates_ready
+                || !s.process_network
+                || s.local_network == crate::collector::LocalNetworkState::Starting)
+        {
+            w.process_network = false;
+            // Partial traffic must not affect process ranking or legacy rate encoding.
+            for p in &mut w.procs {
+                p.net = 0.;
+            }
+        }
         w.interval = interval;
         w.last = s.timestamp;
         w.samples = w.samples.saturating_add(1);
@@ -467,6 +488,7 @@ impl HistoryRecorder {
         self.live
             .add_sample(&self.catalog.rows, s.timestamp, interval, w.start, &values);
         self.shared.store(Arc::new(self.live.clone()));
+        let process_network = w.process_network;
         for p in &s.processes {
             let Some(acc) = w.proc_acc(p) else {
                 continue;
@@ -516,7 +538,7 @@ impl HistoryRecorder {
                     add_adapter_use(shares, &self.gpu_adapters, &p.gpu_engines);
                 }
             }
-            if self.recording.groups.process_network {
+            if process_network {
                 acc.net += p.net_sent as f64 + p.net_received as f64;
             }
         }
@@ -757,7 +779,9 @@ impl HistoryRecorder {
             },
             |p| (p.pid, p.create_time.raw()),
         );
-        let size = file.frame(&self.catalog, w, &picked, self.recording.groups)?;
+        let mut groups = self.recording.groups;
+        groups.process_network = w.process_network;
+        let size = file.frame(&self.catalog, w, &picked, groups)?;
         file.recorded_until = Some(w.start + w.span());
         self.measurement.add(self.recording, size);
         self.live.measurement = self.measurement;

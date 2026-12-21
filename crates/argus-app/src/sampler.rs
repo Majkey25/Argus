@@ -717,7 +717,10 @@ impl Sampler {
                     }
                     rules.observe(&snapshot.processes);
                     if let Some(recorder) = &mut history {
-                        recorder.record(&snapshot);
+                        recorder.record_with_network_rates(
+                            &snapshot,
+                            collector.local_network_rates_ready() || network.rates_ready(),
+                        );
                     }
                     maintenance.tick(history_options, snapshot.timestamp, now, history.as_ref());
                     if now.saturating_duration_since(last_cache_sweep) >= Duration::from_secs(15) {

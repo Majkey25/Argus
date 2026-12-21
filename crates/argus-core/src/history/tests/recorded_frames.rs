@@ -49,6 +49,99 @@ fn slower_cadences_seal_a_quarter_hour_into_one_chunk() {
 }
 
 #[test]
+fn process_network_availability_changes_within_a_frame() {
+    use crate::collector::LocalNetworkState;
+
+    let dir = temp_dir("frames-network-availability");
+    let mut rec = HistoryRecorder::new(dir.clone());
+    for second in 0..30 {
+        let mut p = proc(77, "steady.exe", 10., 8 << 20);
+        if matches!(second, 6..=13 | 16..=24) {
+            p.net_received = 700;
+        }
+        let cpu = if second % 5 == 0 { 100. } else { 0. };
+        let mut s = snapshot(DAY_START + second * 1000, cpu, vec![p]);
+        // The column can be visible during startup. The service can later
+        // supply rates even when the local trace could not start.
+        s.local_network = if second < 5 {
+            LocalNetworkState::Starting
+        } else {
+            LocalNetworkState::AccessDenied
+        };
+        s.process_network = second != 14;
+        // The first service reply and the first after the outage are baselines.
+        rec.record_with_network_rates(&s, !matches!(second, 5 | 15));
+    }
+    drop(rec);
+
+    let at = |second: i64| frame(&dir, DAY_START + second * 1000).unwrap();
+    let cpu = series(
+        &dir,
+        DAY_START,
+        DAY_START + 29_999,
+        FRAME_MS,
+        DAY_START,
+        &["cpu".into()],
+    );
+    assert_eq!(cpu.series["cpu"].mean, [Some(20.); 6]);
+    assert!(at(0).processes[0].net.is_nan());
+    assert_eq!(at(0).span, FRAME_MS);
+    assert!(at(5).processes[0].net.is_nan());
+    assert!(at(10).processes[0].net.is_nan());
+    assert!(at(15).processes[0].net.is_nan());
+    assert_eq!(at(20).processes[0].net, 700.);
+    assert_eq!(at(25).processes[0].net, 0.);
+    for merged in [false, true] {
+        if merged {
+            minute::merge(&dir, DAY, 0).unwrap();
+        }
+        // Exercise short queries and the saved rollups used for longer ranges.
+        for minutes in [1, 15] {
+            let totals = table(&dir, DAY_START, DAY_START + minutes * MINUTE_MS, "net", 1);
+            assert_eq!(totals.processes[0].net, Some(3500));
+            assert_eq!(totals.processes[0].trend, [Some(350.)]);
+            assert_eq!(totals.processes[0].seen, 30_000);
+        }
+        assert_eq!(at(0).system["cpu"], Some(20.));
+    }
+    let _ = fs::remove_dir_all(dir);
+}
+
+#[test]
+fn repeated_network_outages_keep_process_totals_across_rollups() {
+    let dir = temp_dir("frames-network-outages");
+    let mut rec = HistoryRecorder::new(dir.clone());
+    // Each outage interrupts a quarter-hour summary. An hour can contain
+    // more than 255 such summaries without exceeding its normal frame count.
+    for i in 0..320 {
+        let mut p = proc(77, "steady.exe", 10., 8 << 20);
+        let measured = i % 2 == 1;
+        if measured {
+            p.net_received = 700;
+        }
+        let mut s = snapshot(DAY_START + i * FRAME_MS, 12., vec![p]);
+        s.process_network = measured;
+        rec.record(&s);
+    }
+    drop(rec);
+    drop(open_day(&dir, DAY).unwrap());
+    // A worker panic can leave readable raw frames but stop writing summaries.
+    let path = day_path(&dir, DAY);
+    let bytes = fs::read(path.with_extension("roll")).unwrap();
+    let rolls = table::parse_valid_v5_rolls(&bytes, &index(&path).unwrap());
+    assert!(rolls.last().unwrap().1 > DAY_START + 256 * FRAME_MS);
+    for merged in [false, true] {
+        if merged {
+            minute::merge(&dir, DAY, 0).unwrap();
+        }
+        let totals = table(&dir, DAY_START, DAY_START + 320 * FRAME_MS, "net", 1);
+        assert_eq!(totals.processes[0].net, Some(160 * 5 * 700));
+        assert_eq!(totals.processes[0].seen, 320 * FRAME_MS);
+    }
+    let _ = fs::remove_dir_all(dir);
+}
+
+#[test]
 fn a_recording_group_turned_off_and_on_within_a_chunk_keeps_the_other_readings() {
     let dir = temp_dir("frames-group-toggle");
     let mut rec = HistoryRecorder::new(dir.clone());
@@ -75,6 +168,8 @@ fn a_recording_group_turned_off_and_on_within_a_chunk_keeps_the_other_readings()
         ..Default::default()
     });
     rec.record(&make_snap(DAY_START + FRAME_MS, false));
+    // A recovering source must not split frames when recording it is disabled.
+    rec.record(&make_snap(DAY_START + FRAME_MS + 1000, true));
 
     rec.configure(Recording::default());
     rec.record(&make_snap(DAY_START + 2 * FRAME_MS, true));
@@ -87,6 +182,7 @@ fn a_recording_group_turned_off_and_on_within_a_chunk_keeps_the_other_readings()
     assert_eq!(f0.processes[0].handles, Some(320));
 
     let f1 = frame(&dir, DAY_START + FRAME_MS).unwrap();
+    assert_eq!(f1.span, FRAME_MS);
     assert!(f1.processes[0].net.is_nan());
     assert_eq!(f1.processes[0].threads, None);
     assert_eq!(f1.processes[0].handles, None);

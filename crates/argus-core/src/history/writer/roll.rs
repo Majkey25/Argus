@@ -95,7 +95,7 @@ impl V5DayWorkerState {
         let mut merged = DenseRoll::default();
         let mut slice = tail_bytes.as_slice();
         let mut lz_buf = Vec::new();
-        let mut pkts_seen = 0u8;
+        let mut pkts_seen = 0usize;
         let mut saw_net_finite = false;
         let mut saw_net_nan = false;
         let max_ids = max_ids.max(1);
@@ -141,12 +141,19 @@ impl V5DayWorkerState {
             {
                 return Ok(());
             }
+            if saw_net_finite && saw_net_nan {
+                // This group can never merge. Start after it so the next
+                // outage does not make us decode the same packets again.
+                self.roll.hour_start = cur_end;
+                self.roll.hour_packets = 0;
+                return Ok(());
+            }
             pkts_seen += 1;
             slice = &slice[total..];
         }
         drop(tail_bytes);
         drop(lz_buf);
-        if pkts_seen < 2 || (saw_net_finite && saw_net_nan) {
+        if pkts_seen < 2 {
             return Ok(());
         }
         let rf = self.roll.file.as_mut().unwrap();

@@ -111,7 +111,7 @@ fn sample_day(dir: &Path, day: i64) {
         p.disk_read = Some(100);
         p.net_received = 20;
         p.threads = n as u32;
-        rec.record(&snapshot(day * DAY_MS + n * FRAME_MS, v, vec![p]));
+        rec.record(&snap_with_procs(day * DAY_MS + n * FRAME_MS, v, vec![p]));
     }
     drop(rec);
 }
@@ -463,7 +463,7 @@ fn recording_profile_changes_split_the_pending_frame_and_preserve_old_readings()
             p
         })
         .collect();
-    rec.record(&snapshot(BASE, 1., rows.clone()));
+    rec.record(&snap_with_procs(BASE, 1., rows.clone()));
     let groups = RecordGroups {
         cpu_extra: false,
         sensors: false,

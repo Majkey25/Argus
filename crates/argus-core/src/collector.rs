@@ -504,6 +504,14 @@ impl Collector {
         self.network.defer(name, elevated, ownership);
     }
 
+    /// A running trace needs a baseline and a complete interval before it can report rates.
+    pub fn local_network_rates_ready(&self) -> bool {
+        self.network
+            .tracker
+            .as_ref()
+            .is_some_and(NetworkTracker::rates_ready)
+    }
+
     /// The local restart schedule runs independently of service coverage.
     pub fn poll_process_network(&mut self) -> LocalNetworkState {
         self.network.poll(Instant::now(), NetworkTracker::try_start);

@@ -198,7 +198,7 @@ pub fn table_sorted(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::history::tests::{proc, snapshot, temp_dir};
+    use crate::history::tests::{proc, snap_with_procs, temp_dir};
 
     #[test]
     fn table_clips_spans_and_agrees_with_saved_rollups() {
@@ -216,7 +216,7 @@ mod tests {
             p.net_sent = 10;
             p.threads = 3;
             p.handles = 17;
-            let mut s = snapshot(
+            let mut s = snap_with_procs(
                 base + i * 5000,
                 1.,
                 if i % 3 == 2 { vec![] } else { vec![p] },

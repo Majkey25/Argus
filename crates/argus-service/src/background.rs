@@ -274,6 +274,7 @@ impl Drop for RuleRunner {
 #[derive(Default)]
 struct Rates {
     previous: Option<Arc<NetworkFrame>>,
+    ready: bool,
     identities: HashMap<u32, ProcessBirthMs>,
     values: HashMap<u32, (ProcessBirthMs, u64, u64)>,
     old_scratch: HashMap<u32, (u64, u64, u64)>,
@@ -313,11 +314,13 @@ impl Rates {
             ))
         });
         if same_epoch.is_none() {
+            self.ready = false;
             self.values.clear();
         }
         if let Some(previous) = same_epoch
             && advance
         {
+            self.ready = true;
             self.old_scratch.clear();
             let old_reserve = previous.counters.len() + 32;
             if self.old_scratch.capacity() > old_reserve * 2 {
@@ -460,6 +463,11 @@ impl NetworkClient {
         ) {
             self.poller.trigger();
         }
+    }
+
+    /// A service reply can be a baseline even while the column is visible.
+    pub fn rates_ready(&self) -> bool {
+        self.rates.ready
     }
 
     /// Called only by the sampler; this never performs IPC or waits for it.
@@ -762,7 +770,9 @@ mod tests {
             })
         };
         rates.apply(sample("a", 1_000_000, 0), &mut processes);
+        assert!(!rates.ready);
         rates.apply(sample("a", 1_500_000, 500_000), &mut processes);
+        assert!(rates.ready);
         rates.apply(sample("a", 1_999_000, 999_000), &mut processes);
         assert_eq!(processes[0].net_sent, 1_000_000);
         rates.apply(sample("a", 1_999_000, 999_000), &mut processes);
@@ -771,7 +781,9 @@ mod tests {
         assert_eq!(processes[0].net_sent, 1_000_000);
         rates.apply(sample("a", 2_500_000, 999_000), &mut processes);
         assert_eq!(processes[0].net_sent, 0);
+        assert!(rates.ready);
         rates.apply(sample("b", 10, 0), &mut processes);
+        assert!(!rates.ready);
         assert_eq!(processes[0].net_sent, 0);
     }
 

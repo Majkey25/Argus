@@ -702,6 +702,7 @@ fn replay(
     // Make optional readings measurable on desktops without batteries or service sensors.
     // Disjoint leaders exercise all six resource rankings.
     for s in &mut snapshots {
+        s.process_network = true;
         if s.hardware.cpu_sensors.is_none() {
             s.hardware.cpu_sensors = Some(CpuSensors {
                 core_voltage: Some(1.1),

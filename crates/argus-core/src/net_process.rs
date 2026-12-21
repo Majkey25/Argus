@@ -499,6 +499,7 @@ const MAX_RATE_INTERVAL: Duration = Duration::from_secs(35);
 #[derive(Default)]
 struct RateWindow {
     last: Option<Instant>,
+    ready: bool,
     identities: HashMap<u32, ProcessBirthMs>,
     values: HashMap<u32, (ProcessBirthMs, u64, u64)>,
 }
@@ -524,6 +525,7 @@ impl RateWindow {
             // System sleep/hibernate or prolonged stall: drop stale counters
             // instead of diluting rates over hours of inactivity.
             take();
+            self.ready = false;
             self.values.clear();
             self.identities = identities.collect();
             self.last = Some(now);
@@ -544,6 +546,7 @@ impl RateWindow {
             .collect();
         self.identities = current;
         self.last = Some(now);
+        self.ready = true;
     }
 
     fn value(&self, pid: u32, created: ProcessBirthMs) -> (u64, u64) {
@@ -700,6 +703,10 @@ impl NetworkTracker {
             lost: (0, 0),
             flusher,
         })
+    }
+
+    pub(crate) fn rates_ready(&self) -> bool {
+        self.rates.ready
     }
 
     /// Apply a complete network measurement, retaining it between faster UI
@@ -1210,10 +1217,12 @@ mod tests {
         rates.sample(at + Duration::from_millis(250), ids.into_iter(), || {
             panic!("early read drained the ETW buffer")
         });
+        assert!(!rates.ready);
         rates.sample(at + Duration::from_millis(500), ids.into_iter(), || {
             HashMap::from([(42, (1000, 2000))])
         });
         assert_eq!(rates.value(42, b10), (2000, 4000));
+        assert!(rates.ready);
         rates.sample(at + Duration::from_millis(750), ids.into_iter(), || {
             panic!("early read drained the ETW buffer")
         });
@@ -1228,6 +1237,11 @@ mod tests {
             HashMap::new,
         );
         assert_eq!(rates.value(42, b10), (0, 0));
+        assert!(rates.ready);
+        rates.sample(at + Duration::from_secs(40), ids.into_iter(), HashMap::new);
+        assert!(!rates.ready);
+        rates.sample(at + Duration::from_secs(41), ids.into_iter(), HashMap::new);
+        assert!(rates.ready);
     }
 
     #[test]

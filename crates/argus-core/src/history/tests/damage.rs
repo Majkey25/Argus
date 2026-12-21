@@ -579,7 +579,7 @@ fn randomly_damaged_raw_merged_and_watch_files_are_read_and_reopened_without_pan
             p1.disk_read = Some(4096 * (i as u64 % 5));
             p1.net_received = (i as u64) * 1500;
             let p2 = proc(22, "beta.exe", 3.25, 8192 * 64);
-            rec.record(&snapshot(
+            rec.record(&snap_with_procs(
                 base_ts + i * FRAME_MS,
                 (i % 95) as f32,
                 vec![p1, p2],
