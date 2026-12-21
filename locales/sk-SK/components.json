@@ -34,6 +34,7 @@
     "show": {
       "title": "Zobraziť ikonu v oblasti oznámení",
       "desc": "Po vypnutí tejto možnosti zostane Argus spustený na pozadí. Vzorkovanie, ukladanie histórie a uplatňovanie pravidiel budú pokračovať.",
+      "exits": "Skrytie ikony neovplyvní vzorkovanie, zaznamenávanie histórie ani uplatňovanie pravidiel. Po zatvorení okna sa Argus ukončí a nezostane spustený na pozadí.",
       "onlyRelaunch": "Globálna klávesová skratka aj monitory na paneli úloh a pracovnej ploche sú vypnuté. Po zatvorení okna ho znova otvoríte iba opätovným spustením aplikácie Argus."
     },
     "hide": {
@@ -41,6 +42,17 @@
       "confirm": "Skryť ikonu",
       "body": "Po skrytí ikony otvoríte okno opätovným spustením aplikácie Argus. Vzorkovanie a uplatňovanie pravidiel budú na pozadí pokračovať ako zvyčajne.",
       "toast": "Ikona v oblasti oznámení je skrytá. Kedykoľvek ju môžete znova zobraziť na stránke Súčasti."
+    },
+    "closeQuit": {
+      "title": "Ukončiť aplikáciu Argus?",
+      "body": {
+        "both": "Spolu s aplikáciou Argus sa zatvoria aj monitory na paneli úloh a na pracovnej ploche. Výberom možnosti „Ponechať na pozadí“ zapnete nastavenie „Po zatvorení okna pokračovať na pozadí“.",
+        "taskbar": "Spolu s aplikáciou Argus sa zatvorí aj monitor na paneli úloh. Výberom možnosti „Ponechať na pozadí“ zapnete nastavenie „Po zatvorení okna pokračovať na pozadí“.",
+        "desktop": "Spolu s aplikáciou Argus sa zatvorí aj monitor na pracovnej ploche. Výberom možnosti „Ponechať na pozadí“ zapnete nastavenie „Po zatvorení okna pokračovať na pozadí“."
+      },
+      "keep": "Ponechať na pozadí",
+      "quit": "Napriek tomu ukončiť",
+      "dontAsk": "Viac sa nepýtať"
     }
   },
   "metrics": {
@@ -276,8 +288,9 @@
     },
     "style": {
       "title": "Štýl",
-      "desc": "Štýly Krivky, Kapsuly a Veľké čísla potrebujú miesto na dva riadky textu. Na nižšom paneli úloh sa zobrazia ako menovky.",
+      "desc": "Štýly Krivky, Dvojriadkové krivky, Kapsuly a Veľké čísla potrebujú miesto na dva riadky textu. Na nižšom paneli úloh sa zobrazia ako menovky.",
       "labels": "Menovky",
+      "graphs": "Dvojriadkové krivky",
       "curves": "Krivky",
       "capsules": "Kapsuly",
       "figures": "Veľké čísla"

@@ -1,9 +1,11 @@
 use super::*;
+mod close_quit;
 mod file_lock;
 mod frame;
 pub(in crate::frontend) mod hide_tray;
 pub(in crate::frontend) mod inspector;
 mod outcomes;
+pub(in crate::frontend) mod portable_cleanup;
 mod presence;
 mod process_actions;
 mod run_task;
@@ -90,6 +92,22 @@ impl Desktop {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        self.ask_with_alt(title, body, confirm, danger, then, None, window, cx);
+    }
+
+    /// Asks before `then`, with an optional leading secondary action `alt`.
+    #[allow(clippy::too_many_arguments)]
+    pub(in crate::frontend) fn ask_with_alt(
+        &mut self,
+        title: String,
+        body: String,
+        confirm: String,
+        danger: bool,
+        then: impl Fn(&mut Desktop, &mut Window, &mut Context<Desktop>) + 'static,
+        alt: Option<(String, widgets::Handler)>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         let args = json!({});
         self.present(
             Modal {
@@ -103,6 +121,7 @@ impl Desktop {
                     label: confirm,
                     danger,
                     then: Rc::new(then),
+                    alt,
                 }),
                 shell: None,
             },
@@ -380,6 +399,16 @@ impl Desktop {
                 label("components.tray.hide.body"),
                 Some((label("components.tray.hide.confirm"), false)),
             ),
+            "closeQuit" => (
+                label("components.tray.closeQuit.title"),
+                label(close_quit::body_key(&args)),
+                Some((label("components.tray.closeQuit.keep"), false)),
+            ),
+            "portableCleanup" => (
+                label("settings.portableCleanup.dialogTitle"),
+                String::new(),
+                None,
+            ),
             "onboarding" => (
                 label("settings.about.onboarding.title"),
                 String::new(),
@@ -485,6 +514,7 @@ impl Desktop {
                             this.confirm_dialog(window, cx)
                         },
                     ),
+                    alt: None,
                 }),
                 shell: None,
             },
@@ -552,6 +582,7 @@ impl Desktop {
             .map(|a| a.label.clone())
             .unwrap_or_else(|| label("common.close"));
         let danger = ask.as_ref().is_some_and(|a| a.danger);
+        let alt = ask.as_ref().and_then(|a| a.alt.clone());
         dialog
             .child(
                 self.dialog_body(id).child(
@@ -582,6 +613,24 @@ impl Desktop {
             .footer(
                 self.measure(id, 1).child(
                     self.dialog_footer()
+                        .flex_wrap()
+                        .when_some(alt, |d, (alt_label, alt_then)| {
+                            d.child(
+                                self.btn(
+                                    format!("modal-{id}-alt"),
+                                    alt_label,
+                                    Some("ExternalIcon"),
+                                    Tone::Plain,
+                                )
+                                .on_click(cx.listener(
+                                    move |this, _, window, cx| {
+                                        this.close_overlay(window, cx);
+                                        alt_then(this, window, cx);
+                                    },
+                                )),
+                            )
+                            .child(div().flex_1())
+                        })
                         .child(
                             self.btn(
                                 format!("modal-{id}-confirm"),
@@ -721,6 +770,11 @@ impl Desktop {
             ModalKind::SignOut => {
                 self.close_overlay(window, cx);
                 self.sign_out_user(args.clone(), window, cx);
+                return;
+            }
+            ModalKind::CloseQuit => {
+                self.close_overlay(window, cx);
+                self.keep_running(window, cx);
                 return;
             }
             ModalKind::HideTray => {

@@ -247,6 +247,7 @@
     "moment": "Procesy · {time}",
     "range": "Procesy · {range}",
     "pid": "PID {pid}",
+    "lastSeen": "Keď Argus naposledy zaznamenal spustený program: {mark}",
     "loading": "Načítava sa…",
     "modeMoment": "Okamih",
     "modeRange": "Rozsah",

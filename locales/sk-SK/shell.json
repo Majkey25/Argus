@@ -80,6 +80,9 @@
     },
     "list": {
       "label": "Zoznam"
+    },
+    "treemap": {
+      "label": "Rozdelenie"
     }
   },
   "status": {
@@ -106,7 +109,7 @@
   },
   "portable": {
     "title": "Používate prenosnú verziu",
-    "body": "Prenosná verzia neponúka aktualizácie priamo v aplikácii, odkaz v ponuke Štart ani položku na odinštalovanie. Službu neaktualizuje automaticky. Na každodenné používanie odporúčame nainštalovanú verziu. Nastavenia a história sa zachovajú.",
+    "body": "Prenosná verzia neponúka aktualizácie priamo v aplikácii, odkaz v ponuke Štart ani položku na odinštalovanie v systéme Windows. Ak ste zapli službu so zvýšenými oprávneniami, spúšťanie ako správca alebo nahradenie Správcu úloh, pred odstránením spustiteľného súboru vyberte v nastaveniach možnosť „Vyčistiť systémové súčasti“. Na každodenné používanie odporúčame nainštalovanú verziu. Nastavenia a história sa zachovajú.",
     "website": "Stiahnuť z webovej lokality",
     "github": "Stiahnuť z GitHubu"
   },

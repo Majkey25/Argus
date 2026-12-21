@@ -11,8 +11,7 @@
     "selectTip": "Vyberte aplikáciu alebo proces a zobrazia sa podrobnosti. Ak chcete výber zrušiť, vyberte tú istú položku znova.",
     "closeTip": "Tablu zbalíte pomocou ikony {icon} na paneli s nástrojmi stránky.",
     "tips": "Tipy",
-    "tipsCollapse": "Zbaliť tipy",
-    "tipsExpand": "Rozbaliť tipy",
+    "tipsDismiss": "Viac nezobrazovať tipy",
     "cpu": "Procesor",
     "cores": {
       "one": "{count} jadro",
@@ -61,7 +60,7 @@
     "totals": "Súhrny",
     "location": "Umiestnenie súboru",
     "commandLine": "Príkazový riadok",
-    "version": "Verzia súboru"
+    "version": "Verzia a podpis"
   },
   "parent": "Nadradený proces",
   "parentLink": "{name} ({pid})",
@@ -138,5 +137,22 @@
     "wait": "Kód dôvodu čakania",
     "cpu": "Čas CPU (ms)",
     "switches": "Prepnutia kontextu"
+  },
+  "signature": {
+    "verified": "Overený",
+    "signed": "Overený · {signer}",
+    "catalog": " (podpis v katalógu systému Windows)",
+    "package": "Balík aplikácie",
+    "packageOf": "Balík aplikácie · {signer}",
+    "installed": " (overil systém Windows pri inštalácii)",
+    "offline": "Podpis zodpovedá obsahu súboru a tento počítač dôveruje certifikátu. Overenie prebieha v tomto počítači. Argus cez internet nezisťuje, či bola platnosť certifikátu zrušená.",
+    "invalid": "Neplatný podpis: {reason}",
+    "modified": "súbor sa po podpísaní zmenil",
+    "untrusted": "tento počítač nedôveruje certifikátu",
+    "expired": "platnosť certifikátu uplynula",
+    "damaged": "údaje podpisu alebo certifikát nespĺňajú požiadavky",
+    "unconfirmed": "Nedá sa potvrdiť",
+    "unconfirmedHint": "Súbor má digitálny podpis, ale v tomto počítači chýbajú nadradené certifikáty potrebné na jeho overenie. Argus ich nesťahuje z internetu.",
+    "checking": "Overuje sa…"
   }
 }

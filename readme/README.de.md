@@ -120,6 +120,12 @@ Die aktuelle Version steht unter [GitHub Releases](https://github.com/Ray-lea/Ar
 
 Die Unterschiede zwischen installierter und portabler Version, die Prüfung der Downloads und Updates beschreibt [Installation und Updates](../docs-en/start/install.md) auf Englisch.
 
+## 🔒 Datenschutz
+
+Argus verarbeitet Daten zu Prozessen, Hardware, Netzwerkverbindungen und Ressourcennutzung lokal. Einstellungen, Verlauf und Diagnoseprotokolle bleiben auf dem Gerät. Argus verwendet keine Nutzungstelemetrie, kein Werbetracking und keine automatischen Absturzberichte.
+
+Wie Argus bei Updates, Treiberdownloads, externen Diensten und Rückmeldungen mit Daten umgeht, erläutert die [Datenschutzerklärung](../PRIVACY.md#english) ([简体中文](../PRIVACY.md#简体中文)).
+
 <a id="system-requirements"></a>
 
 ## 💻 Systemanforderungen
@@ -176,7 +182,7 @@ Fragen zur Nutzung können in [GitHub Discussions](https://github.com/Ray-lea/Ar
 Voraussetzungen:
 
 - Rust-Toolchain `stable-x86_64-pc-windows-msvc` oder `stable-aarch64-pc-windows-msvc`, Version 1.100.0 oder neuer.
-- Node.js 26.x ab 26.15.0 oder 24.x LTS ab 24.24.0 sowie pnpm 12.29.0.
+- Node.js 26.x ab 26.15.0 oder 24.x LTS ab 24.24.0 sowie pnpm 12.30.1.
 - Visual Studio Build Tools mit der Workload „Desktopentwicklung mit C++“.
 
 Im Stammverzeichnis des Repositorys mit PowerShell ausführen:
@@ -202,22 +208,6 @@ Veröffentlichte Änderungen stehen im [Änderungsprotokoll](../changelog/de-DE.
 
 - [ ] **Weitere Hardwaresensoren**: Unterstützung zusätzlicher Consumer-Hardware über den offiziellen PawnIO-Treiber; siehe [Hardwareabdeckung](../docs-en/guide/hardware-data.md) auf Englisch.
 - [ ] **Erweiterte Tastenkombinationen**: linke und rechte Modifikatortasten unterscheiden sowie Kombinationen nur aus Modifikatoren oder aus zwei gewöhnlichen Tasten unterstützen.
-
-<a id="code-signing-policy"></a>
-
-## 🔐 Richtlinie zur Codesignierung
-
-Die kostenlose Codesignierung wird von [SignPath.io](https://about.signpath.io/) bereitgestellt, das Zertifikat von der [SignPath Foundation](https://signpath.org/).
-
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-Testsignierung ist integriert. Offizielle Veröffentlichungen werden derzeit ohne Windows-Authenticode-Signaturen ausgeliefert. Sobald die Produktionssignierung aktiviert ist, umfasst sie die Argus-Anwendung, Task-Manager-Hilfsprogramme sowie Deinstallations- und Installationsprogramme, die GitHub Actions aus dem Quellcode dieses Repositorys erstellt. Mitgelieferte Drittprogramme behalten ihre ursprünglichen Signaturen.
-
-- **Codepflege und Reviews**: [@Ray-lea](https://github.com/Ray-lea), zuständig für die Pflege des Codes und die Prüfung externer Beiträge.
-- **Freigaben**: [@Ray-lea](https://github.com/Ray-lea), zuständig für die manuelle Genehmigung jeder Produktionssignierung.
-- **Datenschutzrichtlinie**: [English](../PRIVACY.md#english) · [简体中文](../PRIVACY.md#简体中文). Beschreibt standardmäßig aktivierte Updateprüfungen, Proxy-Ausweichrouten, PawnIO-Downloads bei Bedarf, freiwillige Rückmeldungen und die Datenverarbeitung durch Dritte.
-
-Updates innerhalb der Anwendung verwenden einen separaten Minisign-Veröffentlichungsschlüssel zur Prüfung von Installationspaketen und Versionsnummern. Windows Authenticode identifiziert den Unterzeichner einer ausführbaren Datei.
 
 <a id="acknowledgements"></a>
 

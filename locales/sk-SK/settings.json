@@ -60,6 +60,7 @@
     "autostart": {
       "title": "Spustiť pri prihlásení do systému Windows",
       "desc": "Argus sa spustí na pozadí v oblasti oznámení.",
+      "portableNote": "Prenosná verzia pridá cestu k tomuto spustiteľnému súboru do zoznamu pri spustení. Pred presunutím alebo odstránením súboru túto možnosť vypnite.",
       "error": "Nastavenie spustenia sa nepodarilo zmeniť: {error}"
     },
     "startPage": {
@@ -72,8 +73,9 @@
       "default": "Otvoriť predvolenú stránku"
     },
     "closeToTray": {
-      "title": "Po zatvorení ponechať v oblasti oznámení",
-      "desc": "Aj keď je Argus skrytý, zaznamenávanie histórie a pravidlá naďalej fungujú.",
+      "title": "Po zatvorení okna pokračovať na pozadí",
+      "desc": "Po zatvorení okna zostane Argus spustený na pozadí. Monitory na paneli úloh a na pracovnej ploche budú naďalej fungovať. Zaznamenávanie histórie a uplatňovanie pravidiel budú pokračovať.",
+      "off": "Po zatvorení okna sa Argus ukončí. Zatvoria sa aj monitory na paneli úloh a na pracovnej ploche a zastaví sa zaznamenávanie histórie aj uplatňovanie pravidiel.",
       "error": "Nastavenie sa nepodarilo uložiť: {error}"
     }
   },
@@ -216,6 +218,7 @@
     "install": {
       "title": "Povoliť službu so zvýšenými oprávneniami?",
       "body": "Služba na pozadí sa spúšťa spolu so systémom Windows a aktuálnemu kontu systému Windows umožňuje bez ďalších žiadostí o povolenie:\n· ukončiť, pozastaviť alebo obnoviť procesy ktoréhokoľvek používateľa (okrem kritických systémových procesov) a zmeniť ich prioritu, priradené jadrá CPU a režim efektivity,\n· spustiť, zastaviť a odstrániť ľubovoľnú službu systému Windows a zmeniť jej typ spustenia vrátane služieb bezpečnostného softvéru a služby Windows Update,\n· ukončiť ľubovoľné pripojenie TCP cez IPv4 a zobraziť zámky súborov, sieťovú prevádzku, čítanie z disku a zápis na disk pre každý proces,\n· získať údaje SMART diskov a údaje zo snímačov jadra (iba na čítanie).\n\nSlužbu môžu volať aj iné programy spustené pod týmto kontom, čím v praxi získajú časť oprávnení správcu. Službu nainštalujte iba pod osobným kontom. Inštalácia vyžaduje oprávnenia správcu. Službu môžete kedykoľvek odinštalovať v nastaveniach.",
+      "portableWarning": "Používate prenosnú verziu, ktorá v systéme Windows nemá položku na odinštalovanie. Pri inštalácii sa v priečinku Program Files\\Argus Privileged zaregistruje služba, ktorá sa bude spúšťať spolu so systémom Windows. Pred odstránením tohto súboru v nastaveniach odinštalujte službu alebo vyberte možnosť „Vyčistiť systémové súčasti“. Na každodenné používanie odporúčame nainštalovanú verziu.",
       "action": "Nainštalovať a povoliť"
     },
     "uninstall": {
@@ -252,7 +255,8 @@
     "desc": "Skratka Ctrl+Shift+Esc a ďalšie skratky Správcu úloh budú otvárať Argus.",
     "confirm": {
       "title": "Nahradiť Správcu úloh?",
-      "body": "Skratka Ctrl+Shift+Esc aj ostatné spôsoby spustenia Správcu úloh otvoria Argus. Zmena platí pre celý počítač. V ostatných kontách sa naďalej otvorí Správca úloh systému Windows. Zapnutie vyžaduje oprávnenia správcu. Ak sa Argus nespustí, pokúsi sa otvoriť vstavaného Správcu úloh. Ponechajte si samostatný nástroj na obnovenie, aby ste mohli zmenu vrátiť aj v prípade, že sa rozhranie alebo služba nedá spustiť."
+      "body": "Skratka Ctrl+Shift+Esc aj ostatné spôsoby spustenia Správcu úloh otvoria Argus. Zmena platí pre celý počítač. V ostatných kontách sa naďalej otvorí Správca úloh systému Windows. Zapnutie vyžaduje oprávnenia správcu. Ak sa Argus nespustí, pokúsi sa otvoriť vstavaného Správcu úloh. Ponechajte si samostatný nástroj na obnovenie, aby ste mohli zmenu vrátiť aj v prípade, že sa rozhranie alebo služba nedá spustiť.",
+      "portableWarning": "Používate prenosnú verziu, ktorá v systéme Windows nemá položku na odinštalovanie. Kým je zapnuté nahradenie Správcu úloh, neodstraňujte tento spustiteľný súbor ani priečinok Argus Privileged. Prestali by fungovať skratky Správcu úloh. Najprv obnovte Správcu úloh systému Windows alebo vyberte možnosť „Vyčistiť systémové súčasti“."
     },
     "enable": "Povoliť nahradenie",
     "restore": "Obnoviť Správcu úloh systému Windows",
@@ -305,19 +309,24 @@
       "numbered": "{name} #{index}",
       "unavailable": "{name} (nedostupný)",
       "error": "GPU na vykresľovanie sa nepodarilo zmeniť: {error}"
+    },
+    "taskManager": {
+      "title": "Plynulé zobrazenie okna pri použití skratiek Správcu úloh",
+      "desc": "Okno sa plynulo zobrazí aj pri otvorení aplikácie Argus pomocou skratky Ctrl+Shift+Esc, kontextovej ponuky panela úloh alebo inej skratky Správcu úloh. Ak túto možnosť vypnete, okno sa zobrazí ihneď, aj keď systém reaguje pomaly."
     }
   },
   "data": {
     "intervalDesc": "Kratšie intervaly umožňujú zobraziť podrobnejšie grafy, ale samotná aplikácia Argus potom spotrebuje viac prostriedkov.",
     "minimized": {
-      "title": "Frekvencia obnovovania po minimalizovaní"
+      "title": "Frekvencia obnovovania po minimalizovaní",
+      "desc": "Platí, keď je okno minimalizované na paneli úloh. Dlhšie intervaly znižujú záťaž na pozadí, ale úmerne spomaľujú uplatňovanie pravidiel na nové procesy aj vzorkovanie pre históriu."
     },
     "tray": {
-      "title": "Frekvencia obnovovania v oblasti oznámení"
+      "title": "Frekvencia obnovovania v oblasti oznámení",
+      "desc": "Platí, keď je Argus spustený na pozadí so zatvoreným oknom alebo je skrytý v oblasti oznámení. Nevzťahuje sa na minimalizované okno. Dlhšie intervaly znižujú záťaž na pozadí, ale úmerne spomaľujú uplatňovanie pravidiel na nové procesy aj vzorkovanie pre históriu."
     },
     "background": {
       "error": "Frekvenciu obnovovania sa nepodarilo uložiť: {error}",
-      "desc": "Dlhšie intervaly znižujú záťaž na pozadí, ale úmerne spomaľujú uplatňovanie pravidiel na nové procesy aj vzorkovanie pre históriu.",
       "fastHint": "Intervaly kratšie ako 5 sekúnd zvyšujú využitie CPU na pozadí a spotrebu energie."
     },
     "releaseHidden": {
@@ -435,6 +444,7 @@
         "default": "(predvolené)",
         "open": "Otvoriť",
         "change": "Zmeniť…",
+        "pick": "Vyberte priečinok na ukladanie histórie",
         "reset": "Obnoviť predvolené umiestnenie",
         "new": "Nové umiestnenie",
         "records": "Presunúť aj existujúce záznamy ({size}). V opačnom prípade sa v novom umiestnení začne zaznamenávať odznova",
@@ -577,6 +587,7 @@
     "notify": {
       "title": "Upozorniť ma na dostupnú aktualizáciu",
       "desc": "Keď je okno skryté v oblasti oznámení alebo nie je v popredí, na novú verziu upozorní oznámenie systému Windows. Kliknutím naň zobrazíte novinky. Po vypnutí sa upozornenie zobrazí iba v okne aplikácie.",
+      "manual": "Automatické vyhľadávanie aktualizácií je vypnuté. Upozornenie na novú verziu sa zobrazí iba po kliknutí na možnosť „Vyhľadať aktualizácie“.",
       "trayHidden": "Ikona v oblasti oznámení je skrytá. Upozornenie na novú verziu sa zobrazí po otvorení okna."
     }
   },
@@ -680,7 +691,12 @@
     "preparing": "Pripravuje sa ovládač. Ak sa zobrazí výzva na udelenie oprávnení správcu, potvrďte ju. Pri prvej inštalácii sa stiahne balík.",
     "needService": "Najprv nainštalujte službu so zvýšenými oprávneniami a potom zapnite túto možnosť.",
     "driverUnavailable": "Ovládač PawnIO nie je k dispozícii alebo sa k nemu nedá získať prístup. Kliknutím na možnosť „Opraviť ovládač“ ho môžete znova skontrolovať, preinštalovať alebo spustiť.",
-    "moduleRejected": "Ovládač PawnIO odmietol modul snímačov. Kliknutím na možnosť „Opraviť ovládač“ môžete skontrolovať alebo aktualizovať oficiálny ovládač."
+    "moduleRejected": "Ovládač PawnIO odmietol modul snímačov. Kliknutím na možnosť „Opraviť ovládač“ môžete skontrolovať alebo aktualizovať oficiálny ovládač.",
+    "portableConfirm": {
+      "title": "Zapnúť snímače jadra v prenosnej verzii?",
+      "body": "Pri zapnutí snímačov jadra sa v prípade potreby nainštaluje zdieľaný systémový ovládač PawnIO. Môžu ho používať aj iné programy na monitorovanie hardvéru, preto sa PawnIO pri vypnutí tejto možnosti ani pri odstránení prenosnej verzie neodinštaluje. Ak ho už nepotrebujete, otvorte v systéme Windows Nastavenia → Aplikácie a odinštalujte ho samostatne.",
+      "confirm": "Pokračovať"
+    }
   },
   "administrator": {
     "title": "Spustiť ako správca",
@@ -693,7 +709,12 @@
     "currentAdmin": "Aktuálny proces: správca",
     "currentStandard": "Aktuálny proces: štandardné oprávnenia",
     "restart": "Po prepnutí sa Argus reštartuje. Nastavenia a história sa zachovajú.",
-    "afterOnboarding": "Po udelení oprávnenia pokračujte v nastavovaní. Po jeho dokončení sa Argus reštartuje s vybratými oprávneniami."
+    "afterOnboarding": "Po udelení oprávnenia pokračujte v nastavovaní. Po jeho dokončení sa Argus reštartuje s vybratými oprávneniami.",
+    "portableConfirm": {
+      "title": "Povoliť spúšťanie prenosnej verzie ako správca?",
+      "body": "V Plánovači úloh sa natrvalo zaregistruje úloha a v priečinku Program Files\\Argus Privileged sa uloží chránená kópia aplikácie. Prenosná verzia nemá v systéme Windows položku na odinštalovanie. Pred presunutím alebo odstránením tohto súboru vypnite túto možnosť alebo vyberte možnosť „Vyčistiť systémové súčasti“. Na každodenné používanie odporúčame nainštalovanú verziu.",
+      "confirm": "Napriek tomu povoliť"
+    }
   },
   "appearance": {
     "scaleTitle": "Mierka rozhrania",
@@ -803,5 +824,50 @@
   },
   "confirmEnd": {
     "title": "Vyžadovať potvrdenie pred ukončením úlohy"
+  },
+  "portable": {
+    "useInstaller": "Stiahnuť inštalátor"
+  },
+  "portableCleanup": {
+    "title": "Odstrániť prenosnú verziu",
+    "desc": "Pred odstránením spustiteľného súboru môžete v jednom kroku obnoviť Správcu úloh, odinštalovať službu so zvýšenými oprávneniami a odstrániť naplánovanú úlohu aj položku pri spustení.",
+    "activeSummary": "Aktívne položky: {items}. Pred odstránením súboru ich vyčistite, aby v systéme nezostali služby na pozadí ani nefunkčné skratky Správcu úloh.",
+    "cleanSummary": "Žiadne systémové súčasti nie sú aktívne. Môžete ukončiť aplikáciu Argus a spustiteľný súbor hneď odstrániť.",
+    "open": "Vyčistiť systémové súčasti",
+    "dialogTitle": "Vyčistiť systémové súčasti prenosnej verzie",
+    "dialogLead": "Aktívne systémové položky sa obnovia alebo odstránia v bezpečnom poradí. V prípade potreby sa raz zobrazí výzva na udelenie oprávnení správcu.",
+    "statusWillRestore": "Obnoví sa Správca úloh systému Windows",
+    "statusWillUninstall": "Služba sa zastaví a odstráni spolu s chránenými súbormi",
+    "statusWillRemove": "Odstráni sa",
+    "statusDeletePending": "Čaká sa, kým systém Windows dokončí odstránenie",
+    "statusNotEnabled": "Vypnuté",
+    "statusChecking": "Kontroluje sa…",
+    "pawnioNote": "Zdieľaný ovládač PawnIO sa pri čistení neodinštaluje. Ak ho nepoužíva žiadny iný program, otvorte v systéme Windows Nastavenia → Aplikácie a odinštalujte ho samostatne.",
+    "openApps": "Otvoriť nastavenia aplikácií",
+    "deleteData": "Odstrániť aj nastavenia, históriu a diagnostické denníky",
+    "deleteDataHint": "Natrvalo sa odstránia priečinky s konfiguráciou a históriou tohto konta.",
+    "run": "Vyčistiť",
+    "running": "Prebieha čistenie systémových súčastí. Ak sa zobrazí výzva na udelenie oprávnení správcu, potvrďte ju…",
+    "doneTitle": "Systémové súčasti sa vyčistili",
+    "doneBody": "Teraz môžete ukončiť aplikáciu Argus a odstrániť spustiteľný súbor prenosnej verzie.",
+    "doneDeletePending": "Služba so zvýšenými oprávneniami je označená na odstránenie. Systém Windows dokončí jej odstránenie po zatvorení programov, ktoré ju zobrazujú, alebo po reštartovaní systému. Už teraz môžete ukončiť aplikáciu Argus a odstrániť spustiteľný súbor prenosnej verzie.",
+    "doneCopyLocked": "Služba aj naplánovaná úloha sa odstránili a Správca úloh systému Windows sa obnovil. Práve spustená chránená kópia sa odstráni pri ďalšom reštartovaní systému Windows. Už teraz môžete ukončiť aplikáciu Argus a odstrániť spustiteľný súbor prenosnej verzie.",
+    "doneDataLeft": "Niektoré súbory v týchto priečinkoch sa ešte používajú. Po ukončení aplikácie Argus ich môžete odstrániť manuálne: {paths}",
+    "nothingToClean": "Žiadne systémové súčasti netreba čistiť. Môžete ukončiť aplikáciu Argus a spustiteľný súbor hneď odstrániť.",
+    "revealAndQuit": "Zobraziť súbor a ukončiť",
+    "quitOnly": "Ukončiť aplikáciu Argus",
+    "failed": "Čistenie zlyhalo: {error}"
+  },
+  "nameMarks": {
+    "title": "Značky pri názvoch",
+    "desc": "Na stránkach Procesy a História sa za názvom programu zobrazia značky s údajmi o jeho stave a vlastnostiach.",
+    "hung": "Programy, ktoré neodpovedajú",
+    "hungDesc": "Značka sa zobrazí, keď okno procesu prestane odpovedať. Pozastavené procesy sa neoznačujú.",
+    "x86": "32-bitové programy",
+    "elevated": "Programy spustené s oprávneniami správcu",
+    "elevatedDesc": "Označia sa iba nesystémové procesy v relácii používateľa.",
+    "signature": "Digitálny podpis",
+    "signatureDesc": "Označí programy bez podpisu alebo s neplatným podpisom. Po vypnutí tejto možnosti sa podpisy overujú iba vtedy, keď je zobrazený stĺpec „Digitálny podpis“ alebo sú otvorené podrobnosti.",
+    "summary": "Zapnuté: {on} z {total}"
   }
 }

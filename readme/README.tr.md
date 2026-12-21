@@ -120,6 +120,12 @@ En son sürümü [GitHub Releases](https://github.com/Ray-lea/Argus/releases/lat
 
 Kurulu ve taşınabilir sürümler arasındaki farklar, indirme doğrulaması ve güncelleme yöntemleri için [Kurulum ve güncellemeler](../docs-en/start/install.md) (İngilizce) sayfasına bakın.
 
+## 🔒 Gizlilik politikası
+
+Argus işlemler, donanım, ağ bağlantıları ve kaynak kullanımıyla ilgili verileri cihazda işler. Ayarlar, geçmiş ve tanılama günlükleri cihazda saklanır. Argus kullanım telemetrisi toplamaz, reklam takibi yapmaz ve çökme raporlarını otomatik olarak göndermez.
+
+Güncellemeler, sürücü indirmeleri, harici hizmetler ve geri bildirim sırasında verilerin nasıl işlendiğini öğrenmek için [gizlilik politikasına](../PRIVACY.md#english) ([简体中文](../PRIVACY.md#简体中文)) bakın.
+
 <a id="system-requirements"></a>
 
 ## 💻 Sistem gereksinimleri
@@ -176,7 +182,7 @@ Kullanım sorularınızı [GitHub Discussions](https://github.com/Ray-lea/Argus/
 Ön koşullar:
 
 - Rust `stable-x86_64-pc-windows-msvc` veya `stable-aarch64-pc-windows-msvc` araç zinciri (1.100.0 veya üzeri)
-- Node.js 26.x (26.15.0 ve üzeri; 24.x LTS 24.24.0 ve üzeri de desteklenir) ve pnpm 12.29.0
+- Node.js 26.x (26.15.0 ve üzeri; 24.x LTS 24.24.0 ve üzeri de desteklenir) ve pnpm 12.30.1
 - Visual Studio Build Tools ("C++ ile masaüstü geliştirme" iş yükü)
 
 Depo kök dizininde PowerShell üzerinden şu komutları çalıştırın:
@@ -198,22 +204,6 @@ Yayımlanan değişiklikler için [değişiklik günlüğüne](../changelog/tr-T
 
 - [ ] **Genişletilmiş donanım sensörleri**: resmî PawnIO sürücüsü aracılığıyla tüketici donanımı sensör kapsamını genişletmeye devam etmek (bkz. [donanım kapsamı](../docs-en/guide/hardware-data.md), İngilizce)
 - [ ] **Genişletilmiş klavye kısayolları**: sol ve sağ değiştirici tuşları ayırt etmek ve yalnızca değiştirici tuşlardan veya iki normal tuştan oluşan bileşimleri desteklemek
-
-<a id="code-signing-policy"></a>
-
-## 🔐 Kod imzalama politikası
-
-Ücretsiz kod imzalama [SignPath.io](https://about.signpath.io/) tarafından, sertifika ise [SignPath Foundation](https://signpath.org/) tarafından sağlanmaktadır.
-
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-Test imzalama entegre edilmiştir; resmî sürümler şu anda Windows Authenticode imzaları olmadan yayımlanmaktadır. Üretim imzalaması etkinleştirildiğinde, bu deponun kaynak kodundan GitHub Actions tarafından derlenen Argus uygulamasını, Görev Yöneticisi yardımcılarını, kaldırıcıyı ve yükleyiciyi kapsayacaktır. Birlikte gelen üçüncü taraf programlar kendi özgün imzalarını korur.
-
-- **Kod sorumluları ve gözden geçirenler**: [@Ray-lea](https://github.com/Ray-lea), kodun bakımından ve dış katkıların incelenmesinden sorumludur.
-- **Onaylayanlar**: [@Ray-lea](https://github.com/Ray-lea), her üretim imzalama isteğini el ile onaylamaktan sorumludur.
-- **Gizlilik politikası**: [English](../PRIVACY.md#english) · [简体中文](../PRIVACY.md#简体中文). Varsayılan olarak etkin güncelleme denetimlerini, proxy yedeğini, isteğe bağlı PawnIO indirmelerini, gönüllü geri bildirimi ve üçüncü taraf veri işlemeyi kapsar.
-
-Uygulama içi güncellemeler, yükleyicileri ve sürüm numaralarını doğrulamak için ayrı bir Minisign sürüm anahtarı kullanır; Windows Authenticode ise bir yürütülebilir dosyanın imzalayıcısını tanımlar.
 
 ## 🙏 Teşekkürler
 

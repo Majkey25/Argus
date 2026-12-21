@@ -2,6 +2,7 @@
 //! IPC accepts only a snapshot request, never an address, module, or write.
 
 mod cpu;
+pub(crate) mod guard;
 mod memory;
 
 use crate::poller::HostSnapshotPoller;
@@ -334,7 +335,6 @@ impl SensorClient {
         if !enabled {
             self.disable();
             snapshot.hardware.cpu_sensors = None;
-            self.poller.clear_last();
             return;
         }
         let cadence = cadence.max(Duration::from_millis(500));
@@ -359,7 +359,7 @@ impl SensorClient {
             .as_ref()
             .is_some_and(|c| c.state == SensorState::Ready && c.memory_snapshot_available)
         {
-            snapshot.hardware.memory_sensors = self.memory.sample();
+            snapshot.hardware.memory_sensors = self.memory.sample(stale_after);
         } else {
             self.memory.reset();
         }

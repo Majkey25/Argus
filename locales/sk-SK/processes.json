@@ -1,4 +1,16 @@
 {
+  "treemap": {
+    "unattributed": "Nepriradené (jadro, vyrovnávacia a zdieľaná pamäť)",
+    "idle": "K dispozícii",
+    "mode": {
+      "cpu": "CPU",
+      "memory": "Pamäť",
+      "sideBySide": "Vedľa seba",
+      "stacked": "Pod sebou"
+    },
+    "other": "Ostatné",
+    "filtered": "Bez zhody"
+  },
   "visibility": {
     "toggle": "Skryť systémové procesy",
     "show": "Zobraziť systémové procesy",
@@ -362,6 +374,10 @@
     "type": {
       "label": "Typ",
       "title": "Kategória podľa Správcu úloh: aplikácia, proces na pozadí alebo proces systému Windows."
+    },
+    "signature": {
+      "label": "Digitálny podpis",
+      "title": "Zobrazuje, kto podpísal súbor programu, či je súbor nepodpísaný alebo či overenie podpisu zlyhalo."
     }
   },
   "noMatch": "Výrazu „{query}“ nezodpovedá žiadny proces",
@@ -625,6 +641,49 @@
       "extension": "Proces rozšírenia",
       "media": "Služba médií",
       "plugin": "Proces doplnku"
+    }
+  },
+  "marks": {
+    "hung": "Neodpovedá",
+    "hungFor": "Okno neodpovedá už približne {span}",
+    "hungMember": "Okno procesu {name} neodpovedá už približne {span}",
+    "hungCount": {
+      "one": "{count} proces má okno, ktoré neodpovedá už približne {span}",
+      "few": "{count} procesy majú neodpovedajúce okno, najdlhšie už približne {span}",
+      "many": "{count} procesu s neodpovedajúcim oknom, najdlhšie už približne {span}",
+      "other": "{count} procesov má neodpovedajúce okno, najdlhšie už približne {span}"
+    },
+    "x86": "32-bitový",
+    "x86Hint": "32-bitový program",
+    "x86Count": {
+      "one": "{count} 32-bitový proces",
+      "few": "{count} 32-bitové procesy",
+      "many": "{count} 32-bitového procesu",
+      "other": "{count} 32-bitových procesov"
+    },
+    "elevated": "Spustený s oprávneniami správcu",
+    "elevatedCount": {
+      "one": "{count} proces spustený s oprávneniami správcu",
+      "few": "{count} procesy spustené s oprávneniami správcu",
+      "many": "{count} procesu spusteného s oprávneniami správcu",
+      "other": "{count} procesov spustených s oprávneniami správcu"
+    },
+    "invalid": "Neplatný podpis",
+    "invalidHint": "Overenie digitálneho podpisu zlyhalo",
+    "invalidReason": "Overenie digitálneho podpisu zlyhalo: {reason}",
+    "invalidCount": {
+      "one": "{count} proces, pri ktorom zlyhalo overenie digitálneho podpisu",
+      "few": "{count} procesy, pri ktorých zlyhalo overenie digitálneho podpisu",
+      "many": "{count} procesu, pri ktorom zlyhalo overenie digitálneho podpisu",
+      "other": "{count} procesov, pri ktorých zlyhalo overenie digitálneho podpisu"
+    },
+    "unsigned": "Bez podpisu",
+    "unsignedHint": "Súbor programu nemá digitálny podpis, preto sa nedá potvrdiť jeho vydavateľ",
+    "unsignedCount": {
+      "one": "{count} proces spustený zo súboru bez digitálneho podpisu",
+      "few": "{count} procesy spustené zo súborov bez digitálneho podpisu",
+      "many": "{count} procesu spusteného zo súboru bez digitálneho podpisu",
+      "other": "{count} procesov spustených zo súborov bez digitálneho podpisu"
     }
   }
 }

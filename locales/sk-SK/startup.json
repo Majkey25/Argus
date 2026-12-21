@@ -18,7 +18,7 @@
     "title": "Odstrániť aplikáciu {name} zo zoznamu pri spustení?",
     "registry": "Položka „{entry}“ sa odstráni z umiestnenia {location}. Túto akciu nemožno vrátiť späť. Samotný program sa zachová.",
     "file": "Položka „{entry}“ v umiestnení {location} sa premiestni do Koša. Samotný program sa zachová.",
-    "program": "Položka „{entry}“ v umiestnení {location} sa premiestni do Koša. Tento súbor je samotný program alebo skript, ktorý sa spúšťa pri štarte systému.",
+    "program": "Položka „{entry}“ v umiestnení {location} sa premiestni do Koša. Tento súbor je samotný program alebo skript, ktorý sa spúšťa pri prihlásení.",
     "task": "Naplánovaná úloha „{entry}“ sa odstráni z Plánovača úloh. Túto akciu nemožno vrátiť späť. Samotný program sa zachová.",
     "done": "Aplikácia {name} sa odstránila zo zoznamu pri spustení.",
     "error": {
@@ -37,7 +37,8 @@
   "search": "Hľadať podľa názvu, vydavateľa alebo príkazu",
   "column": {
     "publisher": "Vydavateľ",
-    "location": "Umiestnenie"
+    "location": "Umiestnenie",
+    "trigger": "Spúšťač"
   },
   "missing": {
     "label": "Súbor chýba",
@@ -68,5 +69,13 @@
     "folder": "Priečinok Pri spustení",
     "package": "Balík aplikácie",
     "task": "Naplánovaná úloha"
+  },
+  "trigger": {
+    "boot": "Pri spustení systému",
+    "logon": "Pri prihlásení",
+    "time": "V určenom čase",
+    "daily": "Denne",
+    "weekly": "Týždenne",
+    "monthly": "Mesačne"
   }
 }
