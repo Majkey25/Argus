@@ -374,6 +374,10 @@
     "type": {
       "label": "Typ",
       "title": "Zařazení podle Správce úloh do jedné z kategorií Aplikace, Procesy na pozadí nebo Procesy Windows."
+    },
+    "signature": {
+      "label": "Digitální podpis",
+      "title": "Uvádí, kdo soubor programu podepsal, zda je soubor nepodepsaný nebo zda se podpis nepodařilo ověřit."
     }
   },
   "noMatch": "Výrazu „{query}“ neodpovídají žádné procesy",
@@ -637,6 +641,49 @@
       "extension": "Proces rozšíření",
       "media": "Služba médií",
       "plugin": "Proces modulu plug-in"
+    }
+  },
+  "marks": {
+    "hung": "Neodpovídá",
+    "hungFor": "Okno neodpovídá přibližně {span}",
+    "hungMember": "Okno aplikace {name} neodpovídá přibližně {span}",
+    "hungCount": {
+      "one": "U {count} procesu neodpovídá okno přibližně {span}",
+      "few": "U {count} procesů neodpovídá okno, nejdéle přibližně {span}",
+      "many": "U {count} procesu neodpovídá okno, nejdéle přibližně {span}",
+      "other": "U {count} procesů neodpovídá okno, nejdéle přibližně {span}"
+    },
+    "x86": "32 bitů",
+    "x86Hint": "32bitový program",
+    "x86Count": {
+      "one": "{count} 32bitový proces",
+      "few": "{count} 32bitové procesy",
+      "many": "{count} 32bitového procesu",
+      "other": "{count} 32bitových procesů"
+    },
+    "elevated": "Spuštěno jako správce",
+    "elevatedCount": {
+      "one": "{count} proces spuštěný jako správce",
+      "few": "{count} procesy spuštěné jako správce",
+      "many": "{count} procesu spuštěného jako správce",
+      "other": "{count} procesů spuštěných jako správce"
+    },
+    "invalid": "Neplatný podpis",
+    "invalidHint": "Ověření digitálního podpisu se nezdařilo",
+    "invalidReason": "Ověření digitálního podpisu se nezdařilo: {reason}",
+    "invalidCount": {
+      "one": "{count} proces s neplatným digitálním podpisem",
+      "few": "{count} procesy s neplatným digitálním podpisem",
+      "many": "{count} procesu s neplatným digitálním podpisem",
+      "other": "{count} procesů s neplatným digitálním podpisem"
+    },
+    "unsigned": "Bez podpisu",
+    "unsignedHint": "Soubor programu nemá digitální podpis, takže jeho vydavatele nelze ověřit",
+    "unsignedCount": {
+      "one": "{count} proces bez digitálního podpisu",
+      "few": "{count} procesy bez digitálního podpisu",
+      "many": "{count} procesu bez digitálního podpisu",
+      "other": "{count} procesů bez digitálního podpisu"
     }
   }
 }

@@ -857,5 +857,17 @@
     "revealAndQuit": "Zobrazit soubor a ukončit Argus",
     "quitOnly": "Jen ukončit Argus",
     "failed": "Odebrání se nezdařilo: {error}"
+  },
+  "nameMarks": {
+    "title": "Značky u názvů",
+    "desc": "Na stránkách Procesy a Historie se za názvem programu zobrazí značky jeho stavu a vlastností.",
+    "hung": "Programy, které neodpovídají",
+    "hungDesc": "Označí procesy, jejichž okno přestalo odpovídat. Pozastavené procesy vynechá.",
+    "x86": "32bitové programy",
+    "elevated": "Spuštěno jako správce",
+    "elevatedDesc": "Pouze nesystémové procesy v uživatelské relaci.",
+    "signature": "Digitální podpis",
+    "signatureDesc": "Označí programy bez podpisu nebo s neplatným podpisem. Po vypnutí se podpisy ověřují, jen když je vidět sloupec Digitální podpis nebo jsou otevřené podrobnosti.",
+    "summary": "Zapnuto {on} z {total}"
   }
 }

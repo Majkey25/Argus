@@ -681,7 +681,8 @@ impl Desktop {
                             .child(label("settings.portableCleanup.deleteDataHint")),
                     ),
             )
-            .child(wrap_anchor(delete_toggle, "portable-cleanup-delete-data"));
+            // The switch has its own test anchor. A long label can shift the row center off it.
+            .child(delete_toggle);
 
         let nothing_note = (!state.needs_cleanup() && !delete_data && !busy).then(|| {
             div()

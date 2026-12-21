@@ -849,5 +849,17 @@
     "revealAndQuit": "Mostrar arquivo e sair",
     "quitOnly": "Sair do Argus",
     "failed": "Falha na limpeza: {error}"
+  },
+  "nameMarks": {
+    "title": "Marcas ao lado dos nomes",
+    "desc": "Marca nas páginas Processos e Histórico, após o nome, o estado e o tipo de programa.",
+    "hung": "Programas que não respondem",
+    "hungDesc": "Quando uma janela do processo para de responder. Processos suspensos não são marcados.",
+    "x86": "Programas de 32 bits",
+    "elevated": "Executados como administrador",
+    "elevatedDesc": "Somente processos em sessões de usuário que não são processos do sistema.",
+    "signature": "Assinatura digital",
+    "signatureDesc": "Marca programas não assinados ou com assinatura inválida. Quando desativado, as assinaturas só são verificadas enquanto a coluna “Assinatura digital” é exibida ou os detalhes estão abertos.",
+    "summary": "{on} de {total} ativadas"
   }
 }

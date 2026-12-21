@@ -60,7 +60,7 @@
     "totals": "Součty",
     "location": "Umístění souboru",
     "commandLine": "Příkazový řádek",
-    "version": "Verze souboru"
+    "version": "Verze a podpis"
   },
   "parent": "Nadřazený proces",
   "parentLink": "{name} ({pid})",
@@ -137,5 +137,22 @@
     "wait": "Kód důvodu čekání",
     "cpu": "Čas CPU (ms)",
     "switches": "Přepnutí kontextu"
+  },
+  "signature": {
+    "verified": "Ověřeno",
+    "signed": "Ověřeno · {signer}",
+    "catalog": " (podpis v katalogu Windows)",
+    "package": "Balíček aplikace",
+    "packageOf": "Balíček aplikace · {signer}",
+    "installed": " (ověřeno systémem Windows při instalaci)",
+    "offline": "Podpis odpovídá souboru a tento počítač certifikátu důvěřuje. Ověření probíhá místně. Argus online nezjišťuje, jestli byl certifikát odvolán.",
+    "invalid": "Neplatný podpis: {reason}",
+    "modified": "soubor byl po podepsání změněn",
+    "untrusted": "tento počítač certifikátu nedůvěřuje",
+    "expired": "platnost certifikátu vypršela",
+    "damaged": "data podpisu nebo certifikát nelze přijmout",
+    "unconfirmed": "Nelze potvrdit",
+    "unconfirmedHint": "Soubor má digitální podpis, ale v tomto počítači chybějí certifikáty vydavatelů potřebné k jeho ověření. Argus je z internetu nestahuje.",
+    "checking": "Probíhá ověřování…"
   }
 }

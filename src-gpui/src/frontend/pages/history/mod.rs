@@ -11,6 +11,7 @@ mod axes;
 mod bar;
 mod chooser;
 mod lanes;
+mod marks;
 mod navigator;
 mod picker;
 mod readings;
@@ -812,20 +813,25 @@ impl Desktop {
                 state::Kinds::from_saved(&self.prefs.get::<Value>("history.kinds", Value::Null));
         }
         // Per name: whether one instance is an app, whether all are ones
-        // Task Manager lists as Windows' (`model::SectionKind::of`).
-        let mut by_name: HashMap<&str, (bool, bool)> = HashMap::new();
+        // Task Manager lists as Windows' (`model::SectionKind::of`), and
+        // what they tell of the program for the marks after the name.
+        let mut by_name: HashMap<&str, (bool, bool, state::Told)> = HashMap::new();
         for process in self.snapshot.as_ref().map_or(&[][..], |s| &s.processes) {
             let name = process.name.as_ref();
             if name.is_empty() {
                 continue;
             }
-            let entry = by_name.entry(name).or_insert((false, true));
+            let entry = by_name
+                .entry(name)
+                .or_insert((false, true, state::Told::default()));
             entry.0 |= process.in_apps();
             entry.1 &= process.windows_core;
+            entry.2.add(process);
         }
         let mut changed = false;
-        for (name, (app, windows)) in by_name {
+        for (name, (app, windows, told)) in by_name {
             changed |= self.perf.history.kinds.note(name, app, windows);
+            changed |= self.perf.history.kinds.note_marks(name, told);
         }
         if changed {
             self.prefs
