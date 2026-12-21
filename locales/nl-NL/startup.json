@@ -18,7 +18,7 @@
     "title": "Opstart-app {name} verwijderen?",
     "registry": "‘{entry}’ wordt verwijderd uit {location}. U kunt dit niet ongedaan maken. Het programma zelf blijft behouden.",
     "file": "‘{entry}’ in {location} wordt naar de Prullenbak verplaatst. Het programma zelf blijft behouden.",
-    "program": "‘{entry}’ in {location} wordt naar de Prullenbak verplaatst. Dit bestand is het programma of script dat bij het opstarten wordt uitgevoerd.",
+    "program": "‘{entry}’ in {location} wordt naar de Prullenbak verplaatst. Dit bestand is het programma of script dat bij het aanmelden wordt uitgevoerd.",
     "task": "De geplande taak ‘{entry}’ wordt uit Taakplanner verwijderd. U kunt dit niet ongedaan maken. Het programma zelf blijft behouden.",
     "done": "Opstart-app {name} is verwijderd.",
     "error": {
@@ -37,7 +37,8 @@
   "search": "Zoeken op naam, uitgever of opdracht",
   "column": {
     "publisher": "Uitgever",
-    "location": "Locatie"
+    "location": "Locatie",
+    "trigger": "Trigger"
   },
   "missing": {
     "label": "Bestand ontbreekt",
@@ -68,5 +69,13 @@
     "folder": "Map Opstarten",
     "package": "App-pakket",
     "task": "Geplande taak"
+  },
+  "trigger": {
+    "boot": "Bij opstarten",
+    "logon": "Bij aanmelden",
+    "time": "Op een tijdstip",
+    "daily": "Dagelijks",
+    "weekly": "Wekelijks",
+    "monthly": "Maandelijks"
   }
 }

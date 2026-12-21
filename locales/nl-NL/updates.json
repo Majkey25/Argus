@@ -45,6 +45,7 @@
     "hint": "Voor de installatie is toestemming van een administrator nodig. Argus wordt kort afgesloten en na de installatie weer op dezelfde pagina geopend.",
     "portable": "De draagbare versie wordt niet automatisch bijgewerkt. Download de nieuwe versie van de releasepagina.",
     "github": "Bekijken op GitHub",
+    "website": "Volledig wijzigingslogboek op de website bekijken",
     "install": "Opnieuw starten en bijwerken",
     "starting": "Starten…",
     "download": "Downloaden",

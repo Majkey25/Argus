@@ -27,7 +27,7 @@ export const STEP_RULES = [
   [/^(src-gpui\/src\/frontend\/pages\/performance\/memory_details(?:\/sensors)?|crates\/argus-service\/src\/sensors\/(?:cpu\/memory\/(?:amd|intel|mod|thermal)|memory)|crates\/argus-core\/src\/hardware\/memory)\.rs$/, ["memory-sensors"]],
   [/^(src-gpui\/src\/frontend\/pages\/performance\/(memory|engines|memory_details|gpu_details)|crates\/argus-core\/src\/hardware\/(memory|gpu_details|gpu|nvml\/details|vendor_gpu\/adl|vendor_gpu\/igcl\/telemetry))\.rs$/, ["hardware-details"]],
   [/^src-gpui\/src\/frontend\/dialogs\/inspector(?:\.rs$|\/)|^crates\/argus-view-logic\/src\/inspector\.rs$/, ["process-inspector"]],
-  [/^src-gpui\/src\/frontend\/pages\/about(?:\.rs$|\/)/, ["about-links", "about-scroll", "diagnostic-summary"]],
+  [/^src-gpui\/src\/frontend\/pages\/about(?:\.rs$|\/)/, ["about-links", "about-scroll", "about-update-check", "diagnostic-summary"]],
   [/^src-gpui\/src\/frontend\/diagnostic_summary\.rs$/, ["diagnostic-summary"]],
   [/^src-gpui\/src\/frontend\/pages\/(history|watch)\/|^crates\/argus-view-logic\/src\/history_series\.rs$/, ["history-page", "history-menus", "history-picker"]],
   [/^src-gpui\/src\/frontend\/(pages\/history\/(mod|readings|state)|pages\/performance\/rail_view|monitors)\.rs$|^crates\/(argus-core\/src\/history\/mod|argus-view-logic\/src\/monitor_projection)\.rs$/, ["gpu-numbering"]],
@@ -52,18 +52,20 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/pages\/components\/thresholds\.rs$|^crates\/argus-view-logic\/src\/heat\.rs$/, ["thresholds", "sensor-metrics", "monitors"]],
   [/^src-gpui\/src\/frontend\/pages\/components\/value_format\.rs$|^crates\/argus-view-logic\/src\/value_format\.rs$/, ["taskbar-format", "monitors"]],
   [/^src-gpui\/src\/frontend\/pages\/vitals\.rs$/, ["vitals-visibility"]],
-  [/^src-gpui\/src\/frontend\/pages\/details/, ["process-copy", "process-facts", "process-counters", "power-columns", "process-selection", "details-peek"]],
+  [/^src-gpui\/src\/frontend\/pages\/details/, ["process-copy", "process-facts", "process-counters", "power-columns", "process-selection", "details-peek", "overview-tips"]],
   [/^src-gpui\/src\/frontend\/picks\.rs$|^crates\/argus-view-logic\/src\/selection\.rs$/, ["process-selection", "process-window-rows"]],
   [/^src-gpui\/src\/frontend\/(row_click|backend|pages\/details|tables\/(delegate|view))\.rs$/, ["process-row-click", "process-copy", "details-peek"]],
-  [/^src-gpui\/src\/frontend\/(tables|plain)/, ["table-rows", "column-widths", "column-widths-stable", "process-groups", "startup-tasks"]],
+  [/^src-gpui\/src\/frontend\/(tables|plain)/, ["table-rows", "column-widths", "column-widths-stable", "column-totals", "process-groups", "startup-tasks"]],
   [/^src-gpui\/src\/frontend\/(tables\/view|scrollbar)\.rs$/, ["empty-list-navigation", "table-scrollbars"]],
   [/^src-gpui\/src\/frontend\/(pages\/history\/table|scrollbar)\.rs$/, ["history-table-scroll"]],
+  [/^src-gpui\/src\/frontend\/(pages\/history\/(table|mod|bar|state)|pages\/history\/lanes\/header|widgets)\.rs$/, ["history-table-select"]],
   [/^src-gpui\/src\/frontend\/tables\/touch\.rs$/, ["touch-input"]],
   // The mark under an app's icon and the type column's cells.
   [/^src-gpui\/src\/frontend\/tables\/(cells|schema|widths)\.rs$/, ["process-app-marker"]],
   [/^src-gpui\/src\/frontend\/tables\/export\.rs$|^src-gpui\/src\/frontend\/list_copy\.rs$/, ["table-csv", "process-copy"]],
   [/^src-gpui\/src\/frontend\/columns|^crates\/argus-view-logic\/src\/columns\.rs$/, ["list-columns", "column-drag", "process-facts", "process-counters", "power-columns", "header-menu", "process-no-gpu", "process-app-marker", "process-network-slots"]],
   [/^src-gpui\/src\/frontend\/menus(\.rs$|\/)/, ["header-menu", "performance-menus", "history-menus", "process-tree", "process-dump", "process-copy", "process-window", "process-window-rows", "process-menu-overflow", "process-priority", "process-selection", "process-suspend"]],
+  [/^src-gpui\/src\/platform\/collation\.rs$/, ["process-groups", "process-selection", "process-copy", "details-peek"]],
   [/^src-gpui\/src\/frontend\/(lists|collation|type_search)\.rs$|^crates\/argus-view-logic\/src\/collation\.rs$/, ["process-tree", "process-groups", "process-order-held", "process-visibility"]],
   [/^src-gpui\/src\/frontend\/(users|visibility)\.rs$|^crates\/argus-view-logic\/src\/visibility\.rs$/, ["process-users", "process-visibility"]],
   [/^src-gpui\/src\/frontend\/featured\.rs$|^crates\/argus-view-logic\/src\/(featured|search_fold)\.rs$/, ["process-featured"]],
@@ -87,13 +89,19 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/dialogs\/process_actions\.rs$/, ["process-suspend", "criticality-unknown", "process-dump"]],
   [/^src-gpui\/src\/frontend\/dialogs\/service_actions\.rs$/, ["delete-entries"]],
   [/^src-gpui\/src\/frontend\/dialogs\/hide_tray\.rs$/, ["tray-hide"]],
+  [/^src-gpui\/src\/frontend\/dialogs\/close_quit\.rs$|^src-gpui\/src\/shell\/main_wndproc\.rs$|^crates\/argus-app\/src\/settings\/closing\.rs$/, ["tray-close-quit"]],
+  [/^src-gpui\/src\/(portable_cleanup\.rs$|frontend\/dialogs\/portable_cleanup\.rs$)|^crates\/argus-service\/src\/portable_cleanup\.rs$/, ["portable-cleanup"]],
   [/^src-gpui\/src\/frontend\/dialogs(\.rs$|\/(frame|scrim|toasts|outcomes|presence)\.rs$)/, ["localization"]],
   [/^src-gpui\/src\/frontend\/leaks\.rs$/, ["leak-alerts"]],
   [/^src-gpui\/src\/frontend\/star\.rs$/, ["star-reminder"]],
   [/^src-gpui\/src\/frontend\/(portable\.rs$|welcome(\.rs$|\/onboarding\.rs$))/, ["portable-notice", "onboarding-steps"]],
   [/^resources\/desktop\.json$|^locales\/[^/]+\/onboarding\.json$/, ["onboarding-steps"]],
-  [/^src-gpui\/src\/frontend\/(release_notes\.rs$|welcome\/update_reader\.rs$)|^crates\/argus-view-logic\/src\/update_notice\.rs$/, ["update-reader"]],
+  [/^src-gpui\/src\/frontend\/(release_notes\.rs$|welcome\/update_reader\.rs$)|^crates\/argus-view-logic\/src\/update_notice\.rs$/, ["update-reader", "about-update-check"]],
   [/^src-gpui\/src\/frontend\/(scrollbar|shift)\.rs$/, ["scale-scroll", "about-scroll"]],
+  // The wheel's glide and how reduced motion turns it off.
+  [/^vendor\/gpui\/src\/elements\/div\/(smooth_scroll|argus_glide)\.rs$|^src-gpui\/src\/frontend\/(charts|tables\/paging)\.rs$/, ["reduced-motion-scroll"]],
+  // Where the pointer goes when it leaves the window.
+  [/^vendor\/gpui_platform_windows\/src\/(events|pointer_leave)\.rs$/, ["process-order-held"]],
   [/^src-gpui\/src\/frontend\/(reorder|flip)\.rs$/, ["device-order", "device-drag-scroll", "monitor-order", "column-drag"]],
   [/^src-gpui\/src\/frontend\/(tips|icon_motion)\.rs$/, ["column-widths", "caption-buttons", "about-links"]],
   [/^src-gpui\/src\/frontend\/motion\.rs$|^src-gpui\/src\/window_motion/, ["window-motion", "vitals-visibility", "tray-reopen"]],
@@ -112,16 +120,17 @@ export const STEP_RULES = [
   [/^crates\/argus-view-logic\/src\/model\/core_grid\.rs$/, ["cpu-cores"]],
   [/^crates\/argus-view-logic\/src\/model\/process_tree\.rs$/, ["process-tree"]],
   [/^crates\/argus-view-logic\/src\/model\/user_groups\.rs$/, ["process-users"]],
-  [/^crates\/argus-view-logic\/src\/model\/process_rows\.rs$/, ["process-groups", "process-facts", "process-counters", "power-columns", "process-window-rows"]],
+  [/^crates\/argus-view-logic\/src\/model\/(app_keys|process_rows)\.rs$/, ["process-groups", "process-facts", "process-counters", "power-columns", "process-window-rows", "process-search-command-line"]],
+  [/^src-gpui\/src\/frontend\/treemap\.rs$|^crates\/argus-view-logic\/src\/treemap(?:\/|\.rs$)/, ["treemap", "treemap-hover-edge", "treemap-rtl"]],
   [/^crates\/argus-view-logic\/src\/model\/sensor_layout\.rs$/, ["performance-menus", "cpu-cores"]],
   [/^crates\/argus-view-logic\/src\/model\/timeline\.rs$/, ["performance-menus", "desk-live"]],
   // The rest of the interface's logic outside GPUI, as for a frontend file
   // no rule names.
   [/^crates\/argus-view-logic\/src\/(model|prefs|catalog|regional)\.rs$|^src-gpui\/src\/(catalog|regional)\.rs$/, ["localization"]],
   [/^locales\//, ["localization"]],
-  [/^vendor\/gpui-pre-windows\/src\/(device_fallback|adapter_selection|directx_devices)\.rs$/, ["renderer-fallback", "hardware-acceleration"]],
-  [/^vendor\/gpui-pre-windows\/src\/(frame_clock|vsync)\.rs$/, ["compositor-clock-fallback"]],
-  [/^vendor\/gpui-pre[\w-]*\/src\//, ["table-rows", "localization", "scale-scroll", "touch-input"]],
+  [/^vendor\/gpui_renderer_d3d11\/src\/(device_fallback|adapter_selection|directx_devices)\.rs$/, ["renderer-fallback", "hardware-acceleration"]],
+  [/^vendor\/gpui_platform_windows\/src\/(frame_clock|vsync)\.rs$|^vendor\/gpui_renderer_d3d11\/src\/compositor_clock\.rs$/, ["compositor-clock-fallback"]],
+  [/^vendor\/gpui\w*\/src\//, ["table-rows", "localization", "scale-scroll", "touch-input"]],
 ];
 
 /** Workspace packages by folder (the tests hold it to Cargo.toml's members). */
@@ -208,7 +217,7 @@ export function plan(files, { dependents = {}, ui = true, stepNames = null } = {
   const reasons = new Map();
   for (const file of files.filter(isRust)) {
     const own = packageOf(file);
-    const name = own ?? (/^vendor\/gpui-pre/.test(file) ? "argus" : /^Cargo\.(toml|lock)$/.test(file) ? "*" : null);
+    const name = own ?? (/^vendor\/gpui/.test(file) ? "argus" : /^Cargo\.(toml|lock)$/.test(file) ? "*" : null);
     if (!name) continue;
     changed.add(name);
     reasons.set(name, [...(reasons.get(name) ?? []), file]);
@@ -233,8 +242,11 @@ export function plan(files, { dependents = {}, ui = true, stepNames = null } = {
     add("portable clippy", "cargo", PORTABLE_CLIPPY, portable);
     add("rust tests", "cargo", ["test", "--locked", ...own.flatMap((p) => ["-p", p]), ...RUST_TARGET], allRust, { env: TEST_ENV });
   }
-  const windowsVendor = why((f) => /^vendor\/gpui-pre-windows\/.*\.rs$/.test(f));
-  add("gpui-pre-windows tests", "cargo", ["test", "--locked", "-p", "gpui-pre-windows", "--lib", ...RUST_TARGET], windowsVendor);
+  // The vendored Windows packages' own tests.
+  for (const vendored of ["gpui_platform_windows", "gpui_renderer_d3d11"]) {
+    const changedFiles = why((f) => f.startsWith(`vendor/${vendored}/`) && f.endsWith(".rs"));
+    add(`${vendored} tests`, "cargo", ["test", "--locked", "-p", vendored, "--lib", ...RUST_TARGET], changedFiles);
+  }
   // The notices list the crates linked into argus.exe, the vendored code and bundled assets.
   add("third-party notices", "node", ["scripts/notices.mjs", "--check"], why((f) => /(^|\/)Cargo\.toml$|^Cargo\.lock$|^vendor\/[^/]+\/LICENSE|^resources\/tray\/runner\//.test(f)));
 

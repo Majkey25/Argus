@@ -1,4 +1,16 @@
 {
+  "treemap": {
+    "unattributed": "Niet toegerekend (kernel, cache, gedeeld)",
+    "idle": "Beschikbaar",
+    "mode": {
+      "cpu": "CPU",
+      "memory": "Geheugen",
+      "sideBySide": "Naast elkaar",
+      "stacked": "Onder elkaar"
+    },
+    "other": "Overig",
+    "filtered": "Geen overeenkomst"
+  },
   "visibility": {
     "toggle": "Systeemprocessen verbergen",
     "show": "Systeemprocessen weergeven",
@@ -358,6 +370,10 @@
     "type": {
       "label": "Type",
       "title": "Indeling van Taakbeheer: app, achtergrondproces of Windows-proces."
+    },
+    "signature": {
+      "label": "Digitale handtekening",
+      "title": "Toont wie het programmabestand heeft ondertekend. Geeft ook aan of de handtekening ontbreekt of de verificatie is mislukt."
     }
   },
   "noMatch": "Geen processen gevonden voor ‘{query}’",
@@ -607,6 +623,39 @@
       "extension": "Extensieproces",
       "media": "Mediaservice",
       "plugin": "Plug-inproces"
+    }
+  },
+  "marks": {
+    "hung": "Reageert niet",
+    "hungFor": "Het venster reageert al ongeveer {span} niet",
+    "hungMember": "Een venster van {name} reageert al ongeveer {span} niet",
+    "hungCount": {
+      "one": "Bij {count} proces reageert een venster al ongeveer {span} niet",
+      "other": "Bij {count} processen reageert een venster niet (langste duur: ongeveer {span})"
+    },
+    "x86": "32-bit",
+    "x86Hint": "32-bits programma",
+    "x86Count": {
+      "one": "{count} 32-bits proces",
+      "other": "{count} 32-bits processen"
+    },
+    "elevated": "Wordt uitgevoerd als administrator",
+    "elevatedCount": {
+      "one": "{count} proces wordt uitgevoerd als administrator",
+      "other": "{count} processen worden uitgevoerd als administrator"
+    },
+    "invalid": "Ongeldige handtekening",
+    "invalidHint": "De verificatie van de digitale handtekening is mislukt",
+    "invalidReason": "De verificatie van de digitale handtekening is mislukt: {reason}",
+    "invalidCount": {
+      "one": "Bij {count} proces is de verificatie van de digitale handtekening mislukt",
+      "other": "Bij {count} processen is de verificatie van de digitale handtekening mislukt"
+    },
+    "unsigned": "Niet ondertekend",
+    "unsignedHint": "Het programmabestand heeft geen digitale handtekening. Daardoor kan de identiteit van de uitgever niet worden bevestigd",
+    "unsignedCount": {
+      "one": "Bij {count} proces heeft het programmabestand geen digitale handtekening",
+      "other": "Bij {count} processen heeft het programmabestand geen digitale handtekening"
     }
   }
 }

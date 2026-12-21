@@ -11,7 +11,7 @@ mod failure_texts;
 pub(in crate::frontend) mod settings_edit;
 mod settings_reply;
 mod task_manager;
-pub(super) use task_manager::TaskManagerActivation;
+pub(super) use task_manager::{TASK_MANAGER_FADE, TaskManagerActivation};
 
 use admission::Admission;
 use settings_edit::{Quit, SettingsEdit};
@@ -486,6 +486,7 @@ impl Desktop {
                 HostEvent::UpdateStatus(status) => {
                     changed |= self.held.updates.get() != Some(&status);
                     self.held.updates = held::Heard::Told(status);
+                    self.follow_update_check(window, cx);
                     self.refresh_tray(cx);
                 }
                 HostEvent::ThemeChanged { dark } => {
@@ -502,6 +503,7 @@ impl Desktop {
                 HostEvent::Restored(info) => self.restored(&info, window, cx),
                 HostEvent::HotkeyChanged => self.hotkey_changed(window, cx),
                 HostEvent::ShowUpdate => self.open_dialog("update", json!({}), window, cx),
+                HostEvent::CloseQuits(monitors) => self.close_quits(monitors, window, cx),
                 HostEvent::TrayPanel(anchor) => {
                     self.tray_flyout(super::tray::Kind::Panel, anchor, window, cx)
                 }
@@ -662,13 +664,7 @@ impl Desktop {
         if self.snapshot.is_some() && !self.first_frame {
             self.first_frame = true;
             self.first_frame_at = Some(Instant::now());
-            // Keep the crash marker through a full rendering turn. A failure
-            // in a native presentation provider can bypass Rust unwinding.
-            window.on_next_frame(|window, _| {
-                window.on_next_frame(|_, _| {
-                    smol::spawn(smol::unblock(crate::graphics_startup::finish)).detach();
-                });
-            });
+            crate::graphics_startup::first_snapshot(window);
             // An administrator start counts as succeeded once data is on screen.
             crate::admin::painted();
             if self.host.app().task_manager_start || self.task_manager.pending {
@@ -1253,6 +1249,7 @@ impl Desktop {
             }
             FrontendAction::Page(page) => {
                 self.process.details_hold = None;
+                self.process.treemap_hovered.take();
                 if self.nav.page != page {
                     self.nav.page_epoch = self.nav.page_epoch.wrapping_add(1);
                     self.nav.page_direction =
@@ -1314,9 +1311,16 @@ impl Desktop {
             }
             FrontendAction::View(view) => {
                 self.release_details(cx);
+                self.process.treemap_hovered.take();
                 self.process.view = view;
                 self.prefs.set("view", view);
                 self.rebuild_rows(false, cx);
+            }
+            FrontendAction::TreemapMode(mode) => {
+                self.process.treemap_hovered.take();
+                self.process.treemap_mode = mode;
+                self.prefs.set("treemapMode", mode);
+                cx.notify();
             }
             FrontendAction::ConnectionView(view) => {
                 self.net_lists.connection_view = view;
@@ -1735,6 +1739,7 @@ impl Desktop {
                     .unwrap_or(10)
                     .max(1)
             };
+            let glide = matches!(key, "home" | "end" | "pageup" | "pagedown");
             if let Some(row) = navigation_row(&self.process.rows, key, selected, page) {
                 let key = row.key.clone();
                 // Keyboard moves select; they never toggle the selection off.
@@ -1746,8 +1751,9 @@ impl Desktop {
                     FrontendAction::Select(key.clone())
                 };
                 self.act(action, window, cx);
-                // As little as shows the row, as the table's own keys scroll.
-                self.bring_into_view(key, ScrollStrategy::Nearest, cx);
+                // As little as shows the row, as the table's own keys scroll;
+                // a page or an end away it glides there.
+                self.bring_into_view(key, ScrollStrategy::Nearest, glide, cx);
             }
             cx.stop_propagation();
             return;
@@ -1901,7 +1907,7 @@ impl Desktop {
             {
                 let key = self.process.rows[index].key.clone();
                 self.act(FrontendAction::Select(key.clone()), window, cx);
-                self.bring_into_view(key, ScrollStrategy::Nearest, cx);
+                self.bring_into_view(key, ScrollStrategy::Nearest, false, cx);
             }
             cx.stop_propagation();
             return;

@@ -78,6 +78,9 @@
     },
     "list": {
       "label": "Lijst"
+    },
+    "treemap": {
+      "label": "Verdeling"
     }
   },
   "status": {
@@ -104,7 +107,7 @@
   },
   "portable": {
     "title": "Dit is de draagbare versie",
-    "body": "De draagbare versie heeft geen ingebouwde updatefunctie, snelkoppeling in het menu Start of vermelding in de lijst met te verwijderen apps. De service wordt niet automatisch bijgewerkt. Voor dagelijks gebruik raden we de geïnstalleerde versie aan. Uw instellingen en geschiedenis blijven behouden.",
+    "body": "De draagbare versie heeft geen ingebouwde updatefunctie, snelkoppeling in het menu Start of vermelding in de lijst met te verwijderen apps van Windows. Hebt u de service met verhoogde rechten, ‘Als administrator uitvoeren’ of ‘Taakbeheer vervangen’ ingeschakeld? Kies dan in Instellingen ‘Systeemonderdelen opruimen’ voordat u het programmabestand verwijdert. Voor dagelijks gebruik raden we de geïnstalleerde versie aan. Uw instellingen en geschiedenis blijven behouden.",
     "website": "Downloaden van de website",
     "github": "Downloaden van GitHub"
   },

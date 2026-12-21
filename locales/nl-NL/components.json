@@ -34,6 +34,7 @@
     "show": {
       "title": "Systeemvakpictogram weergeven",
       "desc": "Als deze optie is uitgeschakeld, blijft Argus op de achtergrond actief. Metingen, geschiedenisregistratie en regels blijven werken.",
+      "exits": "Als u het pictogram verbergt, blijven metingen, geschiedenisregistratie en regels werken. Zodra u het venster sluit, wordt Argus afgesloten.",
       "onlyRelaunch": "De algemene sneltoets, de taakbalkmonitor en de bureaubladmonitor zijn allemaal uitgeschakeld. Na het sluiten kunt u het venster alleen opnieuw openen door Argus nogmaals te starten."
     },
     "hide": {
@@ -41,6 +42,17 @@
       "confirm": "Pictogram verbergen",
       "body": "Nadat u het pictogram hebt verborgen, kunt u het venster opnieuw openen door Argus nogmaals te starten. Metingen en regels blijven op de achtergrond werken zoals gewoonlijk.",
       "toast": "Het systeemvakpictogram is verborgen. U kunt het op elk moment weergeven via de pagina Onderdelen."
+    },
+    "closeQuit": {
+      "title": "Argus afsluiten?",
+      "body": {
+        "both": "Als u Argus afsluit, worden ook de taakbalkmonitor en de bureaubladmonitor gesloten. Kies ‘Actief blijven’ om ‘Na het sluiten op de achtergrond actief blijven’ in te schakelen.",
+        "taskbar": "Als u Argus afsluit, wordt ook de taakbalkmonitor gesloten. Kies ‘Actief blijven’ om ‘Na het sluiten op de achtergrond actief blijven’ in te schakelen.",
+        "desktop": "Als u Argus afsluit, wordt ook de bureaubladmonitor gesloten. Kies ‘Actief blijven’ om ‘Na het sluiten op de achtergrond actief blijven’ in te schakelen."
+      },
+      "keep": "Actief blijven",
+      "quit": "Toch afsluiten",
+      "dontAsk": "Niet meer vragen"
     }
   },
   "metrics": {
@@ -276,8 +288,9 @@
     },
     "style": {
       "title": "Stijl",
-      "desc": "Curven, capsules en grote cijfers hebben ruimte nodig voor twee regels tekst. Op een lagere taakbalk verschijnen ze als labels.",
+      "desc": "Curven, curven in twee rijen, capsules en grote cijfers hebben ruimte nodig voor twee regels tekst. Op een lage taakbalk verschijnen ze als labels.",
       "labels": "Labels",
+      "graphs": "Curven in twee rijen",
       "curves": "Curven",
       "capsules": "Capsules",
       "figures": "Grote cijfers"

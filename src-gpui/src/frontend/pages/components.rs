@@ -86,7 +86,8 @@ struct OptionRow {
     /// The device its readings name; none for the default.
     device: Option<String>,
     /// The device's own key, when the row holds the readings without one
-    /// (the main GPU): readings that name it are checked here too.
+    /// (the main GPU, or the only device of its kind): readings that name it
+    /// are checked here too.
     alias: Option<String>,
     metrics: Vec<Metric>,
 }
@@ -101,17 +102,14 @@ const THRESHOLDS_GLYPH: &str = "WarningIcon";
 /// The height of a style's preview: the taskbar's middle band, up to
 /// Large's 44 px.
 const STYLE_PREVIEW: f32 = 44.;
-/// The least width of a style card in a row of four; with less room the
-/// cards go two by two.
-const STYLE_CARD: f32 = 150.;
 const STYLE_GAP: f32 = 6.;
 /// The height of a desktop monitor style's preview: its first group and a
 /// part of the next.
 const DESK_PREVIEW: f32 = 128.;
 
 /// The taskbar monitor's styles, as saved, in the order offered.
-pub(in crate::frontend) const TASKBAR_STYLES: [&str; 4] =
-    ["labels", "curves", "capsules", "figures"];
+pub(in crate::frontend) const TASKBAR_STYLES: [&str; 5] =
+    ["labels", "graphs", "curves", "capsules", "figures"];
 
 /// What a control of the taskbar monitor's panel does.
 #[derive(Clone, Debug, PartialEq)]
@@ -262,13 +260,14 @@ impl Desktop {
     }
 
     /// Whether the tray icon shows, its look, its hover card, what a right
-    /// click opens, and how Argus stays in the tray. Hiding the icon asks
-    /// first (`hideTray`) only when nothing but starting Argus again would
-    /// open the window; while it is hidden the settings that go with it fold
-    /// away.
+    /// click opens, and whether closing the window keeps Argus running in
+    /// the background. Hiding the icon asks first (`hideTray`) only when
+    /// nothing but starting Argus again would open the window; while it is
+    /// hidden the settings that go with it fold away. The descriptions of
+    /// the icon and of closing the window say what closing does as set.
     fn tray_cards(&mut self, window: &mut Window, cx: &mut Context<Self>) -> Vec<SectionCard> {
         let settings = &self.held.settings;
-        let (visible, look, menu, card, close) = (
+        let (visible, look, menu, card, resident) = (
             settings.tray_visible,
             settings.tray_icon,
             settings.tray_menu,
@@ -378,7 +377,7 @@ impl Desktop {
         let close = self.setting_toggle(
             "closeToTray",
             "settings.startup.closeToTray.title",
-            close,
+            resident,
             |enabled| crate::app_command::AppCommand::SetCloseToTray { enabled },
             window,
             cx,
@@ -395,7 +394,13 @@ impl Desktop {
             .iter()
             .map(|(name, _)| label(&format!("components.tray.icon.{name}")));
         let shown_title = label("components.tray.show.title");
-        let shown_desc = label("components.tray.show.desc");
+        // Argus runs on without the icon, though in the background only
+        // while closing the window keeps it running.
+        let shown_desc = label(if resident {
+            "components.tray.show.desc"
+        } else {
+            "components.tray.show.exits"
+        });
         let shown = SectionCard::new(
             self.setting(
                 "trayVisible",
@@ -441,11 +446,16 @@ impl Desktop {
                 vec![menu],
             )
             .folded("trayMenu", visible),
+            // What closing the window does, as it is set: off, it exits.
             self.setting_text(
                 "closeToTray",
                 "CloseIcon",
                 "settings.startup.closeToTray.title",
-                "settings.startup.closeToTray.desc",
+                if resident {
+                    "settings.startup.closeToTray.desc"
+                } else {
+                    "settings.startup.closeToTray.off"
+                },
                 vec![close],
             ),
             self.tray_page_setting(cx),
@@ -522,7 +532,11 @@ impl Desktop {
                         .collect::<Vec<_>>()
                         .join(" · ")
                 };
-                vec![row(group.into(), group_title, detail, None)]
+                // Readings chosen under its key while there were several,
+                // such as a docked GPU's, stay visible and removable here.
+                let mut only_row = row(group.into(), group_title, detail, None);
+                only_row.alias = Some(only.key.clone());
+                vec![only_row]
             }
             many if kind == "gpu" => {
                 // The main GPU's row holds the readings without a device,
@@ -2021,9 +2035,8 @@ impl Desktop {
 
     /// The taskbar monitor's styles as its panel offers them: a card each
     /// with the monitor's look in it on the taskbar's colour and its name
-    /// beside a radio mark; a click chooses one. Four in a row where the
-    /// card has the room, else two by two: the cards go in pairs, and the
-    /// second pair wraps.
+    /// beside a radio mark; a click chooses one. Two in the first row and
+    /// the remaining three in the second.
     fn style_card(
         &self,
         chosen: TaskbarStyle,
@@ -2059,14 +2072,13 @@ impl Desktop {
             div()
                 .flex()
                 .gap(px(STYLE_GAP))
-                .flex_grow(1.)
-                .flex_basis(px(2. * STYLE_CARD + STYLE_GAP))
+                .w_full()
                 .min_w_0()
                 .children(cards)
         };
         let body = div()
             .flex()
-            .flex_wrap()
+            .flex_col()
             .gap(px(STYLE_GAP))
             .child(pair(cards))
             .child(pair(second))

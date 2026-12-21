@@ -241,6 +241,7 @@
     "moment": "Processen om {time}",
     "range": "Processen in de periode {range}",
     "pid": "PID {pid}",
+    "lastSeen": "Toen Argus het programma voor het laatst zag draaien: {mark}",
     "loading": "Lezen…",
     "modeMoment": "Tijdstip",
     "modeRange": "Periode",

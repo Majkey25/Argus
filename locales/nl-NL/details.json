@@ -11,8 +11,7 @@
     "selectTip": "Selecteer een app of proces om de details te bekijken. Selecteer hetzelfde item opnieuw om de selectie op te heffen.",
     "closeTip": "Gebruik {icon} op de werkbalk van de pagina om het venster samen te vouwen.",
     "tips": "Tips",
-    "tipsCollapse": "Tips samenvouwen",
-    "tipsExpand": "Tips uitvouwen",
+    "tipsDismiss": "Tips niet meer weergeven",
     "cpu": "Processor",
     "cores": {
       "one": "{count} kern",
@@ -55,7 +54,7 @@
     "totals": "Totalen",
     "location": "Bestandslocatie",
     "commandLine": "Opdrachtregel",
-    "version": "Bestandsversie"
+    "version": "Versie en handtekening"
   },
   "parent": "Bovenliggend proces",
   "parentLink": "{name} ({pid})",
@@ -132,5 +131,22 @@
     "wait": "Code voor wachtreden",
     "cpu": "CPU-tijd (ms)",
     "switches": "Contextwisselingen"
+  },
+  "signature": {
+    "verified": "Geverifieerd",
+    "signed": "Geverifieerd · {signer}",
+    "catalog": " (catalogushandtekening van Windows)",
+    "package": "App-pakket",
+    "packageOf": "App-pakket · {signer}",
+    "installed": " (bij de installatie door Windows geverifieerd)",
+    "offline": "De handtekening komt overeen met de inhoud van het bestand en deze pc vertrouwt het certificaat. De controle vindt plaats op deze pc. Argus controleert niet online of het certificaat is ingetrokken.",
+    "invalid": "Ongeldig: {reason}",
+    "modified": "het bestand is na ondertekening gewijzigd",
+    "untrusted": "deze pc vertrouwt het certificaat niet",
+    "expired": "het certificaat is verlopen",
+    "damaged": "de handtekeninggegevens of het certificaat voldoen niet aan de vereisten",
+    "unconfirmed": "Kan niet worden bevestigd",
+    "unconfirmedHint": "Het bestand heeft een digitale handtekening, maar op deze pc ontbreken de certificaten van de uitgevende instanties die nodig zijn om de handtekening te verifiëren. Argus haalt deze certificaten niet online op.",
+    "checking": "Controleren…"
   }
 }

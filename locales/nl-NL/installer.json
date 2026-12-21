@@ -28,6 +28,7 @@
   "ArgusUninstalling": "Argus verwijderen…",
   "ArgusUninstalled": "Argus is verwijderd",
   "ArgusUninstalledText": "Argus is van deze pc verwijderd.",
+  "ArgusPawnIOKept": "Het gedeelde PawnIO-stuurprogramma blijft geïnstalleerd omdat andere software het mogelijk nog gebruikt. Als u het niet meer nodig hebt, kunt u het in Windows afzonderlijk verwijderen via Instellingen → Apps.",
   "appRunning": "{product} is actief. Sluit het programma en probeer het opnieuw.",
   "appRunningOkKill": "{product} is actief.\nKlik op OK om het programma te beëindigen.",
   "failedToKillApp": "Kan {product} niet beëindigen. Sluit het programma en probeer het opnieuw.",

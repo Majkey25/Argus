@@ -173,6 +173,9 @@ pub(in crate::frontend) struct PagePreviews {
 #[derive(Default)]
 pub(in crate::frontend) struct Monitors {
     desk: Option<Open>,
+    /// The desktop monitor's window is being made: GPUI opens windows from a
+    /// task. Settings changed meanwhile apply once it is there.
+    desk_opening: bool,
     /// A sample came in: the desktop monitor opened as its saved settings
     /// say (`Desktop::refresh_monitors`). Only changes to them open or
     /// close it otherwise.
@@ -819,7 +822,7 @@ impl Desktop {
 
     fn update_desk_monitor(&mut self, cx: &mut Context<Self>) {
         let desktop = self.held.settings.desktop_monitor.clone();
-        let wanted = desktop.enabled && !desktop.metrics.is_empty();
+        let wanted = desktop.shown();
         if !wanted {
             if let Some(Open { window, .. }) = self.monitors.desk.take() {
                 crate::shell::set_desktop_monitor_shown(false);
@@ -843,6 +846,7 @@ impl Desktop {
                     view.update(cx, |view, cx| view.set(desktop, gauges, curves, window, cx))
                 });
             }
+            None if self.monitors.desk_opening => {}
             None => self.open_desk_monitor(desktop, gauges, curves, cx),
         }
     }
@@ -889,34 +893,65 @@ impl Desktop {
             window_background: WindowBackgroundAppearance::Opaque,
             ..Default::default()
         };
+        let opened_with = settings.clone();
+        // While Argus starts to the tray, the monitor may be the first
+        // window to present.
+        let creating = crate::graphics_startup::hold();
         let opened = gpui_kit::open_window(options, cx, move |window, cx| {
-            cx.new(|cx| DeskMonitor::new(settings, gauges, curves, window, cx))
+            crate::graphics_startup::opened(creating, window);
+            let view = cx.new(|cx| DeskMonitor::new(settings, gauges, curves, window, cx));
+            // Laid out off screen first; it shows at its place once its
+            // height is known. This runs before the first frame, which
+            // GPUI draws before the window reaches `desk_monitor_opened`.
+            view.update(cx, |view, cx| {
+                crate::shell::desk::show(
+                    view.hwnd,
+                    &view.settings,
+                    AWAY,
+                    AWAY,
+                    (width * window.scale_factor()).round() as i32,
+                    (height * window.scale_factor()).round() as i32,
+                );
+                window.bounds_changed(cx);
+                window.refresh();
+            });
+            view
         });
-        match opened {
-            Ok((window, view)) => {
-                // Laid out off screen first; it shows at its place once its
-                // height is known.
-                let _ = window.update(cx, |_, window, cx| {
-                    view.update(cx, |view, cx| {
-                        crate::shell::desk::show(
-                            view.hwnd,
-                            &view.settings,
-                            AWAY,
-                            AWAY,
-                            (width * window.scale_factor()).round() as i32,
-                            (height * window.scale_factor()).round() as i32,
-                        );
-                        window.bounds_changed(cx);
-                        window.refresh();
-                    })
-                });
-                self.monitors.desk = Some(Open { window, view });
+        self.monitors.desk_opening = true;
+        cx.spawn(async move |this, cx| {
+            let opened = opened.await;
+            let _ = this.update(cx, |this, cx| {
+                this.monitors.desk_opening = false;
+                this.desk_monitor_opened(opened, opened_with, cx);
+            });
+        })
+        .detach();
+    }
+
+    /// Keeps the window `open_desk_monitor` asked for, then applies the
+    /// settings if they changed while it was being made.
+    fn desk_monitor_opened(
+        &mut self,
+        opened: anyhow::Result<(AnyWindowHandle, Entity<DeskMonitor>)>,
+        opened_with: DesktopMonitor,
+        cx: &mut Context<Self>,
+    ) {
+        let (window, view) = match opened {
+            Ok(opened) => opened,
+            Err(error) => {
+                argus_core::diagnostics::warn(
+                    "desktop monitor creation",
+                    argus_core::diagnostics::error_chain(error.as_ref()),
+                );
+                return;
             }
-            Err(error) => argus_core::diagnostics::warn(
-                "desktop monitor creation",
-                argus_core::diagnostics::error_chain(error.as_ref()),
-            ),
+        };
+        self.monitors.desk = Some(Open { window, view });
+        if self.held.settings.desktop_monitor != opened_with {
+            self.update_desk_monitor(cx);
         }
+        // The memory report counts the window as the desktop monitor's.
+        self.publish_monitor_state();
     }
 
     fn refresh_taskbar_monitor(&mut self) {
@@ -932,6 +967,7 @@ impl Desktop {
             &mut shown,
             std::time::Instant::now(),
         );
+        let curves = matches!(taskbar.style, TaskbarStyle::Curves | TaskbarStyle::Graphs);
         let format = taskbar.format;
         write_values(
             &mut shown,
@@ -939,8 +975,8 @@ impl Desktop {
             &mut self.monitors.recent,
             self.snapshot.as_ref().map(|snapshot| snapshot.seq),
         );
-        // Only curves need the readings' recent values.
-        let timeline = (taskbar.style == TaskbarStyle::Curves).then_some(&self.charts.timeline);
+        // Only the styles that draw curves need the readings' recent values.
+        let timeline = curves.then_some(&self.charts.timeline);
         let groups = with_swapped(
             with_names(taskbar_groups(&shown, timeline), &shown, &taskbar.names),
             &shown,

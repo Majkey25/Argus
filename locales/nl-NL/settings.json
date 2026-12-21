@@ -60,6 +60,7 @@
     "autostart": {
       "title": "Starten wanneer u zich aanmeldt bij Windows",
       "desc": "Argus start op de achtergrond in het systeemvak.",
+      "portableNote": "De draagbare versie slaat het pad naar dit programmabestand op als opstartitem. Schakel deze optie uit voordat u het bestand verplaatst of verwijdert.",
       "error": "De opstartinstelling kan niet worden gewijzigd. {error}"
     },
     "startPage": {
@@ -72,8 +73,9 @@
       "default": "Standaardpagina openen"
     },
     "closeToTray": {
-      "title": "Bij sluiten in het systeemvak houden",
-      "desc": "Ook als Argus verborgen is, wordt de geschiedenis bijgehouden en blijven de regels van kracht.",
+      "title": "Na het sluiten op de achtergrond actief blijven",
+      "desc": "Als u het venster sluit, blijft Argus op de achtergrond actief. De taakbalkmonitor, de bureaubladmonitor, de geschiedenisregistratie en de regels blijven werken.",
+      "off": "Als u het venster sluit, wordt Argus afgesloten. Ook de taakbalkmonitor, de bureaubladmonitor, de geschiedenisregistratie en de regels stoppen dan.",
       "error": "De instelling kan niet worden opgeslagen. {error}"
     }
   },
@@ -216,6 +218,7 @@
     "install": {
       "title": "De service met verhoogde rechten inschakelen?",
       "body": "De achtergrondservice start samen met Windows. Met het huidige Windows-account kunt u dan zonder verdere toestemmingsvragen de volgende acties uitvoeren:\n· Processen van elke gebruiker beëindigen, onderbreken of hervatten en de prioriteit, CPU-kernen en efficiëntiemodus ervan wijzigen. Kritieke systeemprocessen zijn hiervan uitgesloten.\n· Elke Windows-service starten, stoppen en verwijderen en het opstarttype ervan wijzigen. Dit geldt ook voor services van beveiligingssoftware en Windows Update.\n· Elke TCP-verbinding via IPv4 sluiten en per proces de bestandsvergrendelingen, het netwerkverkeer en de lees- en schrijfbewerkingen op schijf bekijken.\n· SMART-gegevens van schijven en gegevens van kernelsensoren opvragen (alleen-lezen).\n\nAndere programma's die onder dit account worden uitgevoerd, kunnen de service ook aanroepen en krijgen zo gedeeltelijke beheerdersrechten. Installeer de service alleen voor een persoonlijk account. Voor de installatie is toestemming van een administrator nodig. U kunt de service op elk moment verwijderen via Instellingen.",
+      "portableWarning": "U gebruikt de draagbare versie. Deze staat niet in de lijst met te verwijderen apps van Windows. Bij de installatie wordt in Program Files\\Argus Privileged een service geregistreerd die samen met Windows start. Verwijder eerst de service of kies ‘Systeemonderdelen opruimen’ in Instellingen voordat u het programmabestand verwijdert. Voor dagelijks gebruik raden we de geïnstalleerde versie aan.",
       "action": "Installeren en inschakelen"
     },
     "uninstall": {
@@ -252,7 +255,8 @@
     "desc": "Met Ctrl+Shift+Esc en andere sneltoetsen voor Taakbeheer opent u Argus.",
     "confirm": {
       "title": "Taakbeheer vervangen?",
-      "body": "Met Ctrl+Shift+Esc en alle andere manieren om Taakbeheer te openen, opent u voortaan Argus. De wijziging geldt voor de hele pc. Voor andere accounts wordt nog steeds Windows Taakbeheer geopend. Voor het inschakelen is toestemming van een administrator nodig. Als Argus niet kan starten, probeert het de ingebouwde versie van Taakbeheer te openen. Bewaar het zelfstandige herstelprogramma om de wijziging ongedaan te kunnen maken als de interface of de service niet kan worden gestart."
+      "body": "Met Ctrl+Shift+Esc en alle andere manieren om Taakbeheer te openen, opent u voortaan Argus. De wijziging geldt voor de hele pc. Voor andere accounts wordt nog steeds Windows Taakbeheer geopend. Voor het inschakelen is toestemming van een administrator nodig. Als Argus niet kan starten, probeert het de ingebouwde versie van Taakbeheer te openen. Bewaar het zelfstandige herstelprogramma om de wijziging ongedaan te kunnen maken als de interface of de service niet kan worden gestart.",
+      "portableWarning": "U gebruikt de draagbare versie. Deze staat niet in de lijst met te verwijderen apps van Windows. Laat het programmabestand en de map Argus Privileged staan zolang de vervanging actief is. Anders werken de snelkoppelingen naar Taakbeheer niet meer. Herstel eerst Windows Taakbeheer of kies ‘Systeemonderdelen opruimen’."
     },
     "enable": "Vervanging inschakelen",
     "restore": "Windows Taakbeheer herstellen",
@@ -305,19 +309,24 @@
       "numbered": "{name} #{index}",
       "unavailable": "{name} (niet beschikbaar)",
       "error": "De GPU voor weergave kan niet worden gewijzigd. {error}"
+    },
+    "taskManager": {
+      "title": "Geleidelijk openen via snelkoppelingen naar Taakbeheer",
+      "desc": "Het venster verschijnt geleidelijk als u Argus opent met Ctrl+Shift+Esc, via het snelmenu van de taakbalk of via een andere snelkoppeling naar Taakbeheer. Als deze optie uitstaat, verschijnt het venster direct, ook als het systeem traag is."
     }
   },
   "data": {
     "intervalDesc": "Kortere intervallen leveren gedetailleerdere grafieken op, maar zorgen ervoor dat Argus zelf meer systeembronnen gebruikt.",
     "minimized": {
-      "title": "Vernieuwen bij geminimaliseerd venster"
+      "title": "Vernieuwen bij geminimaliseerd venster",
+      "desc": "Geldt als het venster is geminimaliseerd naar de taakbalk. Langere intervallen verlagen de achtergrondbelasting. Regels voor nieuwe processen worden dan later toegepast en Argus legt minder vaak metingen vast voor de geschiedenis."
     },
     "tray": {
-      "title": "Vernieuwen in het systeemvak"
+      "title": "Vernieuwen in het systeemvak",
+      "desc": "Geldt als Argus op de achtergrond actief is en het venster gesloten of in het systeemvak verborgen is. Dit interval geldt niet bij een geminimaliseerd venster. Langere intervallen verlagen de achtergrondbelasting. Regels voor nieuwe processen worden dan later toegepast en Argus legt minder vaak metingen vast voor de geschiedenis."
     },
     "background": {
       "error": "De vernieuwingsfrequentie kan niet worden opgeslagen. {error}",
-      "desc": "Langere intervallen verlagen de achtergrondbelasting. Regels voor nieuwe processen worden dan minder snel toegepast en er zijn minder metingen voor de geschiedenis.",
       "fastHint": "Bij intervallen korter dan 5 seconden nemen het CPU-gebruik op de achtergrond en het energieverbruik toe."
     },
     "releaseHidden": {
@@ -429,6 +438,7 @@
         "default": "(standaard)",
         "open": "Openen",
         "change": "Wijzigen…",
+        "pick": "Kies een map voor de geschiedenis",
         "reset": "Standaardlocatie herstellen",
         "new": "Nieuwe locatie",
         "records": "Ook de bestaande gegevens ({size}) verplaatsen. Anders begint de registratie op de nieuwe locatie opnieuw",
@@ -563,6 +573,7 @@
     "notify": {
       "title": "Een melding weergeven als er een update beschikbaar is",
       "desc": "Als het venster in het systeemvak verborgen is of op de achtergrond staat, krijgt u bij een nieuwe versie een Windows-melding. Klik erop om te zien wat er nieuw is. Als deze optie uitstaat, ziet u de melding alleen in het venster.",
+      "manual": "Automatisch op updates controleren is uitgeschakeld. U krijgt alleen een melding over nieuwe versies als u op ‘Op updates controleren’ klikt.",
       "trayHidden": "Het systeemvakpictogram is verborgen. Zodra u het venster opent, ziet u daar een melding over nieuwe versies."
     }
   },
@@ -666,7 +677,12 @@
     "preparing": "Het stuurprogramma wordt voorbereid. Geef toestemming als Windows om beheerdersrechten vraagt. Bij de eerste installatie wordt een pakket gedownload.",
     "needService": "Installeer eerst de service met verhoogde rechten en schakel daarna deze optie in.",
     "driverUnavailable": "Het PawnIO-stuurprogramma is niet beschikbaar of niet toegankelijk. Klik op ‘Stuurprogramma herstellen’ om het opnieuw te controleren, opnieuw te installeren of te starten.",
-    "moduleRejected": "PawnIO heeft de sensormodule geweigerd. Klik op ‘Stuurprogramma herstellen’ om het officiële stuurprogramma te controleren of bij te werken."
+    "moduleRejected": "PawnIO heeft de sensormodule geweigerd. Klik op ‘Stuurprogramma herstellen’ om het officiële stuurprogramma te controleren of bij te werken.",
+    "portableConfirm": {
+      "title": "Kernelsensoren inschakelen in de draagbare versie?",
+      "body": "Als u de kernelsensoren inschakelt, installeert Argus zo nodig het gedeelde PawnIO-stuurprogramma. Ook andere programma’s voor hardwarebewaking kunnen dit gebruiken. PawnIO blijft geïnstalleerd als u de kernelsensoren uitschakelt of de draagbare versie verwijdert. Als u PawnIO niet meer nodig hebt, verwijdert u het in Windows afzonderlijk via Instellingen → Apps.",
+      "confirm": "Doorgaan"
+    }
   },
   "administrator": {
     "title": "Als administrator uitvoeren",
@@ -679,7 +695,12 @@
     "currentAdmin": "Huidig proces: administrator",
     "currentStandard": "Huidig proces: standaardmachtigingen",
     "restart": "Na het overschakelen wordt Argus opnieuw gestart. Instellingen en geschiedenis blijven behouden.",
-    "afterOnboarding": "Ga na het verlenen van de machtiging verder met de configuratie. Zodra die is voltooid, start Argus opnieuw met de gekozen machtigingen."
+    "afterOnboarding": "Ga na het verlenen van de machtiging verder met de configuratie. Zodra die is voltooid, start Argus opnieuw met de gekozen machtigingen.",
+    "portableConfirm": {
+      "title": "‘Als administrator uitvoeren’ inschakelen in de draagbare versie?",
+      "body": "Argus maakt een blijvende taak aan in Taakplanner en bewaart een beveiligde kopie in Program Files\\Argus Privileged. De draagbare versie staat niet in de lijst met te verwijderen apps van Windows. Schakel deze optie uit of kies ‘Systeemonderdelen opruimen’ voordat u het programmabestand verplaatst of verwijdert. Voor dagelijks gebruik raden we de geïnstalleerde versie aan.",
+      "confirm": "Toch inschakelen"
+    }
   },
   "appearance": {
     "scaleTitle": "Schaal van de interface",
@@ -787,5 +808,50 @@
   },
   "confirmEnd": {
     "title": "Bevestiging vragen bij het beëindigen van een taak"
+  },
+  "portable": {
+    "useInstaller": "Installatieprogramma downloaden"
+  },
+  "portableCleanup": {
+    "title": "Draagbare versie verwijderen",
+    "desc": "Voordat u het programmabestand verwijdert, kunt u in één keer Windows Taakbeheer herstellen en de service met verhoogde rechten, de geplande taak en het opstartitem verwijderen.",
+    "activeSummary": "Momenteel actief: {items}. Ruim deze onderdelen op voordat u het bestand verwijdert. Zo voorkomt u dat er services achterblijven of dat snelkoppelingen naar Taakbeheer niet meer werken.",
+    "cleanSummary": "Er zijn geen systeemonderdelen actief. U kunt Argus afsluiten en het programmabestand meteen verwijderen.",
+    "open": "Systeemonderdelen opruimen",
+    "dialogTitle": "Systeemonderdelen van de draagbare versie opruimen",
+    "dialogLead": "Argus herstelt of verwijdert de actieve systeemonderdelen in een veilige volgorde. Zo nodig vraagt Windows één keer om beheerdersrechten.",
+    "statusWillRestore": "Windows Taakbeheer wordt hersteld",
+    "statusWillUninstall": "De service wordt gestopt en samen met de beveiligde bestanden verwijderd",
+    "statusWillRemove": "Wordt verwijderd",
+    "statusDeletePending": "Wachten tot Windows de verwijdering voltooit",
+    "statusNotEnabled": "Niet ingeschakeld",
+    "statusChecking": "Controleren…",
+    "pawnioNote": "Het gedeelde PawnIO-stuurprogramma blijft geïnstalleerd. Als andere software het niet meer gebruikt, kunt u het in Windows afzonderlijk verwijderen via Instellingen → Apps.",
+    "openApps": "Instellingen voor apps openen",
+    "deleteData": "Ook instellingen, geschiedenis en diagnostische logboeken verwijderen",
+    "deleteDataHint": "De mappen met de configuratie en geschiedenis van dit account worden definitief verwijderd.",
+    "run": "Opruimen",
+    "running": "Systeemonderdelen opruimen… Geef toestemming als Windows om beheerdersrechten vraagt.",
+    "doneTitle": "Systeemonderdelen opgeruimd",
+    "doneBody": "U kunt Argus nu afsluiten en het programmabestand van de draagbare versie verwijderen.",
+    "doneDeletePending": "De service met verhoogde rechten is gemarkeerd voor verwijdering. Windows voltooit de verwijdering zodra alle programma’s die de service weergeven, zijn gesloten of zodra u Windows opnieuw start. U kunt Argus nu afsluiten en het programmabestand van de draagbare versie verwijderen.",
+    "doneCopyLocked": "De service en de geplande taak zijn verwijderd en Windows Taakbeheer is hersteld. De beveiligde kopie die nu in gebruik is, wordt verwijderd zodra u Windows opnieuw start. U kunt Argus nu afsluiten en het programmabestand van de draagbare versie verwijderen.",
+    "doneDataLeft": "Sommige bestanden in de volgende gegevensmappen zijn nog in gebruik. U kunt ze verwijderen nadat u Argus hebt afgesloten: {paths}",
+    "nothingToClean": "Er zijn geen systeemonderdelen om op te ruimen. U kunt Argus afsluiten en het programmabestand meteen verwijderen.",
+    "revealAndQuit": "Bestand tonen en afsluiten",
+    "quitOnly": "Alleen Argus afsluiten",
+    "failed": "Opruimen mislukt: {error}"
+  },
+  "nameMarks": {
+    "title": "Markeringen naast namen",
+    "desc": "Op de pagina’s Processen en Geschiedenis geven markeringen achter de programmanaam de status en kenmerken van het programma aan.",
+    "hung": "Programma’s die niet reageren",
+    "hungDesc": "Markeert een proces als een van de vensters niet meer reageert. Onderbroken processen worden overgeslagen.",
+    "x86": "32-bits programma’s",
+    "elevated": "Wordt uitgevoerd als administrator",
+    "elevatedDesc": "Markeert alleen processen in een gebruikerssessie. Systeemprocessen worden overgeslagen.",
+    "signature": "Digitale handtekening",
+    "signatureDesc": "Markeert programma’s zonder handtekening of met een ongeldige handtekening. Als deze optie uitstaat, controleert Argus handtekeningen alleen als de kolom ‘Digitale handtekening’ zichtbaar is of u de details bekijkt.",
+    "summary": "{on} van {total} ingeschakeld"
   }
 }
