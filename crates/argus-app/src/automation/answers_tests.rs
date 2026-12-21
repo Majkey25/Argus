@@ -364,6 +364,37 @@ fn processes_are_sorted_limited_and_grouped_by_name() {
 }
 
 #[test]
+fn program_ranking_and_child_names_ignore_non_ascii_case() {
+    let mut fake = machine();
+    let snapshot = Arc::get_mut(fake.snapshot.as_mut().unwrap()).unwrap();
+    snapshot.processes = vec![
+        row(10, 4, "editor.exe", 20., 100),
+        row(11, 10, "žluť.exe", 12., 40),
+        row(12, 10, "ŽLUŤ.exe", 11., 50),
+    ];
+    let top = ask(
+        &fake,
+        Query::Processes {
+            sort: ProcessSort::Cpu,
+            limit: 1,
+            name: None,
+            by_name: true,
+        },
+    )
+    .unwrap();
+    assert_eq!(top["groups"], 2);
+    assert_eq!(top["shown"], 1);
+    let first = &top["programs"][0];
+    assert_eq!(first["name"], "žluť.exe");
+    assert_eq!(first["cpuPercent"], 23.);
+    assert_eq!(first["processes"], 2);
+
+    let parent = ask(&fake, Query::Process { pid: 10 }).unwrap();
+    assert_eq!(parent["children"]["count"], 2);
+    assert_eq!(parent["children"]["names"], json!(["žluť.exe"]));
+}
+
+#[test]
 fn a_process_names_its_parent_and_children() {
     let fake = machine();
     let browser = ask(&fake, Query::Process { pid: 100 }).unwrap();

@@ -12,6 +12,7 @@
 //! Quantities carry their unit in their name (`memoryMiB`, `readKiBps`);
 //! what is not known is null, never 0.
 
+use std::collections::BTreeMap;
 use std::ops::Range;
 use std::path::Path;
 use std::sync::Arc;
@@ -415,32 +416,29 @@ fn processes(
         "matched": matched,
     });
     if by_name {
-        // name (lower case) → (shown name, processes, sums)
-        let mut groups: Vec<(String, Vec<&ProcessRow>)> = Vec::new();
-        rows.sort_by_key(|p| p.name.to_lowercase());
+        // Match recorded programs: group by lowercase name, show the first spelling.
+        let mut by_program = BTreeMap::<_, Vec<_>>::new();
         for p in rows {
-            match groups.last_mut() {
-                Some((key, members)) if key.eq_ignore_ascii_case(&p.name) => members.push(p),
-                _ => groups.push((p.name.to_string(), vec![p])),
-            }
+            by_program.entry(p.name.to_lowercase()).or_default().push(p);
         }
+        let mut groups: Vec<_> = by_program.into_values().collect();
         let total = |members: &[&ProcessRow], f: &dyn Fn(&ProcessRow) -> f64| {
             members.iter().map(|p| f(p)).sum::<f64>()
         };
         groups.sort_by(|a, b| {
             let key = |m: &[&ProcessRow]| total(m, &|p| sort_value(p, sort, network));
-            key(&b.1).total_cmp(&key(&a.1))
+            key(b).total_cmp(&key(a))
         });
         let programs: Vec<_> = groups
             .iter()
             .take(limit)
-            .map(|(name, members)| {
+            .map(|members| {
                 let sum_opt = |f: &dyn Fn(&ProcessRow) -> Option<u64>| {
                     let known: Vec<u64> = members.iter().filter_map(|p| f(p)).collect();
                     (!known.is_empty()).then(|| known.iter().sum::<u64>())
                 };
                 json!({
-                    "name": name,
+                    "name": members[0].name,
                     "processes": members.len(),
                     "cpuPercent": round1(total(members, &|p| f64::from(p.cpu))),
                     "memoryMiB": mib(members.iter().map(|p| p.private_ws).sum()),
@@ -493,10 +491,13 @@ fn process(sources: &dyn Sources, pid: u32) -> Result<Value, Refused> {
         .iter()
         .filter(|q| q.ppid == p.pid && q.create_time.0 >= p.create_time.0 && q.pid != p.pid)
         .collect();
-    let mut child_names: Vec<&str> = children.iter().map(|q| &*q.name).collect();
-    child_names.sort_unstable_by_key(|n| n.to_lowercase());
-    child_names.dedup_by(|a, b| a.eq_ignore_ascii_case(b));
-    child_names.truncate(10);
+    let mut names = BTreeMap::new();
+    for child in &children {
+        names
+            .entry(child.name.to_lowercase())
+            .or_insert(child.name.as_ref());
+    }
+    let child_names: Vec<_> = names.into_values().take(10).collect();
     let windows: Vec<&str> = snapshot
         .windows
         .iter()
