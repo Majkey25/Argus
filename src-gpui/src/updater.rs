@@ -56,6 +56,28 @@ const UPDATES_DIR: &str = "updates";
 const PENDING: &str = "pending.json";
 
 const FIRST_CHECK: Duration = Duration::from_secs(60);
+
+/// A background check runs only once the user has been through onboarding
+/// at least once (finished or skipped), left automatic checks on, and its
+/// time has come. Any finished onboarding counts, not only the current
+/// version: a later onboarding version must not stop the checks of a user
+/// who stays in the tray and does not open the window to see it. "Check now"
+/// does not use this, so it still runs during onboarding.
+fn background_check_due(
+    update_check: bool,
+    onboarding_completed: u32,
+    now_ms: i64,
+    next_check_ms: i64,
+) -> bool {
+    update_check && onboarding_completed > 0 && now_ms >= next_check_ms
+}
+
+/// Changing the channel looks for an update now only while automatic checks
+/// are on. With them off, the change only drops the old channel's download.
+pub(crate) fn channel_change_looks_now(update_check: bool) -> bool {
+    update_check
+}
+
 const TICK: Duration = Duration::from_secs(3600);
 const CHECK_EVERY_MS: i64 = 24 * 3600 * 1000;
 const RETRY_AFTER_MS: i64 = 6 * 3600 * 1000;
@@ -140,7 +162,8 @@ const INSTALLER: Artifact = Artifact::Installer(Arch::current());
 /// the installed argus.exe, or a copy made from it (an administrator start's,
 /// or the Task Manager replacement's), neither of which has the uninstaller
 /// beside it. A portable download stays portable wherever it runs, even beside
-/// another installation's uninstaller.
+/// another installation's uninstaller, and so does the Task Manager copy of
+/// one when Argus is not installed.
 fn is_portable(id: &str) -> bool {
     let Ok(exe) = std::env::current_exe() else {
         return true;
@@ -157,9 +180,11 @@ fn is_portable(id: &str) -> bool {
     )
 }
 
-/// `exe` is the installed image, a Task Manager interface copy (only an
-/// installation sets the replacement up), or an administrator copy of the
-/// installed image.
+/// `exe` is the installed image, an administrator copy of it, or a Task
+/// Manager interface copy while Argus is installed. A portable download sets
+/// the replacement up too: with no installation, the copy is the portable
+/// download's, and its installer would put a second Argus in Program Files
+/// while the portable download stays as it was.
 fn installed_image(
     exe: &Path,
     installed: Option<&Path>,
@@ -172,10 +197,11 @@ fn installed_image(
             .to_string_lossy()
             .eq_ignore_ascii_case(&full(b).to_string_lossy())
     };
-    task_manager_copy
-        || installed.is_some_and(|installed| {
-            same(exe, installed) || admin_source.is_some_and(|source| same(source, installed))
-        })
+    installed.is_some_and(|installed| {
+        task_manager_copy
+            || same(exe, installed)
+            || admin_source.is_some_and(|source| same(source, installed))
+    })
 }
 
 /// Read-only package check, before single-instance routing or a window.
@@ -253,8 +279,14 @@ pub fn start(app: &Host) {
             }
             std::thread::sleep(FIRST_CHECK);
             loop {
-                let due = app.settings().get().update_check
-                    && now_ms() >= app.updates().0.lock().unwrap().next_check;
+                let settings = app.settings().get();
+                let next_check = app.updates().0.lock().unwrap().next_check;
+                let due = background_check_due(
+                    settings.update_check,
+                    settings.onboarding,
+                    now_ms(),
+                    next_check,
+                );
                 if due {
                     crate::async_runtime::block_on(check(&app));
                 }
@@ -1762,6 +1794,32 @@ pub fn open_release_page(version: &str) -> Result<(), String> {
 mod tests {
     use super::*;
 
+    /// The first automatic check waits until onboarding is finished, and a
+    /// user who turned checks off never gets one. A manual check does not
+    /// use this.
+    #[test]
+    fn automatic_checks_wait_for_onboarding_and_the_users_answer() {
+        assert!(!background_check_due(true, 0, 1_000, 0));
+        assert!(background_check_due(true, 1, 1_000, 0));
+        assert!(!background_check_due(false, 1, 1_000, 0));
+        assert!(!background_check_due(true, 1, 1_000, 2_000));
+    }
+
+    /// A newer onboarding version does not hold back the checks of someone
+    /// who already went through an earlier one.
+    #[test]
+    fn an_earlier_onboarding_still_allows_automatic_checks() {
+        assert!(background_check_due(true, 1, 1_000, 0));
+        assert!(background_check_due(true, 3, 1_000, 0));
+    }
+
+    /// Changing the channel looks now only while automatic checks are on.
+    #[test]
+    fn a_channel_change_looks_only_while_automatic_checks_are_on() {
+        assert!(!channel_change_looks_now(false));
+        assert!(channel_change_looks_now(true));
+    }
+
     #[test]
     fn copies_of_the_installation_update_through_the_installer() {
         let installed = Path::new(r"C:Program FilesArgusargus.exe");
@@ -1788,7 +1846,17 @@ mod tests {
             Some(portable),
             false
         ));
-        assert!(installed_image(copy, None, None, true));
+        let interface = Path::new(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
+        assert!(installed_image(interface, Some(installed), None, true));
+    }
+
+    /// A portable download sets the Task Manager replacement up as well. With
+    /// no installation, its copy is told to download the new version rather
+    /// than run an installer that would put another Argus in Program Files.
+    #[test]
+    fn the_task_manager_copy_of_a_portable_download_stays_portable() {
+        let interface = Path::new(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
+        assert!(!installed_image(interface, None, None, true));
     }
 
     /// Settings that could not be read at start keep a release build from

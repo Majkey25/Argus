@@ -32,7 +32,7 @@
   - [AI 访问](guide/settings/ai-access.md)：AI 客户端经 MCP 只读查询、客户端配置、可查询与不提供的数据
   - [规则](guide/settings/rules.md)：程序启动时自动设置优先级或效率模式
   - [更新](guide/settings/updates.md)：检查与安装更新、新版本的提示、Star 提醒与旧版升级
-- [常见报错](guide/troubleshooting.md)：目录权限、特权服务与管理员运行的报错及处理方法
+- [常见报错](guide/troubleshooting.md)：目录权限、特权服务与管理员运行的报错，以及 NVIDIA 驱动配置引起的录制与启动问题的处理方法
 - [统计口径](guide/metrics.md)：内存、GPU、磁盘计数与电源使用情况的统计方法
 - [硬件数据的来源与限制](guide/hardware-data.md)：传感器的来源、系统与硬件的兼容范围
 
@@ -54,7 +54,7 @@
 - [多语言](development/i18n.md)：文案目录、用法、检查、增加语言与术语表
 - [提交与发布](development/release.md)：持续集成、提交信息、版本号、发布步骤与更新通道
 - [官网与发行镜像](development/website.md)：站点构建、发行镜像、部署与分发清单
-- [Windows 代码签名](development/signing.md)：SignPath 配置、测试工作流与正式签名
+- [Windows 代码签名](development/signing.md)：`evsign` 签名配置、派生程序范围、验证工作流与更新签名衔接
 - [依赖与安全维护](development/security.md)：工具链与依赖、安全边界与停维护依赖的迁移
 - [文档规范](development/docs-style.md)：文档的分类、结构、写法、格式与检查
 

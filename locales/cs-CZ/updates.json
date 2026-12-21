@@ -47,6 +47,7 @@
     "hint": "Instalace vyžaduje oprávnění správce. Argus se na chvíli zavře a po dokončení instalace se znovu otevře na stejné stránce.",
     "portable": "Přenosná verze se neaktualizuje automaticky. Novou verzi si stáhněte ze stránky vydaných verzí.",
     "github": "Zobrazit na GitHubu",
+    "website": "Zobrazit úplný přehled změn na webu",
     "install": "Restartovat a aktualizovat",
     "starting": "Spouští se…",
     "download": "Stáhnout",

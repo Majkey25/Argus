@@ -9,6 +9,7 @@ mod settings;
 mod vitals;
 pub(in crate::frontend) mod watch;
 use super::*;
+pub(super) use about::UpdateCheck;
 use argus_view_logic::fonts::FontRole;
 pub(super) use details::{cpu_time, date_time};
 use gpui_kit::component::ActiveTheme;
@@ -118,10 +119,14 @@ impl Desktop {
                     px(0.),
                     hidden,
                 );
-                // Drawn here rather than in the table, at the edge the list shows.
+                // Drawn here rather than in the table, at the edge the list
+                // shows: the bar, and under it the list's groups beside it.
                 let bar = self
                     .table_scrollbar(cx)
                     .map(|bar| super::shift::shifted(bar, point(-hidden, px(0.)), 1.));
+                let rail = self
+                    .table_group_rail()
+                    .map(|rail| super::shift::shifted(rail, point(-hidden, px(0.)), 1.));
                 // A search narrows the list: an accent ring around it says so at a glance.
                 let filtered = self.process.searching();
                 let accent = self.nav.palette.accent;
@@ -180,7 +185,7 @@ impl Desktop {
                                             .relative()
                                             // The accent header separator, over the
                                             // table's own (its component colour).
-                                            .when(filtered, |d| {
+                                            .when(filtered && !self.shows_treemap(), |d| {
                                                 d.child(
                                                     div()
                                                         .absolute()
@@ -197,6 +202,7 @@ impl Desktop {
                                     )
                                     .children(spacer)
                                     .children(pane)
+                                    .children(rail)
                                     .children(bar),
                             ),
                     )
@@ -820,10 +826,22 @@ impl Desktop {
             self.process.sections.iter().collect::<Vec<_>>(),
         );
         self.rebuild_rows(false, cx);
+        // The distribution view has a block for the program, none for one of
+        // its processes.
+        if self.shows_treemap()
+            && let Some(row) = self.process.rows.iter().find(|row| {
+                row.section.is_none() && row.members().any(|p| model::identity(p) == identity)
+            })
+        {
+            let key = row.key.clone();
+            self.reveal_details(&key);
+            self.act(FrontendAction::Select(key), window, cx);
+            return;
+        }
         self.reveal_details(&identity);
         self.act(FrontendAction::Select(identity.clone()), window, cx);
         // In the middle of the list, clear of the headings held at its top;
         // a row that shows already stays where it is.
-        self.bring_into_view(identity, ScrollStrategy::Center, cx);
+        self.bring_into_view(identity, ScrollStrategy::Center, false, cx);
     }
 }

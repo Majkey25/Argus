@@ -22,7 +22,9 @@
 | `ARGUS_GPUI_VIEW_TRACE` | 设置即开启 | 仅测试实例：每次桌面渲染输出 `ui-render-cost` |
 | `ARGUS_GPUI_GPU_TIMING` | 设置即开启 | 启用 D3D11 GPU 时间戳抽样，输出 `gpu-timing` |
 | `ARGUS_GPUI_OPAQUE_WINDOW` | `1` 或 `true` | 与启动参数 `--opaque-window` 相同：窗口使用不透明的交换链，不经 DirectComposition，背景为实色 |
+| `ARGUS_GPUI_DISABLE_MICA_CLEARTYPE` | 设置即开启 | 云母窗口的文字退回灰阶抗锯齿，不按主题的窗口底色预先合成 RGB 子像素的笔画边缘，用于对照，见[窗口外观](../design/window.md#云母窗口的-cleartype) |
 | `ARGUS_GPUI_COMPOSED_PRESENT` | 设置即开启 | 每帧复制到 DirectComposition 位图后提交，不翻转交换链，见[窗口外观](../design/window.md) |
+| `ARGUS_GPUI_FULL_PRESENT` | 设置即开启 | 交换链每次翻转都向系统报告整个窗口，不报告脏矩形；仍只重画变化的区域。用于判断屏幕上的残影是否来自局部呈现，见[曲线与时间轴](../design/charts.md#根节点与背景位图) |
 | `ARGUS_GPUI_USE_DWM_FLUSH` | 设置即开启 | 显示同步改用 `DwmFlush`，不使用合成器时钟 |
 | `ARGUS_GPUI_DEFER_RESIZE_PAINT` | 设置即开启 | 窗口缩放时不预先绘制新尺寸，恢复为 `WM_SIZE` 之后才绘制 |
 | `ARGUS_GPUI_TEST_OUTPUTLESS_RESIZE` | 设置即开启 | 仅带 `--test` 的实例使用无显示输出显卡的窗口缩放路径，验证大幅缩放时的缓冲区调整时机 |
@@ -80,6 +82,7 @@
 | `ARGUS_TEST_HISTORY` | `1` | 允许测试实例记录历史 |
 | `ARGUS_TEST_TRAY_DELAY_MS` | 1–10000 的整数 | 故障注入：每次托盘调用改为等待该毫秒数后报告成功 |
 | `ARGUS_TEST_BACKDROP_BUILD` | Windows 构建号 | 仅开发构建的独立测试实例：以该构建号判定系统背景材质的支持情况 |
+| `ARGUS_TEST_SYSTEM_ANIMATIONS` | `1` 或 `0` | 仅开发构建的独立测试实例：以此代替 Windows 的**动画效果**设置，`1` 为开启 |
 | `ARGUS_TEST_DATA_ROOT` | 文件夹路径 | 独立测试标识的配置与本地数据改放在该文件夹下 |
 
 各变量的补充说明：
@@ -87,6 +90,7 @@
 - `ARGUS_TEST_HISTORY`：带 `--test` 或 `--fixture` 的实例默认不写历史；`perf-native.mjs --history` 自动设置该变量。
 - `ARGUS_TEST_TRAY_DELAY_MS`：仅限带 `--test` 与独立测试标识的实例；`resilience-native.mjs --tray-delay` 自动设置。
 - `ARGUS_TEST_BACKDROP_BUILD`：`backdrop-fallback.json` 自带此设置。
+- `ARGUS_TEST_SYSTEM_ANIMATIONS`：托管的 CI 运行器关闭了动画效果，读数卡片随之不淡入、不滑动；`desk-detail.json` 与 `taskbar-detail.json` 自带 `1`。未在设置页单独设定的三项动画也按此取默认值。
 
 `ARGUS_TEST_DATA_ROOT` 用于无法写入用户目录的沙箱，例如设为 `target\test-profiles`。独立测试标识（`dev.argus.taskmanager.test.<标签>`）的配置与本地数据改放在 `<路径>\APPDATA\<标识>` 与 `<路径>\LOCALAPPDATA\<标识>`。
 

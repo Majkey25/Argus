@@ -11,8 +11,7 @@
     "selectTip": "Výběrem aplikace nebo procesu zobrazíte podrobnosti. Opětovným výběrem označení zrušíte.",
     "closeTip": "Podokno sbalíte pomocí ikony {icon} na panelu nástrojů stránky.",
     "tips": "Tipy",
-    "tipsCollapse": "Sbalit tipy",
-    "tipsExpand": "Rozbalit tipy",
+    "tipsDismiss": "Už nezobrazovat tipy",
     "cpu": "Procesor",
     "cores": {
       "one": "{count} jádro",

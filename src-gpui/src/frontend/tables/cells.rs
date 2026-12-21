@@ -240,6 +240,7 @@ impl CellSpec {
             CellKind::Dim
             | CellKind::ServicePid
             | CellKind::StartupLocation
+            | CellKind::StartupTrigger
             | CellKind::ProcessText
             | CellKind::Pid
             | CellKind::Identifier => {
@@ -872,7 +873,8 @@ fn app_mark_hint(row: &Row, mark: model::AppMark) -> String {
     }
 }
 
-fn row_icon_id(
+/// The icon a row shows: a WebView's host application's, else its own.
+pub(in crate::frontend) fn row_icon_id(
     row: &Row,
     owners: Option<&HashMap<u32, crate::frontend::lists::Owner>>,
 ) -> Option<u32> {

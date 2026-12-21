@@ -87,7 +87,7 @@ test("a source file of a crate held to the cycle baseline runs the cycle check f
     assert.equal(names(result)[0], "module cycles", file);
     assert.deepEqual(find(result, "module cycles").args, ["scripts/module-cycles.mjs"]);
   }
-  for (const file of ["tools/window-probe/src/main.rs", "vendor/gpui-pre/src/window.rs", "crates/argus-core/examples/dump.rs", "Cargo.lock"])
+  for (const file of ["tools/window-probe/src/main.rs", "vendor/gpui/src/window.rs", "crates/argus-core/examples/dump.rs", "Cargo.lock"])
     assert(!names(plan([file], { ui: false })).includes("module cycles"), file);
   // The baseline and the script are checked by the script tests, which hold the repository to it.
   assert.deepEqual(names(plan(["scripts/module-cycles.json"])), ["script tests"]);
@@ -95,11 +95,12 @@ test("a source file of a crate held to the cycle baseline runs the cycle check f
 });
 
 test("vendored GPUI is checked through Argus and the step files that cover it", () => {
-  const result = plan(["vendor/gpui-pre/src/window.rs", "vendor/gpui-pre-windows/src/window.rs"]);
+  const result = plan(["vendor/gpui/src/window.rs", "vendor/gpui_platform_windows/src/window.rs", "vendor/gpui_renderer_d3d11/src/directx_renderer.rs"]);
   assert(!names(result).includes("rustfmt"), "vendored code keeps upstream's formatting");
   assert(find(result, "clippy").args.includes("argus"));
   assert(find(result, "rust tests").args.includes("argus"));
-  assert(find(result, "gpui-pre-windows tests"));
+  assert(find(result, "gpui_platform_windows tests"));
+  assert(find(result, "gpui_renderer_d3d11 tests"));
   assert(find(result, "step files").args.includes("table-rows"));
 });
 
@@ -108,7 +109,7 @@ test("a frontend file runs its step files; one no rule names runs localization",
   assert.deepEqual(stepFilesFor("src-gpui/src/frontend/something_new.rs"), ["localization"]);
   // Every file of a page split into a folder runs that page's step files.
   assert.deepEqual(stepFilesFor("src-gpui/src/frontend/pages/settings/hotkey.rs"), ["section-rail", "setting-folds", "service-damaged", "hardware-acceleration", "history-settings"]);
-  assert.deepEqual(stepFilesFor("src-gpui/src/frontend/welcome/update_reader.rs"), ["update-reader"]);
+  assert.deepEqual(stepFilesFor("src-gpui/src/frontend/welcome/update_reader.rs"), ["update-reader", "about-update-check"]);
   // Its notes under a failed step link to the guide as the settings cards do.
   assert.deepEqual(stepFilesFor("src-gpui/src/frontend/welcome/onboarding.rs"), ["error-help", "portable-notice", "onboarding-steps"]);
   // The onboarding's steps and texts run the walk through every step.
@@ -169,7 +170,7 @@ test("the interface's logic outside GPUI runs the step files of the module that 
   assert.deepEqual(stepFilesFor("crates/argus-view-logic/src/model/user_groups.rs"), ["process-users"]);
   assert.deepEqual(
     stepFilesFor("crates/argus-view-logic/src/model/process_rows.rs"),
-    ["process-groups", "process-facts", "process-counters", "power-columns", "process-window-rows"],
+    ["process-groups", "process-facts", "process-counters", "power-columns", "process-window-rows", "process-search-command-line"],
   );
   assert.deepEqual(stepFilesFor("crates/argus-view-logic/src/model/sensor_layout.rs"), ["performance-menus", "cpu-cores"]);
   assert.deepEqual(stepFilesFor("crates/argus-view-logic/src/model/timeline.rs"), ["performance-menus", "desk-live"]);

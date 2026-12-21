@@ -28,6 +28,7 @@
   "ArgusUninstalling": "Probíhá odinstalace Argusu…",
   "ArgusUninstalled": "Argus byl odinstalován",
   "ArgusUninstalledText": "Argus byl z tohoto počítače odebrán.",
+  "ArgusPawnIOKept": "Sdílený ovladač PawnIO zůstává nainstalovaný, protože ho mohou používat i jiné programy. Pokud už ho nepotřebujete, odinstalujte ho samostatně ve Windows v části Nastavení → Aplikace.",
   "appRunning": "{product} je spuštěný. Zavřete ho a zkuste to znovu.",
   "appRunningOkKill": "{product} je spuštěný.\nKliknutím na OK ho ukončíte.",
   "failedToKillApp": "Aplikaci {product} se nepodařilo ukončit. Zavřete ji a zkuste to znovu.",

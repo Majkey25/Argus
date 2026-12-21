@@ -1,5 +1,5 @@
 use std::cmp::Ordering;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use argus_core::{ProcessRow, Snapshot};
@@ -31,12 +31,28 @@ pub fn summarize_services(names: &[String]) -> String {
 
 /// The Name column prefers the application/file description in every view.
 /// Expanded app members retain their executable identities below the app row.
+///
+/// The treemap draws the rows of the apps view as blocks: the same groups,
+/// keys, names and search, but with nothing folded away, since a fold it does
+/// not show would take a program off the map.
 pub fn process_rows(snapshot: &Arc<Snapshot>, options: ProcessOptions<'_>) -> Vec<Row> {
-    let keys = (options.mode == ProcessView::Apps).then(|| AppKeys::of(&snapshot.processes));
+    let unfolded = HashSet::new();
+    let options = if options.mode == ProcessView::Treemap {
+        ProcessOptions {
+            expanded: &unfolded,
+            sections: &unfolded,
+            user_folds: &unfolded,
+            ..options
+        }
+    } else {
+        options
+    };
+    let by_app = matches!(options.mode, ProcessView::Apps | ProcessView::Treemap);
+    let keys = by_app
+        .then(|| AppKeys::of_shown(&snapshot.processes, |p| super::shown_process(&options, p)));
     // The widths measured with every row open leave the windows out: a
     // long title would widen the Name column for every row.
-    let windows =
-        (options.mode == ProcessView::Apps && !options.open).then(|| Windows::of(snapshot));
+    let windows = (by_app && !options.open).then(|| Windows::of(snapshot));
     let mut rows = match options.users {
         Some(users) => user_rows(snapshot, users, &options, keys.as_ref(), windows.as_ref()),
         None => {
@@ -67,7 +83,7 @@ pub fn process_rows(snapshot: &Arc<Snapshot>, options: ProcessOptions<'_>) -> Ve
             };
             if !names.is_empty() && p.name.eq_ignore_ascii_case("svchost.exe") {
                 row.detail = p.name.as_ref().to_owned();
-            } else if !(options.mode == ProcessView::Apps && row.depth == 0) {
+            } else if !(by_app && row.depth == 0) {
                 row.detail = summarize_services(names);
             }
         }
@@ -323,6 +339,9 @@ pub(super) fn group_rows(
             || p.description.as_deref().is_some_and(contains)
             || p.company.as_deref().is_some_and(contains)
             || p.path.as_deref().is_some_and(contains)
+            // Digits alone ask for a process ID; command lines are full of
+            // numbers that would match unrelated processes.
+            || p.facts.command_line.as_deref().is_some_and(|line| query.finds_text(line))
             || p.web_view.as_deref().is_some_and(|w| {
                 w.host_name.as_deref().is_some_and(contains)
                     || w.host_description.as_deref().is_some_and(contains)
@@ -385,12 +404,12 @@ pub(super) fn group_rows(
     };
     let mut top = Vec::new();
     match options.mode {
-        ProcessView::Apps => {
+        ProcessView::Apps | ProcessView::Treemap => {
             let computed;
             let keys = match keys {
                 Some(keys) => keys,
                 None => {
-                    computed = AppKeys::of(processes);
+                    computed = AppKeys::of_shown(processes, |p| super::shown_process(options, p));
                     &computed
                 }
             };
@@ -734,6 +753,10 @@ fn append_groups(
                 ) => windows.rows(snapshot, visible.as_deref().unwrap_or(indices)),
                 _ => Vec::new(),
             };
+            let webview_group = row
+                .primary_process()
+                .is_some_and(|lead| lead.web_view.is_some());
+            let group_title = row.title.as_str();
             let mut children: Vec<_> = match &row.kind {
                 RowKind::ProcessGroup {
                     indices, visible, ..
@@ -749,7 +772,7 @@ fn append_groups(
                             subprocess_label(p)
                         };
                         let (label, detail) = if let Some(sub) = sub {
-                            let detail = if p.web_view.is_some() {
+                            let detail = if p.web_view.is_some() && webview_group {
                                 title(p)
                             } else {
                                 p.name.as_ref().to_owned()
@@ -758,9 +781,15 @@ fn append_groups(
                         } else {
                             let label = web_role(p).unwrap_or_else(|| p.name.as_ref().to_owned());
                             let detail = if p.web_view.is_none() {
-                                String::new()
-                            } else {
+                                p.description
+                                    .as_deref()
+                                    .filter(|d| !d.is_empty() && *d != group_title && *d != label)
+                                    .unwrap_or("")
+                                    .to_owned()
+                            } else if webview_group {
                                 title(p)
+                            } else {
+                                p.name.as_ref().to_owned()
                             };
                             (label, detail)
                         };
@@ -1421,6 +1450,69 @@ mod tests {
         assert!(!shown.contains(&"20:2") && !shown.contains(&"10:1"));
     }
 
+    /// The rows a view shows for `query`, sorted by CPU.
+    fn searched_in(snapshot: &Arc<Snapshot>, mode: ProcessView, query: &str) -> Vec<Row> {
+        let none = HashSet::new();
+        let hosted = HashMap::new();
+        process_rows(
+            snapshot,
+            ProcessOptions {
+                mode,
+                query,
+                sort: ProcessColumn::Cpu,
+                descending: true,
+                expanded: &none,
+                tree_expanded: &none,
+                sections: &none,
+                hosted: &hosted,
+                visibility: None,
+                featured: None,
+                users: None,
+                user_folds: &none,
+                open: false,
+            },
+        )
+    }
+
+    #[test]
+    fn a_search_finds_a_process_by_its_command_line() {
+        let with_line = |mut p: Value, line: &str| {
+            p["commandLine"] = json!(line);
+            p
+        };
+        let snapshot = snapshot(&[
+            with_line(
+                process(10, 1, 1, "shell", 0.),
+                r"C:\Windows\System32\cmd.exe",
+            ),
+            with_line(
+                process(20, 10, 2, "node", 3.),
+                r#""C:\Program Files\nodejs\node.exe" mcp-server.js --stdio"#,
+            ),
+            with_line(
+                process(21, 10, 3, "node", 1.),
+                r#""C:\Program Files\nodejs\node.exe" build.js --port 2000"#,
+            ),
+            process(30, 1, 4, "editor", 0.),
+        ]);
+        let pids = |rows: Vec<Row>| -> Vec<u32> { rows.iter().filter_map(Row::pid).collect() };
+        // The list keeps only the process whose arguments match, ignoring case.
+        let rows = searched_in(&snapshot, ProcessView::List, "MCP-SERVER");
+        assert_eq!(pids(rows), [20]);
+        // The tree keeps the ancestors of the match, and no other process.
+        let rows = searched_in(&snapshot, ProcessView::Tree, "mcp-server");
+        assert_eq!(pids(rows), [10, 20]);
+        // A process without a command line is found by the other fields only.
+        let rows = searched_in(&snapshot, ProcessView::List, "editor");
+        assert_eq!(pids(rows), [30]);
+        assert!(pids(searched_in(&snapshot, ProcessView::List, "nonexistent")).is_empty());
+        // Digits alone find process IDs, not the numbers in a command line.
+        let rows = searched_in(&snapshot, ProcessView::List, "20");
+        assert_eq!(pids(rows), [20]);
+        let rows = searched_in(&snapshot, ProcessView::List, "port 2000");
+        assert_eq!(pids(rows), [21]);
+    }
+
     #[test]
     fn the_widths_measured_with_everything_open_leave_the_windows_out() {
         let snapshot = windowed(
@@ -1523,12 +1615,23 @@ mod tests {
                     }
                 }),
             ),
+            with(
+                process(31, 999, 7, "msedgewebview2", 0.),
+                json!({
+                    "webView": {"browserPid": 31, "hostName": "Orphan", "role": "renderer"},
+                    "subprocess": {
+                        "workUnits": [{"kind": 1005, "title": "Orphaned document"}]
+                    }
+                }),
+            ),
         ]);
 
         // Apps view: group header stays the browser name; expanded children show tasks/roles.
         let group_key = app_key(&snapshot.processes, &snapshot.processes[0]);
         let chrome_key = app_key(&snapshot.processes, &snapshot.processes[3]);
-        let expanded: HashSet<String> = [group_key.clone(), chrome_key.clone()].into();
+        let launcher_key = app_key(&snapshot.processes, &snapshot.processes[5]);
+        let expanded: HashSet<String> =
+            [group_key.clone(), chrome_key.clone(), launcher_key].into();
         let rows = listed(&snapshot, ProcessView::Apps, ProcessColumn::Pid, &expanded);
         let by_pid = |pid: u32| {
             rows.iter()
@@ -1545,7 +1648,10 @@ mod tests {
         assert_eq!(by_pid(12).detail, "msedge.exe");
         assert_ne!(by_pid(21).title, "chrome.exe");
         assert_eq!(by_pid(21).detail, "chrome.exe");
-        assert!(by_pid(30).detail.contains("Embedded document"));
+        // Hosted WebView2 unfolds under its launcher; orphaned WebView2 stays a lone row.
+        assert_eq!(by_pid(30).title, "Embedded document");
+        assert_eq!(by_pid(30).detail, "msedgewebview2.exe");
+        assert!(by_pid(31).detail.contains("Orphaned document"));
 
         // Both kinds of host keep the app name under a launcher.
         let tree_expanded: HashSet<String> = ["1:1".into(), "10:1".into(), "20:4".into()].into();

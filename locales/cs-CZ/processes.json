@@ -1,4 +1,16 @@
 {
+  "treemap": {
+    "unattributed": "Nepřiřazeno (jádro, mezipaměť, sdílená paměť)",
+    "idle": "K dispozici",
+    "mode": {
+      "cpu": "CPU",
+      "memory": "Paměť",
+      "sideBySide": "Vedle sebe",
+      "stacked": "Pod sebou"
+    },
+    "other": "Ostatní",
+    "filtered": "Bez shody"
+  },
   "visibility": {
     "toggle": "Skrýt systémové procesy",
     "show": "Zobrazit systémové procesy",

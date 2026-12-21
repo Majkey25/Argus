@@ -80,6 +80,9 @@
     },
     "list": {
       "label": "Seznam"
+    },
+    "treemap": {
+      "label": "Rozložení"
     }
   },
   "status": {
@@ -106,7 +109,7 @@
   },
   "portable": {
     "title": "Toto je přenosná verze",
-    "body": "Přenosná verze nemá aktualizace přímo v aplikaci, zástupce v nabídce Start ani položku pro odinstalaci. Službu neaktualizuje automaticky. Pro každodenní používání doporučujeme instalovanou verzi. Nastavení i historie zůstanou zachovány.",
+    "body": "Přenosná verze nemá aktualizace přímo v aplikaci, zástupce v nabídce Start ani položku pro odinstalaci ve Windows. Pokud jste zapnuli službu se zvýšenými oprávněními, spouštění jako správce nebo nahrazení Správce úloh, před odstraněním souboru v nastavení odeberte systémové součásti. Pro každodenní používání doporučujeme instalovanou verzi. Nastavení i historie zůstanou zachovány.",
     "website": "Stáhnout z webu",
     "github": "Stáhnout z GitHubu"
   },

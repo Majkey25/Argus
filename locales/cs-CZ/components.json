@@ -34,6 +34,7 @@
     "show": {
       "title": "Zobrazit ikonu v oznamovací oblasti",
       "desc": "Po vypnutí Argus dál běží na pozadí, sbírá vzorky, zaznamenává historii a uplatňuje pravidla.",
+      "exits": "Skrytí ikony neovlivní vzorkování, historii ani pravidla. Zavřením okna Argus ukončíte a na pozadí už nepoběží.",
       "onlyRelaunch": "Globální klávesová zkratka, monitor na hlavním panelu i monitor na ploše jsou vypnuté. Po zavření okno otevřete pouze opětovným spuštěním aplikace Argus."
     },
     "hide": {
@@ -41,6 +42,17 @@
       "confirm": "Skrýt ikonu",
       "body": "Po skrytí ikony otevřete okno opětovným spuštěním aplikace Argus. Vzorkování a uplatňování pravidel na pozadí pokračuje jako obvykle.",
       "toast": "Ikona v oznamovací oblasti byla skryta. Kdykoli ji můžete znovu zobrazit na stránce Součásti."
+    },
+    "closeQuit": {
+      "title": "Ukončit Argus?",
+      "body": {
+        "both": "Spolu s aplikací Argus se zavřou i monitory na hlavním panelu a na ploše. Tlačítkem „Nechat běžet“ zapnete volbu „Po zavření okna nechat Argus běžet na pozadí“.",
+        "taskbar": "Spolu s aplikací Argus se zavře i monitor na hlavním panelu. Tlačítkem „Nechat běžet“ zapnete volbu „Po zavření okna nechat Argus běžet na pozadí“.",
+        "desktop": "Spolu s aplikací Argus se zavře i monitor na ploše. Tlačítkem „Nechat běžet“ zapnete volbu „Po zavření okna nechat Argus běžet na pozadí“."
+      },
+      "keep": "Nechat běžet",
+      "quit": "Přesto ukončit",
+      "dontAsk": "Příště se neptat"
     }
   },
   "metrics": {
@@ -276,8 +288,9 @@
     },
     "style": {
       "title": "Styl",
-      "desc": "Křivky, kapsle a velké číslice potřebují místo na dva řádky textu. Na nižším hlavním panelu se zobrazí jako popisky.",
+      "desc": "Křivky, dvouřádkové křivky, kapsle a velké číslice potřebují místo na dva řádky textu. Na nižším hlavním panelu se zobrazí jako popisky.",
       "labels": "Popisky",
+      "graphs": "Dvouřádkové křivky",
       "curves": "Křivky",
       "capsules": "Kapsle",
       "figures": "Velké číslice"

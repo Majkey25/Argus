@@ -18,7 +18,7 @@
     "title": "Odebrat aplikaci {name} ze seznamu Po spuštění?",
     "registry": "Položka „{entry}“ bude odstraněna z umístění {location}. Tuto akci nelze vrátit zpět. Samotný program zůstane zachován.",
     "file": "Položka „{entry}“ v umístění {location} bude přesunuta do Koše. Samotný program zůstane zachován.",
-    "program": "Soubor „{entry}“ v umístění {location} bude přesunut do Koše. Jde přímo o program nebo skript, který se spouští při startu systému.",
+    "program": "Soubor „{entry}“ v umístění {location} bude přesunut do Koše. Jde přímo o program nebo skript, který se spouští při přihlášení.",
     "task": "Naplánovaná úloha „{entry}“ bude odstraněna z Plánovače úloh. Tuto akci nelze vrátit zpět. Samotný program zůstane zachován.",
     "done": "Aplikace {name} byla odebrána ze seznamu Po spuštění.",
     "error": {
@@ -37,7 +37,8 @@
   "search": "Hledat podle názvu, vydavatele nebo příkazu",
   "column": {
     "publisher": "Vydavatel",
-    "location": "Umístění"
+    "location": "Umístění",
+    "trigger": "Aktivační událost"
   },
   "missing": {
     "label": "Chybí soubor",
@@ -68,5 +69,13 @@
     "folder": "Složka Po spuštění",
     "package": "Balíček aplikace",
     "task": "Naplánovaná úloha"
+  },
+  "trigger": {
+    "boot": "Při spuštění systému",
+    "logon": "Při přihlášení",
+    "time": "V určený čas",
+    "daily": "Denně",
+    "weekly": "Týdně",
+    "monthly": "Měsíčně"
   }
 }

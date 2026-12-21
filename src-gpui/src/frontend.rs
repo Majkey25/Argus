@@ -3,6 +3,7 @@ mod answers;
 mod appearance;
 mod assets;
 mod backend;
+mod bounce;
 mod caption;
 mod charts;
 mod collation;
@@ -51,6 +52,7 @@ mod test_control;
 mod theme;
 mod tips;
 mod tray;
+mod treemap;
 mod type_search;
 mod units;
 mod users;
@@ -62,7 +64,7 @@ use answers::Answer;
 use argus_core::tr;
 pub(in crate::frontend) use argus_view_logic::page::Page;
 pub(in crate::frontend) use argus_view_logic::views::{
-    ConnectionView, CpuMode, DevicePage, ProcessView,
+    ConnectionView, CpuMode, DevicePage, ProcessView, TreemapMode,
 };
 use gpui_kit::base::Button;
 use gpui_kit::component::{
@@ -127,6 +129,8 @@ pub(in crate::frontend) enum FrontendAction {
     Sort(tables::SortColumn),
     Page(Page),
     View(ProcessView),
+    /// What the distribution view measures, or that it shows both.
+    TreemapMode(TreemapMode),
     ConnectionView(ConnectionView),
     Select(String),
     /// Process rows picked with Ctrl or Shift, or all of them (`picks`).
@@ -515,6 +519,7 @@ impl Desktop {
         // default of each.
         let saved = |key: &str| prefs.get::<String>(key, String::new());
         let view = ProcessView::saved(&saved("view"));
+        let treemap_mode = TreemapMode::saved(&saved("treemapMode"));
         let connection_view = ConnectionView::saved(&saved("connectionView"));
         let connection_folds: HashSet<String> = prefs
             .get::<Vec<String>>("openedConnectionApps", vec![])
@@ -567,6 +572,9 @@ impl Desktop {
             monitors: monitors::Monitors::default(),
             process: state::ProcessPageState {
                 view,
+                treemap_mode,
+                treemap_area: Rc::default(),
+                treemap_hovered: Rc::default(),
                 sorts,
                 query: String::new(),
                 queries: HashMap::new(),
@@ -710,6 +718,7 @@ impl Desktop {
                 located: None,
                 focus_rule: None,
                 about_epoch: None,
+                update_check: Default::default(),
                 settings_epoch: None,
             },
             overlay: state::OverlayModalState::default(),
@@ -944,7 +953,33 @@ pub fn run(host: Host, options: Options) -> anyhow::Result<()> {
                 ..TitleBar::window_options()
             };
             let owner = host.clone();
-            if let Err(error) = gpui_kit::open_window(opts, cx, move |window, cx| {
+            // GPUI makes the window in a task: the quit handler is in place
+            // before it, so that a quit meanwhile (the end of the Windows
+            // session) still saves. A window that could not be made leaves the
+            // exit code at 1, as no handler ran then.
+            let failed = Rc::new(Cell::new(false));
+            cx.on_app_quit({
+                let owner = owner.clone();
+                let failed = failed.clone();
+                move |_| {
+                    if !failed.get() {
+                        crate::memory_report::finish();
+                        owner.exit(0);
+                        // A quit and the end of the Windows session both come here.
+                        crate::disk_reads::finish();
+                        if !crate::portable_cleanup::data_deleted() {
+                            crate::window_state::flush();
+                            // Preferences are written in the background: finish before exit.
+                            prefs::flush(Duration::from_secs(2));
+                            // So are the settings changed on the interface thread.
+                            crate::flush_settings(&owner);
+                        }
+                    }
+                    async {}
+                }
+            })
+            .detach();
+            let opened = gpui_kit::open_window(opts, cx, move |window, cx| {
                 window.set_window_title(&argus_app::config::app_title());
                 let mut prefs = prefs::Prefs::load(
                     host.path()
@@ -1008,27 +1043,18 @@ pub fn run(host: Host, options: Options) -> anyhow::Result<()> {
                     hundred,
                     scrim,
                 })
-            }) {
-                argus_core::diagnostics::warn(
-                    "native window creation",
-                    argus_core::diagnostics::error_chain(error.as_ref()),
-                );
-                *run_open_error.lock().unwrap_or_else(|e| e.into_inner()) = Some(error);
-                owner.exit(1);
-                cx.quit();
-                return;
-            }
-            cx.on_app_quit(move |_| {
-                crate::memory_report::finish();
-                owner.exit(0);
-                // A quit and the end of the Windows session both come here.
-                crate::disk_reads::finish();
-                crate::window_state::flush();
-                // Preferences are written in the background: finish before exit.
-                prefs::flush(Duration::from_secs(2));
-                // So are the settings changed on the interface thread.
-                crate::flush_settings(&owner);
-                async {}
+            });
+            cx.spawn(async move |cx| {
+                if let Err(error) = opened.await {
+                    argus_core::diagnostics::warn(
+                        "native window creation",
+                        argus_core::diagnostics::error_chain(error.as_ref()),
+                    );
+                    *run_open_error.lock().unwrap_or_else(|e| e.into_inner()) = Some(error);
+                    failed.set(true);
+                    owner.exit(1);
+                    cx.update(|cx| cx.quit());
+                }
             })
             .detach();
         });
