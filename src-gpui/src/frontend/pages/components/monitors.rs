@@ -46,7 +46,7 @@ const fn moved(
     }
 }
 
-const DESKTOP: [Moved; 17] = [
+const DESKTOP: [Moved; 18] = [
     moved(
         Sheet::Order,
         "SortIcon",
@@ -173,6 +173,12 @@ const DESKTOP: [Moved; 17] = [
         "PointerIcon",
         "components.desktop.card.title",
         &["components.desktop.card.desc"],
+    ),
+    moved(
+        Sheet::Place,
+        "ResetIcon",
+        "components.desktop.menu.resetPosition",
+        &["components.desktop.position.automatic"],
     ),
 ];
 

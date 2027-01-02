@@ -54,7 +54,7 @@ fn key(index: u64) -> Answer {
 
 /// The widest of `texts` as one line of interface text, with a pixel to
 /// spare: a column this wide holds each of them unwrapped.
-fn widest<'a>(
+pub(super) fn widest<'a>(
     texts: impl IntoIterator<Item = &'a str>,
     size: Pixels,
     weight: FontWeight,
@@ -953,30 +953,39 @@ impl Desktop {
         );
         let shown = *state.read(cx);
         let owner = cx.entity().downgrade();
+        let text = label(if shown {
+            "performance.disk.hide"
+        } else {
+            "performance.disk.show"
+        });
         div()
+            .min_w_0()
             .flex()
+            .flex_wrap()
             .items_baseline()
-            .gap(px(10.))
-            .child(if shown {
+            .gap_x(px(10.))
+            .gap_y(px(4.))
+            .child(div().min_w_0().max_w_full().child(if shown {
                 serial.to_owned()
             } else {
                 "•".repeat(12)
-            })
+            }))
             .child(
-                div()
-                    .id(SharedString::from(format!("disk-serial-toggle-{index}")))
-                    .text_size(theme::font(12.))
-                    .text_color(p.accent)
-                    .cursor_pointer()
-                    .child(label(if shown {
-                        "performance.disk.hide"
-                    } else {
-                        "performance.disk.show"
-                    }))
-                    .on_click(move |_, _, cx| {
-                        state.update(cx, |shown, _| *shown = !*shown);
-                        let _ = owner.update(cx, |_, cx| cx.notify());
-                    }),
+                self.pressable(
+                    div()
+                        .id(SharedString::from(format!("disk-serial-toggle-{index}")))
+                        .flex_shrink_0()
+                        .whitespace_nowrap()
+                        .text_size(theme::font(12.))
+                        .text_color(p.accent)
+                        .cursor_pointer()
+                        .child(text.clone())
+                        .on_click(move |_, _, cx| {
+                            state.update(cx, |shown, _| *shown = !*shown);
+                            let _ = owner.update(cx, |_, cx| cx.notify());
+                        }),
+                    text,
+                ),
             )
             .into_any_element()
     }

@@ -196,6 +196,7 @@ impl Desktop {
             let action = match item {
                 "topmost" => Some(DeskMenuAction::Topmost),
                 "locked" => Some(DeskMenuAction::Locked),
+                "resetPosition" => Some(DeskMenuAction::ResetPosition),
                 "hide" => Some(DeskMenuAction::Hide),
                 "settings" => Some(DeskMenuAction::Settings),
                 "look:strip" => Some(DeskMenuAction::LookStrip),
@@ -209,6 +210,14 @@ impl Desktop {
             if let Some(action) = action {
                 self.desktop_monitor_event(&DesktopMonitorEvent::Menu(action), window, cx);
             }
+        }
+        // The desktop monitor dragged and let go at [x, y], screen pixels.
+        // After its menu's item, so that one control can ask for both while
+        // the settings of its `desktopMonitor` are still being saved.
+        if let Some(to) = control.get("desktopMonitorDrag") {
+            let to = serde_json::from_value::<[i32; 2]>(to.clone())
+                .unwrap_or_else(|_| panic!("no place on the screen {to}"));
+            assert!(self.drag_desk(to, window, cx), "no desktop monitor to drag");
         }
         // An edge of the desktop monitor's window, as if dragged: "left" or
         // "right", how many physical pixels wide the window is to get, and

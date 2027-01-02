@@ -17,8 +17,9 @@ import CpuDetails, { logicalTemperatures } from "./CpuDetails";
 import {graphSnapshot,animateGraphSwitch} from "./graphSwitch";
 import DiskDetails from "./DiskDetails";
 import { isSmart, planGrid, shownEngines, withCount, withEngine, withSmart, type EngineChoice } from "./engineGrid";
+import { Icon } from "./icons";
 import type { AnchorMenu, MenuEntry } from "./Pages";
-import { Chart, percentOf, seriesOf, SteadyCurve, wattsText } from "./perfParts";
+import { Card, Chart, percentOf, seriesOf, SteadyCurve, wattsText } from "./perfParts";
 import { cpuPower, cpuTemperature, useSystemHistory, type Device } from "./Processes";
 import {
   adapterAt,
@@ -67,16 +68,19 @@ interface Props {
   onAnchorMenu: AnchorMenu;
   /** A context menu at the pointer (Replica's). */
   onMenu: (event: ReactMouseEvent, items: MenuEntry[]) => void;
+  onCopy: (text: string, what: string) => void;
 }
 // Which page of a device shows: the CPU's overview (as one curve or one per
 // logical processor, all of them or one kind of core) or its details, and the
-// disk's overview or its details. The window holds them, so that they outlast
-// a visit to another page and the home page can ask for one of them.
+// overview or the details of the disk and of the network adapter. The window
+// holds them, so that they outlast a visit to another page and the home page
+// can ask for one of them.
 export interface PerformancePages {
   cpuPage: "overview" | "details";
   graph: "overall" | "logical";
   filter: "all" | "p" | "e";
   diskPage: "overview" | "details";
+  nicPage: "overview" | "details";
   /** The device list's order, as dragged; and the devices taken out of it. */
   order: Device[];
   hidden: Device[];
@@ -192,6 +196,17 @@ function Head({ title, model, children }: { title: string; model?: string; child
       </div>
       {model && <span className="a-model">{model}</span>}
     </header>
+  );
+}
+/** An address with a button beside it to copy it (performance/network.rs `copyable_address`). */
+function Copyable({ text, action, onCopy }: { text: string; action: string; onCopy: () => void }) {
+  return (
+    <span className="a-copyable">
+      {text}
+      <button type="button" className="a-icon-btn" title={action} aria-label={action} onClick={onCopy}>
+        <Icon name="copy" size={13} />
+      </button>
+    </span>
   );
 }
 function Legend({ items }: { items: [string, string, string?][] }) {
@@ -375,7 +390,7 @@ const PERFORMANCE_CHART_MIN_WIDTH = 160;
 const PERFORMANCE_SPLITTER_WIDTH = 12;
 export default function Performance(p: Props) {
   const active = p.active !== false;
-  const { graph, filter, cpuPage, diskPage, hidden, kernel } = p.pages;
+  const { graph, filter, cpuPage, diskPage, nicPage, hidden, kernel } = p.pages;
   // A device the saved order does not name yet takes its place from the default order.
   const order = useMemo(() => {
     const out = p.pages.order.filter((d) => defaultDevices.includes(d));
@@ -435,6 +450,7 @@ export default function Performance(p: Props) {
   };
   const setCpuPage = (cpuPage: PerformancePages["cpuPage"]) => p.onPages({ cpuPage });
   const setDiskPage = (diskPage: PerformancePages["diskPage"]) => p.onPages({ diskPage });
+  const setNicPage = (nicPage: PerformancePages["nicPage"]) => p.onPages({ nicPage });
   // The tick at which the disk's details were last read: each time its
   // details page opens, and again from the head's button.
   const [diskRead, setDiskRead] = useState(0);
@@ -967,55 +983,89 @@ export default function Performance(p: Props) {
             ["发送链路速度", linkText(a.transmit)],
           ]
         : [["链路速度", linkText(a.link)]];
-    body = (
-      <>
-        <Head title={a.name} model={a.model} />
-        <Chart
-          title="吞吐量"
-          top={rateLabel(netMax)}
-          max={netMax}
-          curve={curve}
-          // The rate in the chosen unit, then in the other one.
-          readout={{ names: ["接收", "发送"], format: (v) => `${byteRate(v)}（${bitRate(v)}）` }}
-          fill
-          color={a.color}
-          series={[
-            { values: rx, color: a.color },
-            { values: tx, color: a.color, dashed: true, fill: false },
-          ]}
-        />
-        <Legend
+    const head = (
+      <Head title={a.name} model={a.model}>
+        <Segments
+          label="网络适配器页面"
+          value={nicPage}
+          onChange={setNicPage}
           items={[
-            ["接收", a.color],
-            ["发送", a.color, "dashed"],
+            { value: "overview", label: "概览" },
+            { value: "details", label: "详情" },
           ]}
         />
-        <Stats
-          figures={[
-            ["接收", rxValue, rxUnit, bitRate(r.rx)],
-            ["发送", txValue, txUnit, bitRate(r.tx)],
-          ]}
-          specs={[
-            ["连接类型", wifi ? "Wi-Fi" : "虚拟适配器"],
-            ...linkSpecs,
-            ["IPv4 地址", wifi ? "192.0.2.24" : "198.51.100.1"],
-            [
-              "IPv6 地址",
-              // WSL's switch carries no IPv6 address.
-              wifi ? (
-                <>
-                  <span>2001:db8::24</span>
-                  <span>2001:db8::8a2e:370:7334</span>
-                </>
-              ) : (
-                "—"
-              ),
-            ],
-            ["物理地址", wifi ? "02-00-00-00-00-01" : "02-00-00-00-00-02"],
-          ]}
-        />
-      </>
+      </Head>
     );
+    const copyable = (text: string, action: string, what: string) => <Copyable text={text} action={action} onCopy={() => p.onCopy(text, what)} />;
+    if (nicPage === "details")
+      body = (
+        <>
+          {head}
+          <div className="a-cards">
+            <Card title="IP 配置">
+              <dl className="a-specs">
+                <dt>子网掩码</dt>
+                <dd>{copyable(wifi ? "255.255.255.0" : "255.255.240.0", "复制子网掩码", "子网掩码")}</dd>
+                {/* WSL's switch has neither a gateway nor DNS servers. */}
+                <dt>默认网关</dt>
+                <dd>{wifi ? copyable("192.0.2.1", "复制默认网关", "默认网关") : "—"}</dd>
+                <dt>DNS 服务器</dt>
+                <dd>{wifi ? copyable("192.0.2.53", "复制 DNS 服务器地址", " DNS 服务器地址") : "—"}</dd>
+              </dl>
+            </Card>
+          </div>
+        </>
+      );
+    else
+      body = (
+        <>
+          {head}
+          <Chart
+            title="吞吐量"
+            top={rateLabel(netMax)}
+            max={netMax}
+            curve={curve}
+            // The rate in the chosen unit, then in the other one.
+            readout={{ names: ["接收", "发送"], format: (v) => `${byteRate(v)}（${bitRate(v)}）` }}
+            fill
+            color={a.color}
+            series={[
+              { values: rx, color: a.color },
+              { values: tx, color: a.color, dashed: true, fill: false },
+            ]}
+          />
+          <Legend
+            items={[
+              ["接收", a.color],
+              ["发送", a.color, "dashed"],
+            ]}
+          />
+          <Stats
+            figures={[
+              ["接收", rxValue, rxUnit, bitRate(r.rx)],
+              ["发送", txValue, txUnit, bitRate(r.tx)],
+            ]}
+            specs={[
+              ["连接类型", wifi ? "Wi-Fi" : "虚拟适配器"],
+              ...linkSpecs,
+              ["IPv4 地址", wifi ? "192.0.2.24" : "198.51.100.1"],
+              [
+                "IPv6 地址",
+                // WSL's switch carries no IPv6 address.
+                wifi ? (
+                  <>
+                    <span>2001:db8::24</span>
+                    <span>2001:db8::8a2e:370:7334</span>
+                  </>
+                ) : (
+                  "—"
+                ),
+              ],
+              ["物理地址", wifi ? "02-00-00-00-00-01" : "02-00-00-00-00-02"],
+            ]}
+          />
+        </>
+      );
   } else if (gpuOf(p.device)) {
     const g = gpuOf(p.device)!;
     const engineNames: string[] = [...g.engines];
@@ -1543,7 +1593,11 @@ export default function Performance(p: Props) {
             ref={view}
             className={
               "a-perf-body" +
-              ((p.device === "cpu" && cpuPage === "details") || (diskOf(p.device) && diskPage === "details") ? " is-details" : "")
+              ((p.device === "cpu" && cpuPage === "details") ||
+              (diskOf(p.device) && diskPage === "details") ||
+              (adapterOf(p.device) && nicPage === "details")
+                ? " is-details"
+                : "")
             }
           >
             {body}

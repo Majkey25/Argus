@@ -172,6 +172,16 @@ impl QueuedMonitorChanges {
     }
 }
 
+/// Whether a change from the desktop monitor itself, by its menu or a drag,
+/// goes the way of its editor's changes (`Desktop::change_monitor`): shown at
+/// once, and merged with those that wait while another setting is being saved.
+/// Every change to where the monitor lies does. With a drag waiting among the
+/// other commands (`settings_queue`) and "Restore default position" merged,
+/// the earlier of the two could be saved last.
+fn shown_at_once(patch: &crate::settings::DesktopMonitorPatch) -> bool {
+    patch.layout.is_some() || patch.position.is_some() || patch.reset_position
+}
+
 /// The taskbar monitor's look in each style, and what they were drawn for.
 pub(in crate::frontend) type StylePreviews = (u64, Vec<Option<Arc<RenderImage>>>);
 
@@ -587,6 +597,7 @@ impl DeskMonitor {
             )
         };
         let restyled = window_attrs(&settings) != window_attrs(&self.settings);
+        let reset_position = self.settings.position.is_some() && settings.position.is_none();
         let look = |s: &DesktopMonitor| {
             (
                 (s.layout, s.style, s.grouping, s.value_color_mode),
@@ -609,7 +620,9 @@ impl DeskMonitor {
         if drawn_changed {
             cx.notify();
         }
-        if restyled && let Some((width, height, _)) = self.placed {
+        if reset_position {
+            self.displays_changed(window, cx);
+        } else if restyled && let Some((width, height, _)) = self.placed {
             self.place(width, height, window, cx);
         }
     }
@@ -1438,6 +1451,23 @@ impl Desktop {
         self.monitors.heat.sweep(std::time::Instant::now());
     }
 
+    /// Takes the desktop monitor back to where it opens by itself, as
+    /// "Restore default position" in its menu does.
+    pub(in crate::frontend) fn reset_desktop_position(
+        &mut self,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.desk_look(
+            crate::settings::DesktopMonitorPatch {
+                reset_position: true,
+                ..Default::default()
+            },
+            window,
+            cx,
+        );
+    }
+
     /// The desktop monitor was dragged, an item of its menu chosen, or the
     /// pointer rested on a group of readings or pressed there.
     pub(in crate::frontend) fn desktop_monitor_event(
@@ -1479,6 +1509,12 @@ impl Desktop {
                     ..Default::default()
                 }
             }
+            DesktopMonitorEvent::Menu(DeskMenuAction::ResetPosition) => {
+                crate::settings::DesktopMonitorPatch {
+                    reset_position: true,
+                    ..Default::default()
+                }
+            }
             DesktopMonitorEvent::Menu(DeskMenuAction::Hide) => {
                 crate::settings::DesktopMonitorPatch {
                     enabled: Some(false),
@@ -1503,7 +1539,7 @@ impl Desktop {
                 return;
             }
         };
-        if patch.layout.is_some() {
+        if shown_at_once(&patch) {
             return self.desk_look(patch, window, cx);
         }
         self.request(
@@ -1939,6 +1975,23 @@ impl Desktop {
         blocks(&self.preview_gauges(&look.readings()), None, look)
     }
 
+    /// Drags the desktop monitor to (x, y) and lets it go there, for a test,
+    /// whose windows take no pointer; false while it does not show.
+    pub(in crate::frontend) fn drag_desk(
+        &mut self,
+        [x, y]: [i32; 2],
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> bool {
+        let Some(Open { view, .. }) = &self.monitors.desk else {
+            return false;
+        };
+        let left = crate::shell::desk::drag_to(view.read(cx).hwnd, x, y);
+        let moved = crate::native_runtime::DesktopMonitorEvent::Moved(left);
+        self.desktop_monitor_event(&moved, window, cx);
+        true
+    }
+
     /// What the tests read of the monitors (`inspectLayout.monitors`).
     pub(in crate::frontend) fn monitors_test_state(&self, cx: &App) -> Value {
         let desk = self.monitors.desk.as_ref().map(|open| {
@@ -1948,6 +2001,7 @@ impl Desktop {
                 "visible": crate::shell::desk::visible(view.hwnd),
                 "placed": view.placed.is_some(),
                 "position": [x, y],
+                "savedPosition": view.settings.position,
                 "size": view.placed.map(|(width, height, _)| [width.round(), height.round()]),
                 "onScreen": crate::shell::desk::on_screen(view.hwnd),
                 "layout": view.settings.layout,
@@ -2100,8 +2154,11 @@ impl Desktop {
 
 #[cfg(test)]
 mod tests {
-    use super::{BarImage, Gauge, Level, Part, curves_visually_equal, gauges_visually_equal};
-    use crate::settings::{DeskLayout, DeskStyle, Reading};
+    use super::{
+        BarImage, Gauge, Level, MonitorPatch, Part, QueuedMonitorChanges, curves_visually_equal,
+        gauges_visually_equal, shown_at_once,
+    };
+    use crate::settings::{DeskLayout, DeskStyle, DesktopMonitorPatch, Reading, Settings};
     use gpui_kit::gpui::{RenderImage, Styled, px};
     use gpui_test::{AppContext, Context, IntoElement, Render, TestAppContext, Window, img};
     use std::sync::Arc;
@@ -2137,6 +2194,44 @@ mod tests {
             trend: None,
             pair: None,
             tone: None,
+        }
+    }
+
+    /// The monitor taken back to its default place, then dragged, while
+    /// another setting is being saved; and the other way round. Both changes
+    /// wait in the same queue, so the later one is what is saved.
+    #[test]
+    fn the_last_place_given_during_another_save_is_the_one_saved() {
+        let drag = DesktopMonitorPatch {
+            position: Some([300, 200]),
+            ..Default::default()
+        };
+        let stretch = DesktopMonitorPatch {
+            position: Some([500, 200]),
+            tiles_width: Some(500),
+            ..Default::default()
+        };
+        let reset = DesktopMonitorPatch {
+            reset_position: true,
+            ..Default::default()
+        };
+        for (changes, last) in [
+            ([&reset, &drag], Some([300, 200])),
+            ([&drag, &reset], None),
+            ([&reset, &stretch], Some([500, 200])),
+            ([&stretch, &reset], None),
+        ] {
+            let mut queued = QueuedMonitorChanges::default();
+            for change in changes {
+                assert!(shown_at_once(change));
+                queued.push(MonitorPatch::Desktop(change.clone()));
+            }
+            let mut saved = Settings::default();
+            saved.desktop_monitor.position = Some([-500, 40]);
+            while let Some(change) = queued.take_next() {
+                change.apply_to_held(&mut saved);
+            }
+            assert_eq!(saved.desktop_monitor.position, last);
         }
     }
 

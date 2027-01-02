@@ -67,6 +67,8 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/monitor_editor\/(dress|looks|pictures)\.rs$|^crates\/argus-core\/src\/monitors\/look\.rs$|^crates\/argus-view-logic\/src\/taskbar_layout\/dress\.rs$/, ["monitor-looks", "desk-tiles-settings", "monitor-spacing"]],
   [/^src-gpui\/src\/frontend\/monitor_editor\/names\.rs$/, ["taskbar-names", "desk-tiles-settings"]],
   [/^src-gpui\/src\/frontend\/monitor_editor\/look\.rs$/, ["monitor-editor", "monitor-spacing", "desk-looks", "desk-color-upgrade", "desk-tiles-settings"]],
+  // Where the desktop monitor lies, and how it is taken back to its corner.
+  [/^src-gpui\/src\/frontend\/monitor_editor\/look\.rs$|^crates\/argus-app\/src\/settings\/monitors\.rs$/, ["desk-position"]],
   // The page of a monitor's gaps, and how they are saved.
   [/^src-gpui\/src\/frontend\/monitor_editor\/spacing\.rs$|^crates\/argus-core\/src\/monitors\/spacing\.rs$/, ["monitor-spacing"]],
   [/^src-gpui\/src\/frontend\/monitor_editor\/bar\.rs$/, ["monitor-editor", "monitor-spacing", "monitors", "monitor-display"]],
@@ -101,7 +103,7 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/process_types\.rs$|^crates\/argus-view-logic\/src\/model\/type_grouping\.rs$/, ["process-type-groups"]],
   [/^src-gpui\/src\/frontend\/featured\.rs$|^crates\/argus-view-logic\/src\/(featured|search_fold)\.rs$/, ["process-featured"]],
   [/^src-gpui\/src\/frontend\/sensor_hint\.rs$|^crates\/argus-view-logic\/src\/sensor_gap\.rs$/, ["cpu-cores", "sensor-metrics", "taskbar-detail", "taskbar-format"]],
-  [/^src-gpui\/src\/frontend\/(monitors|tray\/monitor)|^src-gpui\/src\/shell\/((desk|displays|gdi_icon|pixels)\.rs$|taskbar(\.rs$|\/(?!(offset|classic|classic_tests|adjust)\.rs$))|taskbar_draw(\.rs$|\/))|^crates\/argus-view-logic\/src\/(taskbar_layout(\.rs$|\/)|(monitor_projection|desk_blocks|desk_spacing)\.rs$)/, ["monitors", "monitor-display", "monitor-order", "monitor-metrics", "sensor-metrics", "monitor-vertical", "monitor-spacing", "desk-looks", "desk-start", "desk-live", "desk-strip", "desk-tiles", "desk-tiles-live", "desk-tiles-settings", "taskbar-format", "taskbar-names", "taskbar-swap", "taskbar-overflow", "taskbar-hover", "taskbar-font", "taskbar-offset", "taskbar-adjust", "desk-color-upgrade"]],
+  [/^src-gpui\/src\/frontend\/(monitors|tray\/monitor)|^src-gpui\/src\/shell\/((desk|displays|gdi_icon|pixels)\.rs$|taskbar(\.rs$|\/(?!(offset|classic|classic_tests|adjust)\.rs$))|taskbar_draw(\.rs$|\/))|^crates\/argus-view-logic\/src\/(taskbar_layout(\.rs$|\/)|(monitor_projection|desk_blocks|desk_spacing)\.rs$)/, ["monitors", "monitor-display", "monitor-order", "monitor-metrics", "sensor-metrics", "monitor-vertical", "monitor-spacing", "desk-looks", "desk-start", "desk-position", "desk-live", "desk-strip", "desk-tiles", "desk-tiles-live", "desk-tiles-settings", "taskbar-format", "taskbar-names", "taskbar-swap", "taskbar-overflow", "taskbar-hover", "taskbar-font", "taskbar-offset", "taskbar-adjust", "desk-color-upgrade"]],
   // What lights up under the pointer on the taskbar monitor: only a reading
   // with a card, or the mark.
   [/^crates\/argus-view-logic\/src\/reading_card\.rs$/, ["taskbar-hover"]],
@@ -157,7 +159,7 @@ export const STEP_RULES = [
   [/^crates\/argus-view-logic\/src\/type_ahead\.rs$/, ["service-type-ahead"]],
   // The window used without a pointer: where Tab stops, what is outlined, and
   // the menus the Menu key opens.
-  [/^src-gpui\/src\/frontend\/(backend|layout|menus|menus\/keyboard|search_suggest|widgets|pages\/performance\/rail_view|pages\/history\/(bar|chooser|navigator|presets|lanes\/header))\.rs$|^vendor\/gpui\/src\/elements\/div\/argus_focus\.rs$/, ["keyboard-navigation"]],
+  [/^src-gpui\/src\/frontend\/(backend|layout|menus|menus\/keyboard|search_suggest|widgets|pages\/performance\/(rail_view|network|network_details|disk_details)|pages\/history\/(bar|chooser|navigator|presets|lanes\/header))\.rs$|^vendor\/gpui\/src\/elements\/div\/argus_focus\.rs$/, ["keyboard-navigation"]],
   [/^src-gpui\/src\/frontend\/(backend\.rs$|pages\/(section_rail\.rs$|history\/(mod|table)\.rs$))|^crates\/argus-view-logic\/src\/page\.rs$/, ["search-shortcut"]],
   [/^src-gpui\/src\/frontend\/(search_suggest|lists)\.rs$|^crates\/argus-view-logic\/src\/(search_filter|search_fold)\.rs$/, ["structured-search", "search-shortcut", "process-search-command-line"]],
   [/^src-gpui\/src\/frontend\/(pages|layout)\.rs$|^src-gpui\/src\/frontend\/tables\/filters\.rs$/, ["reveal-filtered-service"]],
