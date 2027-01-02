@@ -54,7 +54,7 @@ fn key(index: u64) -> Answer {
 
 /// The widest of `texts` as one line of interface text, with a pixel to
 /// spare: a column this wide holds each of them unwrapped.
-fn widest<'a>(
+pub(super) fn widest<'a>(
     texts: impl IntoIterator<Item = &'a str>,
     size: Pixels,
     weight: FontWeight,

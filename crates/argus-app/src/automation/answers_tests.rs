@@ -186,8 +186,11 @@ fn machine() -> Fake {
     let mut nic = NicInfo::default();
     nic.name = "Ethernet".into();
     nic.mac = Some("02-00-5E-10-00-01".into());
-    nic.ipv4 = vec!["192.0.2.10".into()];
-    nic.ipv6 = vec!["2001:db8::10".into()];
+    nic.addresses.ipv4 = vec!["192.0.2.10".into()];
+    nic.addresses.ipv6 = vec!["2001:db8::10".into()];
+    nic.addresses.subnet_masks = vec!["255.255.255.0".into()];
+    nic.addresses.gateways = vec!["192.0.2.1".into()];
+    nic.addresses.dns = vec!["192.0.2.53".into()];
     snapshot.hardware.nics = vec![NicStats {
         info: Arc::new(nic),
         rx: 2048,
@@ -398,6 +401,11 @@ fn the_overview_tells_adapter_addresses() {
     assert_eq!(adapter["macAddress"], "02-00-5E-10-00-01");
     assert_eq!(adapter["ipv4"], json!(["192.0.2.10"]));
     assert_eq!(adapter["ipv6"], json!(["2001:db8::10"]));
+    // The network's own addresses stay in the window.
+    let text = adapter.to_string();
+    for kept in ["255.255.255.0", "192.0.2.1\"", "192.0.2.53"] {
+        assert!(!text.contains(kept), "{text}");
+    }
 }
 
 #[test]

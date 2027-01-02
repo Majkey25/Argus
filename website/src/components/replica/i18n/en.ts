@@ -801,7 +801,14 @@ export const exact: Record<string, string> = {
   "接收链路速度": "Receive link speed",
   "发送链路速度": "Send link speed",
   "IPv4 地址": "IPv4 address",
+  "子网掩码": "Subnet mask",
   "IPv6 地址": "IPv6 address",
+  "默认网关": "Default gateway",
+  "DNS 服务器": "DNS servers",
+  "IP 配置": "IP configuration",
+  "复制子网掩码": "Copy subnet mask",
+  "复制默认网关": "Copy default gateway",
+  "复制 DNS 服务器地址": "Copy DNS server address",
   "物理地址": "Physical address",
   "显示的引擎": "Engines shown",
   "仅显示曲线时间范围内有占用的引擎": "Only the engines busy within the charts' time span",
@@ -846,6 +853,7 @@ export const exact: Record<string, string> = {
   "序列号": "Serial number",
   // Performance: the disk's details page (DiskDetails.tsx), locales/en-US performance.disk.*.
   "磁盘页面": "Disk pages",
+  "网络适配器页面": "Network adapter pages",
   "重新读取": "Read again",
   "健康状况": "Health",
   "良好": "Good",
@@ -1172,6 +1180,9 @@ export const exact: Record<string, string> = {
   "已复制本机配置。": "Copied the PC specifications.",
   "已复制群号。": "Copied the group number.",
   "已复制频道链接。": "Copied the channel link.",
+  "已复制子网掩码。": "Copied the subnet mask.",
+  "已复制默认网关。": "Copied the default gateway.",
+  "已复制 DNS 服务器地址。": "Copied the DNS server address.",
 
   // The process columns: the header's menu, the "Select columns" dialog and
   // the columns themselves (Columns.tsx), in the app's words (processes.json).

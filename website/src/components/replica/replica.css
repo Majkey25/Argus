@@ -2684,6 +2684,21 @@ button.a-th:active {
 .a-specs dd > span {
   display: block;
 }
+/* An address and the button beside it that copies it, no taller than the line. */
+.a-specs dd > .a-copyable {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.a-copyable .a-icon-btn {
+  width: 20px;
+  height: 20px;
+  margin: -2px 0;
+  color: var(--a-ink-2);
+}
+.a-copyable .a-icon-btn:hover {
+  color: var(--a-ink);
+}
 /* Columns as Performance.tsx picks them for the grid's size; rows share the
    height left and flatten to the cards' least height (caption and plot,
    --row) before the view scrolls. */

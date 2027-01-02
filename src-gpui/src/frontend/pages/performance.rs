@@ -12,6 +12,7 @@ mod kernel_fade;
 mod memory;
 mod memory_details;
 mod network;
+mod network_details;
 pub(in crate::frontend) mod rail;
 mod rail_view;
 mod telemetry;
@@ -706,6 +707,7 @@ impl Desktop {
             "disk" => self.perf.disk_page == DevicePage::Details,
             "memory" => self.hardware_page("memoryPage") == DevicePage::Details,
             "gpu" => self.hardware_page("gpuPage") == DevicePage::Details,
+            "network" => self.hardware_page("nicPage") == DevicePage::Details,
             _ => false,
         };
         let body = div()

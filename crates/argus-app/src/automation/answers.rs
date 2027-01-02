@@ -318,8 +318,8 @@ fn overview(sources: &dyn Sources) -> Result<Value, Refused> {
                 "kind": n.info.kind,
                 "linkMbps": n.info.link_speed / 1_000_000,
                 "macAddress": n.info.mac,
-                "ipv4": n.info.ipv4,
-                "ipv6": n.info.ipv6,
+                "ipv4": n.info.addresses.ipv4,
+                "ipv6": n.info.addresses.ipv6,
                 "receiveKiBps": kibps(n.rx as f64),
                 "sendKiBps": kibps(n.tx as f64),
             })

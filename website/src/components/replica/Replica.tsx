@@ -258,12 +258,13 @@ export default function Replica({
   const [visitedPerformance, setVisitedPerformance] = useState(initialPage === "performance");
   const [dir, setDir] = useState(0);
   const [device, setDevice] = useState<Device>("cpu");
-  // The page shown within the CPU and the disk (Performance.tsx).
+  // The page shown within the CPU, the disk and the network adapter (Performance.tsx).
   const [performancePages, setPerformancePages] = useState<PerformancePages>({
     cpuPage: "overview",
     graph: "overall",
     filter: "all",
     diskPage: "overview",
+    nicPage: "overview",
     // Performance.tsx `defaultDevices` (the page loads later).
     order: ["cpu", "memory", "disk", "disk1", "wifi", "wsl", "gpu", "gpu1", "npu", "battery"],
     hidden: [],
@@ -1960,6 +1961,7 @@ export default function Replica({
                       onCompactDeviceMenu={publishPerformanceDeviceMenu}
                       onAnchorMenu={filterMenu}
                       onMenu={(event, items) => showMenu({ x: event.clientX, y: event.clientY }, items)}
+                      onCopy={copy}
                     />
                   </FreezeWhenHidden>
                 </div>

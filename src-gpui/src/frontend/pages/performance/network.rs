@@ -1,4 +1,4 @@
-//! Network adapter performance view and copyable IP/MAC address lists.
+//! Network adapter performance view and copyable address lists.
 use super::super::super::*;
 use super::super::section_rail::folding;
 use super::{Device, MAIN_MIN, missing, split};
@@ -20,9 +20,11 @@ const REVEAL_STAGGER_MOST: u64 = 120;
 const REVEAL_SLIDE: f32 = 4.;
 
 #[derive(Clone, Copy)]
-struct AddressCopy {
-    action: &'static str,
-    what: &'static str,
+pub(super) struct AddressCopy {
+    /// The button's name.
+    pub(super) action: &'static str,
+    /// What the notice says was copied.
+    pub(super) what: &'static str,
 }
 
 /// The heights of an address and its mask as last laid out, zero before: a
@@ -53,6 +55,12 @@ fn mask_and_address(shown: f32) -> (f32, f32) {
         (1. - shown / TURN).clamp(0., 1.),
         ((shown - TURN) / (1. - TURN)).clamp(0., 1.),
     )
+}
+
+/// Whether an address of an adapter, its gateways or its DNS servers is an
+/// IPv6 one, with or without a zone.
+fn is_ipv6(address: &str) -> bool {
+    address.contains(':')
 }
 
 fn link_speed(bits: f64) -> String {
@@ -181,14 +189,13 @@ impl Desktop {
     }
 
     /// The addresses of one kind, a button beside each to copy it. Those past
-    /// the first three fold behind a toggle; where they are `private`, every
-    /// one is masked until asked for.
-    fn addresses(
+    /// the first three fold behind a toggle, and every IPv6 address is masked
+    /// until asked for.
+    pub(super) fn addresses(
         &self,
         id: String,
         list: Vec<String>,
         copy: AddressCopy,
-        private: bool,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -201,11 +208,14 @@ impl Desktop {
         let reveal = window.use_keyed_state(privacy.clone(), cx, |_, _| false);
         let shown = *reveal.read(cx);
         let total = list.len();
+        // No switch for addresses that are folded away.
+        let in_view = if all { total } else { total.min(SHOWN) };
+        let masks = list[..in_view].iter().any(|address| is_ipv6(address));
         let p = self.nav.palette;
         let mut first = Vec::with_capacity(total);
         for (index, address) in list.into_iter().enumerate() {
             let row = format!("{id}-copy-{index}");
-            first.push(if private {
+            first.push(if is_ipv6(&address) {
                 self.private_address(row, index, address, copy, shown, window, cx)
             } else {
                 self.copyable_address(row, address, copy, cx)
@@ -231,6 +241,7 @@ impl Desktop {
             Button::new(id.clone())
                 .relative()
                 .self_start()
+                .max_w_full()
                 .flex()
                 .items_center()
                 .gap_1()
@@ -240,7 +251,7 @@ impl Desktop {
                 .text_color(p.accent)
                 .cursor_pointer()
                 .accessibility_label(text.clone())
-                .child(text)
+                .child(div().min_w_0().child(text))
                 .child(self.icon_probe(id))
                 .on_click(move |_, _, cx| {
                     on.update(cx, |on, _| *on = !*on);
@@ -250,7 +261,7 @@ impl Desktop {
         column()
             .children(first)
             .children(rest)
-            .when(private, |d| {
+            .when(masks, |d| {
                 let text = label(if shown {
                     "performance.network.maskIpv6"
                 } else {
@@ -292,6 +303,15 @@ impl Desktop {
             return Vec::new();
         };
         let info = &nic.info;
+        let page = self.hardware_page("nicPage");
+        let head = self.perf_head(
+            device.title.clone(),
+            Some(device.model.clone()),
+            Some(self.hardware_tabs("nicPage", page, cx)),
+        );
+        if page == DevicePage::Details {
+            return vec![head, self.nic_details(info, window, cx)];
+        }
         let prefix = format!("hardware.nics.{}", device.index);
         let bits = self.net_bits();
         let rate_stat = |key: &str, bytes: f64| {
@@ -334,27 +354,26 @@ impl Desktop {
                 vec![(label("performance.network.linkSpeed"), speed(receive))]
             };
         let nic_id = &info.id;
-        let ipv4 = self.addresses(
-            format!("nic-{nic_id}-ipv4"),
-            info.ipv4.clone(),
-            AddressCopy {
-                action: "performance.network.copyIpv4",
-                what: "performance.network.copied.ipv4",
-            },
-            false,
-            window,
-            cx,
+        let mut list = |id: &str, addresses: &[String], action, what| {
+            self.addresses(
+                format!("nic-{nic_id}-{id}"),
+                addresses.to_vec(),
+                AddressCopy { action, what },
+                window,
+                cx,
+            )
+        };
+        let ipv4 = list(
+            "ipv4",
+            &info.addresses.ipv4,
+            "performance.network.copyIpv4",
+            "performance.network.copied.ipv4",
         );
-        let ipv6 = self.addresses(
-            format!("nic-{nic_id}-ipv6"),
-            info.ipv6.clone(),
-            AddressCopy {
-                action: "performance.network.copyIpv6",
-                what: "performance.network.copied.ipv6",
-            },
-            true,
-            window,
-            cx,
+        let ipv6 = list(
+            "ipv6",
+            &info.addresses.ipv6,
+            "performance.network.copyIpv6",
+            "performance.network.copied.ipv6",
         );
         let mac = match info.mac.as_deref().filter(|mac| !mac.is_empty()) {
             Some(mac) => self.copyable_address(
@@ -385,7 +404,7 @@ impl Desktop {
             (label("performance.network.mac"), mac),
         ]);
         vec![
-            self.perf_head(device.title.clone(), Some(device.model.clone()), None),
+            head,
             self.chart_view(
                 "network-throughput",
                 &[
@@ -413,7 +432,17 @@ impl Desktop {
 
 #[cfg(test)]
 mod tests {
-    use super::{RowHeights, mask_and_address};
+    use super::{RowHeights, is_ipv6, mask_and_address};
+
+    #[test]
+    fn ipv6_addresses_are_told_apart_in_a_mixed_list() {
+        for address in ["2001:db8::53", "fe80::1%12", "fd00::51", "::ffff:192.0.2.1"] {
+            assert!(is_ipv6(address), "{address}");
+        }
+        for address in ["192.0.2.1", "255.255.255.0"] {
+            assert!(!is_ipv6(address), "{address}");
+        }
+    }
 
     #[test]
     fn a_mask_and_its_address_never_show_together() {
