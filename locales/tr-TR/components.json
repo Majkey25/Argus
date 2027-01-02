@@ -279,6 +279,7 @@
       "open": "Argus'u aç",
       "topmost": "Her zaman üstte",
       "locked": "Konumu kilitle",
+      "resetPosition": "Varsayılan konuma geri dön",
       "settings": "Masaüstü izleyicisini düzenle…",
       "hide": "Masaüstü izleyicisini kapat",
       "look": "Düzen",
@@ -327,6 +328,10 @@
     },
     "corner": {
       "title": "Köşe yuvarlaklığı"
+    },
+    "position": {
+      "manual": "Elle konumlandırıldı",
+      "automatic": "Ana ekranın sağ üst köşesinde"
     },
     "pairs": {
       "title": "Çift hızlar",

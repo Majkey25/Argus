@@ -425,6 +425,21 @@ fn move_client(hwnd: HWND, x: i32, y: i32) {
     }
 }
 
+/// Moves the window as a drag that ends with its client area at (x, y) does:
+/// inside the work area there. Where it got to.
+pub(crate) fn drag_to(window: super::WindowHandle, x: i32, y: i32) -> [i32; 2] {
+    let hwnd = window.0;
+    let mut client = RECT::default();
+    if let Some(work) = work_area(x, y)
+        && unsafe { GetClientRect(hwnd, &mut client) }.is_ok()
+    {
+        let (x, y) = inside(x, y, client.right, client.bottom, work);
+        move_client(hwnd, x, y);
+    }
+    let origin = client_origin(hwnd);
+    [origin.x, origin.y]
+}
+
 /// The monitor's menu at the pointer. Showing Argus happens here; the
 /// interface changes the settings for the other items.
 fn menu(hwnd: HWND) {
@@ -487,6 +502,15 @@ fn menu(hwnd: HWND) {
                 tr!("components.desktop.menu.locked"),
                 MF_STRING | check(monitor.locked),
             ),
+            (
+                6,
+                tr!("components.desktop.menu.resetPosition"),
+                if monitor.position.is_some() {
+                    MF_STRING
+                } else {
+                    MF_GRAYED
+                },
+            ),
             (0, String::new(), MF_SEPARATOR),
             (4, tr!("components.desktop.menu.settings"), MF_STRING),
             (5, tr!("components.desktop.menu.hide"), MF_STRING),
@@ -526,6 +550,7 @@ fn menu(hwnd: HWND) {
             3 => DeskMenuAction::Locked,
             4 => DeskMenuAction::Settings,
             5 => DeskMenuAction::Hide,
+            6 => DeskMenuAction::ResetPosition,
             10 => DeskMenuAction::LookPanel(DeskStyle::Tiles),
             11 => DeskMenuAction::LookPanel(DeskStyle::Matrix),
             12 => DeskMenuAction::LookPanel(DeskStyle::List),

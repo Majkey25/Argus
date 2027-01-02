@@ -279,6 +279,7 @@
       "open": "Abrir Argus",
       "topmost": "Siempre visible",
       "locked": "Bloquear posición",
+      "resetPosition": "Restaurar posición predeterminada",
       "settings": "Editar monitor de escritorio…",
       "hide": "Desactivar el monitor de escritorio",
       "look": "Disposición",
@@ -327,6 +328,10 @@
     },
     "corner": {
       "title": "Esquinas redondeadas"
+    },
+    "position": {
+      "manual": "Posición manual",
+      "automatic": "Esquina superior derecha de la pantalla principal"
     },
     "pairs": {
       "title": "Velocidades en pareja",
