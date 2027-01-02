@@ -954,17 +954,22 @@ impl Desktop {
         let shown = *state.read(cx);
         let owner = cx.entity().downgrade();
         div()
+            .min_w_0()
             .flex()
+            .flex_wrap()
             .items_baseline()
-            .gap(px(10.))
-            .child(if shown {
+            .gap_x(px(10.))
+            .gap_y(px(4.))
+            .child(div().min_w_0().max_w_full().child(if shown {
                 serial.to_owned()
             } else {
                 "•".repeat(12)
-            })
+            }))
             .child(
                 div()
                     .id(SharedString::from(format!("disk-serial-toggle-{index}")))
+                    .flex_shrink_0()
+                    .whitespace_nowrap()
                     .text_size(theme::font(12.))
                     .text_color(p.accent)
                     .cursor_pointer()
