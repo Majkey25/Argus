@@ -19,6 +19,12 @@ pub(in crate::frontend) fn asks_for_menu(stroke: &Keystroke) -> bool {
     }
 }
 
+/// Whether a key moves the focus on: Tab or Shift+Tab.
+fn moves_focus(stroke: &Keystroke) -> bool {
+    let m = stroke.modifiers;
+    stroke.key == "tab" && !(m.control || m.alt || m.platform || m.function)
+}
+
 /// Where a menu `height` px tall opens for `row`: under it, or over it where
 /// the window has no room below, so that the row stays in view. With room for
 /// neither it moves up from under the row as far as it must.
@@ -45,6 +51,34 @@ fn beside_row(
 }
 
 impl Desktop {
+    /// Tab over an open menu, drop-down or the History page's list of readings
+    /// closes it, and the focus goes back to what opened it. Left alone the
+    /// window's own Tab would take it to a control behind the menu, which would
+    /// stay open and have nothing to give back. Whether it did.
+    pub(in crate::frontend) fn close_menu_on_tab(
+        &mut self,
+        stroke: &Keystroke,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> bool {
+        if !moves_focus(stroke) {
+            return false;
+        }
+        if self.overlay.popup.is_some() {
+            self.close_menu(window, cx);
+            return true;
+        }
+        if self.overlay.select.is_some() {
+            self.close_select();
+            window.refresh();
+            cx.notify();
+            return true;
+        }
+        self.nav.page == Page::History
+            && self.overlay.modal.is_none()
+            && self.history_close_chooser(window, cx)
+    }
+
     /// Opens the menu of the row at `index` by the row, scrolling a row out of
     /// view into it first.
     pub(in crate::frontend) fn open_row_menu_from_keys(
@@ -84,7 +118,7 @@ impl Desktop {
 
 #[cfg(test)]
 mod tests {
-    use super::{MARGIN, asks_for_menu, beside_row};
+    use super::{MARGIN, asks_for_menu, beside_row, moves_focus};
     use gpui_kit::gpui::{Bounds, Keystroke, point, px, size};
 
     #[test]
@@ -101,6 +135,16 @@ mod tests {
             "m",
         ] {
             assert!(!asks(keys), "{keys}");
+        }
+    }
+
+    #[test]
+    fn tab_moves_the_focus_and_ctrl_tab_the_page() {
+        let moves = |keys| moves_focus(&Keystroke::parse(keys).unwrap());
+        assert!(moves("tab"));
+        assert!(moves("shift-tab"));
+        for keys in ["ctrl-tab", "ctrl-shift-tab", "alt-tab", "t"] {
+            assert!(!moves(keys), "{keys}");
         }
     }
 

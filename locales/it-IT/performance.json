@@ -547,6 +547,7 @@
       "minBadPerDie": "Blocchi difettosi min. per chip",
       "maxErase": "Cicli di cancellazione max.",
       "badBlocks": "Totale blocchi difettosi",
+      "grownBadBlocks": "Blocchi difettosi sopravvenuti",
       "programFails": "Errori di programmazione",
       "eraseFails": "Errori di cancellazione",
       "avgErase": "Cicli di cancellazione medi",
@@ -596,7 +597,9 @@
       "ipv4": "indirizzo IPv4",
       "ipv6": "indirizzo IPv6",
       "mac": "indirizzo fisico"
-    }
+    },
+    "revealIpv6": "Mostra indirizzi IPv6",
+    "maskIpv6": "Nascondi indirizzi IPv6"
   },
   "gpu": {
     "utilizationHint": "Utilizza il motore più occupato insieme alle letture di processi e driver.",

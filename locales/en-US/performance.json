@@ -539,6 +539,7 @@
       "minBadPerDie": "Min. bad blocks per die",
       "maxErase": "Maximum erase cycles",
       "badBlocks": "Total bad blocks",
+      "grownBadBlocks": "Grown bad blocks",
       "programFails": "Program failures",
       "eraseFails": "Erase failures",
       "avgErase": "Average erase cycles",
@@ -588,7 +589,9 @@
       "ipv4": "IPv4 address",
       "ipv6": "IPv6 address",
       "mac": "physical address"
-    }
+    },
+    "revealIpv6": "Show IPv6 addresses",
+    "maskIpv6": "Hide IPv6 addresses"
   },
   "gpu": {
     "utilizationHint": "Uses the busiest engine alongside process and driver readings.",

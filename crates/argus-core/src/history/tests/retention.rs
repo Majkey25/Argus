@@ -81,7 +81,7 @@ fn custom_storage_preserves_unowned_sidecars() {
     let owned_old = day_path(&actual, day - 40).with_extension("idx");
     fs::write(&owned_old, b"expired").unwrap();
     for path in [&picked, &actual] {
-        let mut rec = HistoryRecorder::start(path.clone());
+        let mut rec = HistoryRecorder::start(path.clone(), None);
         rec.record(&snapshot(day * DAY_MS, 1., vec![]));
         drop(rec);
         maintain(path, HistoryOptions::default(), day).unwrap();
@@ -324,7 +324,7 @@ fn interrupt_after_primary(tag: &str, destination_root: &Path, same_volume: bool
     // publication when next opened, even with the original source offline.
     for path in [&source, &dest] {
         prepare_directory(path, None).unwrap();
-        drop(HistoryRecorder::start(path.clone()));
+        drop(HistoryRecorder::start(path.clone(), None));
         assert_eq!(
             serde_json::to_value(frame(path, ts).unwrap()).unwrap(),
             expected
@@ -463,7 +463,7 @@ fn recording_profile_changes_split_the_pending_frame_and_preserve_old_readings()
             p
         })
         .collect();
-    rec.record(&snapshot(BASE, 1., rows.clone()));
+    rec.record(&snap_with_procs(BASE, 1., rows.clone()));
     let groups = RecordGroups {
         cpu_extra: false,
         sensors: false,

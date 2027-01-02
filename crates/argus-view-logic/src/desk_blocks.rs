@@ -5,6 +5,7 @@
 //! name goes before it only where the unit does not tell or the user gave
 //! it one of its own.
 
+use std::collections::BTreeMap;
 use std::ops::Range;
 
 use argus_core::monitors::{
@@ -17,10 +18,10 @@ use crate::desk_spacing::Spaces;
 use crate::heat::Level;
 use crate::model::Timeline;
 use crate::monitor_projection::{
-    CURVE_SAMPLES, Gauge, RATE_FLOOR, captions, combined, desk_curve, device_brief, device_title,
-    grouped, groups, marks, metric_key, mixed_title, one_device, pair_level, scaled,
+    CURVE_SAMPLES, Gauge, Part, RATE_FLOOR, captions, combined, desk_curve, device_brief,
+    device_title, grouped, groups, marks, metric_key, mixed_title, one_device, pair_level, scaled,
 };
-use crate::value_format::Unit;
+use crate::value_format::{Unit, figure_of};
 
 /// A curve's values and a bar's length, of this many steps: finer than a
 /// tile is high, so that a change too small to see is none.
@@ -49,6 +50,8 @@ pub struct Cell {
     pub level: Level,
     /// Either direction can be the faster one and show a warning.
     pub rate_warning: bool,
+    /// One of the two rates of a pair, which come after one another.
+    pub paired: bool,
     /// `text` says why there is no value.
     pub quiet: bool,
     /// It has an upper limit, and a bar.
@@ -60,6 +63,15 @@ pub struct Cell {
     pub tone: Option<[u8; 3]>,
     /// What its tile draws of it.
     pub graph: DeskGraph,
+}
+
+impl Cell {
+    /// Whether the room for its widest text is mostly wider than its value
+    /// by a digit, as of "100 %": a load, a temperature, a power.
+    pub fn spares_a_digit(&self) -> bool {
+        let digits = self.widest.chars().take_while(char::is_ascii_digit);
+        digits.count() == 3
+    }
 }
 
 /// A device's readings, or those of a group made by hand.
@@ -383,6 +395,7 @@ fn block(
                 && gauge
                     .bounds
                     .is_some_and(|bounds| bounds.high.is_some() || bounds.critical.is_some()),
+            paired,
             quiet: part.quiet,
             bar: gauge.bar || ((leads || alike) && (rated || turns(metric))),
             fill: fill.map(steps),
@@ -470,6 +483,40 @@ fn block(
     }
 }
 
+/// Whether the reading at `at` of `gauges`, a group, can go under its name,
+/// right after the device's pair of rates and without a name of its own: a
+/// temperature, whose unit, where it shows, says enough there.
+pub fn goes_unnamed(gauges: &[Gauge], at: usize, names: &BTreeMap<String, String>) -> bool {
+    let [before, gauge] = match gauges.get(at.wrapping_sub(1)..=at) {
+        Some([before, gauge]) => [before, gauge],
+        _ => return false,
+    };
+    let warm =
+        |part: &Part| part.unit == Some(Unit::Celsius) && figure_of(&part.widest) != part.widest;
+    one_device(gauges)
+        && before.parts.len() == 2
+        && matches!(gauge.parts.as_slice(), [part] if warm(part))
+        && !unclear(gauge.reading.metric)
+        && !names.contains_key(&desk_name_of(&gauge.reading, 0))
+}
+
+/// `values` in turn, both rates of a pair together where they stand over one
+/// another (`stacked`).
+pub fn together<'a>(
+    values: impl IntoIterator<Item = &'a Cell>,
+    stacked: bool,
+) -> Vec<(&'a Cell, Option<&'a Cell>)> {
+    let mut values = values.into_iter().peekable();
+    let mut shown = Vec::new();
+    while let Some(value) = values.next() {
+        let other = (stacked && value.paired)
+            .then(|| values.next_if(|next| next.paired))
+            .flatten();
+        shown.push((value, other));
+    }
+    shown
+}
+
 /// How many of `count` values of one width, each `width` wide and `gap`
 /// apart, stand beside each other in `room`: as many as it holds, but no
 /// more than fill the rows they take evenly; at least one.
@@ -494,14 +541,14 @@ fn least_tile(spaces: &Spaces) -> f32 {
 const TILE_GAP: f32 = 8.;
 
 /// How wide the tiles are: `chosen`, or as much wider as those that go in a
-/// row of it at the usual gaps need where theirs are larger. Another spacing
-/// then moves no tile to another row.
+/// row of it at the usual gaps need where theirs are larger, past the widest
+/// that can be chosen too. Another spacing then moves no tile to another row.
 pub fn tiles_width(chosen: u16, spaces: &Spaces) -> f32 {
     let chosen = f32::from(chosen);
     let columns = ((chosen - TILE_GAP) / (TILE_LEAST + TILE_GAP)).floor();
     let columns = columns.max(1.);
     let needed = columns * least_tile(spaces) + (columns - 1.) * spaces.groups + 2. * spaces.edge;
-    chosen.max(needed.min(f32::from(*TILES_WIDTH.end())))
+    chosen.max(needed)
 }
 
 /// Where the tiles go in `width`, set apart as `spaces` says: the rows in
@@ -584,15 +631,19 @@ pub fn dragged_columns(
 
 #[cfg(test)]
 mod tests {
-    use super::{STEPS, blocks, dragged_columns, dragged_width, tile_rows, tiles_width};
+    use super::{
+        STEPS, blocks, dragged_columns, dragged_width, goes_unnamed, tile_rows, tiles_width,
+        together,
+    };
     use crate::desk_spacing::Spaces;
-    use crate::monitor_projection::gauges;
+    use crate::monitor_projection::{gauges, without_units};
     use argus_core::hardware::{CpuFanReading, CpuSensors, DiskStats, Hardware, NicStats};
     use argus_core::monitors::{
         Align, Density, DeskArrange, DeskColumns, DeskGraph, DeskStyle, DesktopMonitor, Metric,
         MonitorGroup, Reading, Thresholds,
     };
     use argus_core::{Snapshot, SystemStats};
+    use std::collections::BTreeMap;
 
     fn fan(channel: u8, rpm: f32) -> CpuFanReading {
         CpuFanReading {
@@ -665,6 +716,15 @@ mod tests {
         assert!(!cpu.rest[0].bar && cpu.rest[1].bar);
         assert_eq!(shown[2].main.len(), 2);
         assert_eq!(shown[2].main[0].mark, "↓");
+    }
+
+    #[test]
+    fn a_load_and_a_temperature_keep_room_for_a_third_digit() {
+        let readings = ["cpu", "cpuTemperature", "cpuClock", "memoryUsed", "network"];
+        let shown = shown(&readings, &DesktopMonitor::default());
+        let spare = shown.iter().flat_map(|block| block.cells());
+        let spare = spare.map(|cell| cell.spares_a_digit()).collect::<Vec<_>>();
+        assert_eq!(spare, [true, true, false, false, false, false]);
     }
 
     #[test]
@@ -812,6 +872,52 @@ mod tests {
         assert_ne!(blocks[0].main[0].level, blocks[0].main[1].level);
         assert!(blocks[0].main.iter().all(|cell| cell.rate_warning));
         assert!(blocks[1].main.iter().all(|cell| !cell.rate_warning));
+    }
+
+    #[test]
+    fn a_temperature_alone_goes_under_the_name_of_its_rates() {
+        let of = |readings: &[&str]| {
+            let readings = readings.iter().filter_map(|text| Reading::parse(text));
+            let readings = readings.collect::<Vec<_>>();
+            gauges(Some(&snapshot()), &readings, false, &Thresholds::default())
+        };
+        let usual = BTreeMap::new();
+        let disk = of(&["disk", "diskTemperature", "diskActive"]);
+        let goes = |at: usize| goes_unnamed(&disk, at, &usual);
+        assert_eq!([0, 1, 2, 3].map(goes), [false, true, false, false]);
+        // One with a name of its own keeps it; one of another device says
+        // whose it is.
+        let named = [("diskTemperature".to_owned(), "Flash".to_owned())].into();
+        assert!(!goes_unnamed(&disk, 1, &named));
+        let mut bare = disk.clone();
+        without_units(&mut bare, &["diskTemperature".to_owned()].into());
+        assert!(!goes_unnamed(&bare, 1, &usual));
+        assert!(!goes_unnamed(&of(&["disk", "cpuTemperature"]), 1, &usual));
+        assert!(!goes_unnamed(&of(&["cpu", "cpuTemperature"]), 1, &usual));
+    }
+
+    #[test]
+    fn the_rates_of_a_pair_stay_together_over_one_another() {
+        let mut look = DesktopMonitor::default();
+        let of = ["cpu", "disk", "network", "gpu"].map(|key| Reading::parse(key).unwrap());
+        look.set_groups(vec![MonitorGroup::new("1:cpu", of.to_vec())]);
+        let shown = shown(&["cpu", "disk", "network", "gpu"], &look);
+        let sizes = |stacked: bool| {
+            let values = together(shown[0].cells(), stacked).into_iter();
+            values
+                .map(|(one, other)| (one.metric, other.map(|other| other.metric)))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            sizes(true),
+            [
+                (Metric::Cpu, None),
+                (Metric::Disk, Some(Metric::Disk)),
+                (Metric::Network, Some(Metric::Network)),
+                (Metric::Gpu, None),
+            ]
+        );
+        assert_eq!(sizes(false).len(), 6);
     }
 
     #[test]

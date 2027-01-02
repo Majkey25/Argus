@@ -539,6 +539,7 @@
       "minBadPerDie": "Yonga başına en az bozuk blok",
       "maxErase": "En fazla silme döngüsü",
       "badBlocks": "Toplam bozuk blok",
+      "grownBadBlocks": "Sonradan oluşan bozuk bloklar",
       "programFails": "Programlama hataları",
       "eraseFails": "Silme hataları",
       "avgErase": "Ortalama silme döngüsü",
@@ -588,7 +589,9 @@
       "ipv4": "IPv4 adresi",
       "ipv6": "IPv6 adresi",
       "mac": "Fiziksel adres"
-    }
+    },
+    "revealIpv6": "IPv6 adreslerini göster",
+    "maskIpv6": "IPv6 adreslerini gizle"
   },
   "gpu": {
     "utilizationHint": "En yoğun motoru, işlem ve sürücü okumalarıyla birlikte temel alır.",

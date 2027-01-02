@@ -16,12 +16,15 @@ mod minute_merge;
 mod reader_robustness;
 mod reader_shortcuts;
 mod recorded_frames;
+mod recording_off;
 // Moving records takes the folder's lease, which only Windows has.
 #[cfg(windows)]
 mod retention;
 mod size_limits;
 mod storage;
 mod streamed_compression;
+#[cfg(windows)]
+mod system_disk;
 mod tail_replay;
 mod tail_resilience;
 mod upgrade_from_0_8;
@@ -108,7 +111,7 @@ pub(super) fn battery(percent: f32, rate: Option<i32>) -> crate::hardware::Batte
 }
 
 /// A sample whose processes report network use as well.
-fn snap_with_procs(ts: i64, cpu: f32, procs: Vec<ProcessRow>) -> Snapshot {
+pub(super) fn snap_with_procs(ts: i64, cpu: f32, procs: Vec<ProcessRow>) -> Snapshot {
     let mut s = snapshot(ts, cpu, procs);
     s.process_network = true;
     s

@@ -547,6 +547,7 @@
       "minBadPerDie": "Bloques dañados mín. por chip",
       "maxErase": "Ciclos de borrado máx.",
       "badBlocks": "Total de bloques dañados",
+      "grownBadBlocks": "Bloques dañados surgidos",
       "programFails": "Fallos de programación",
       "eraseFails": "Fallos de borrado",
       "avgErase": "Promedio de ciclos de borrado",
@@ -596,7 +597,9 @@
       "ipv4": "dirección IPv4",
       "ipv6": "dirección IPv6",
       "mac": "dirección física"
-    }
+    },
+    "revealIpv6": "Mostrar direcciones IPv6",
+    "maskIpv6": "Ocultar direcciones IPv6"
   },
   "gpu": {
     "utilizationHint": "Toma el motor más ocupado junto con las lecturas de procesos y controladores.",

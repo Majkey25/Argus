@@ -111,6 +111,9 @@ pub(super) struct Window {
     pub(super) start: i64,
     pub(super) samples: u32,
     pub(super) cpu_peak: f32,
+    /// Whether any sample had the traffic of processes. Without it the rows
+    /// hold zeros that nobody measured, which the frame leaves out.
+    network: bool,
     procs: Vec<ProcAcc>,
     by_pid_birth: quant::FastMap<(u32, i64), u32>,
     by_key: quant::FastMap<Arc<str>, u32>,
@@ -150,6 +153,7 @@ impl Window {
         self.start = 0;
         self.samples = 0;
         self.cpu_peak = 0.0;
+        self.network = false;
     }
 
     /// The accumulator of process `p`, added when first seen; `None` once the window holds
@@ -188,11 +192,43 @@ impl Window {
     }
 }
 
+/// The clocks a marker is written with.
+#[derive(Clone, Copy)]
+pub(super) struct Clock {
+    pub(super) ts: i64,
+    pub(super) boot: i64,
+    pub(super) awake: i64,
+}
+
+impl Clock {
+    fn now() -> Self {
+        let ts = unix_ms();
+        Self {
+            ts,
+            boot: ts - uptime_ms(),
+            awake: unbiased_ms(),
+        }
+    }
+}
+
+/// Since when Argus has run without recording: recording was switched off
+/// then, or Argus started with it off.
+#[derive(Clone, Copy)]
+pub struct RecordingOff(pub(super) Clock);
+
+impl RecordingOff {
+    pub fn now() -> Self {
+        Self(Clock::now())
+    }
+}
+
 pub struct HistoryRecorder {
     dir: PathBuf,
     bg_worker: Arc<Mutex<Option<V5RecorderWorker>>>,
     file: Option<DayFile>,
     opened_at: Option<i64>,
+    /// Told by the first file opened, before its start marker.
+    off: Option<RecordingOff>,
     window: Window,
     pub(super) catalog: Catalog,
     live: Live,
@@ -354,6 +390,7 @@ impl HistoryRecorder {
             bg_worker,
             file: None,
             opened_at: None,
+            off: None,
             window: Window::default(),
         }
     }
@@ -381,7 +418,7 @@ impl HistoryRecorder {
         self.record_with_clock(s, unbiased_ms);
     }
 
-    fn record_with_clock(&mut self, s: &Snapshot, awake_ms: impl Fn() -> i64) {
+    pub(super) fn record_with_clock(&mut self, s: &Snapshot, awake_ms: impl Fn() -> i64) {
         // The on-disk name uses exactly four Gregorian year digits.
         if self.stopped || !(-719_528..2_932_897).contains(&s.timestamp.div_euclid(DAY_MS)) {
             return;
@@ -512,6 +549,9 @@ impl HistoryRecorder {
             w.present[i] |= v != f64::NEG_INFINITY;
         }
         w.cpu_peak = w.cpu_peak.max(s.system.cpu);
+        // The local session reserves the column before its first rates.
+        w.network |=
+            s.process_network && s.local_network != crate::collector::LocalNetworkState::Starting;
         let cur_sample_seq = w.samples;
         self.live
             .add_sample(&self.catalog.rows, s.timestamp, interval, w.start, &values);
@@ -665,7 +705,13 @@ impl HistoryRecorder {
         }
         let mut file = open_day_with_worker(&self.dir, day, Some(Arc::clone(&self.bg_worker)))?;
         forget(&self.dir);
+        // The marker written when recording was switched off may be missing:
+        // a settings import switches it off while Argus is not running.
+        if let Some(RecordingOff(off)) = self.off {
+            file.marker(2, off.ts, off.boot, off.awake)?;
+        }
         file.marker(1, ts, boot, awake)?;
+        self.off = None;
         self.opened_at = Some(ts);
         // A same-day reopen after a write failure also starts a new run in the index.
         if let Some((prev, version)) = &mut self.live.previous
@@ -704,13 +750,21 @@ impl HistoryRecorder {
         Ok(())
     }
     /// Called by the sampler on enable, including before its first snapshot.
-    pub fn start(dir: PathBuf) -> Self {
+    /// `off`: since when this Argus has not been recording, if it has run for
+    /// a while.
+    pub fn start(dir: PathBuf, off: Option<RecordingOff>) -> Self {
+        Self::start_at(dir, off, Clock::now())
+    }
+    pub(super) fn start_at(
+        dir: PathBuf,
+        off: Option<RecordingOff>,
+        Clock { ts, boot, awake }: Clock,
+    ) -> Self {
         let mut rec = Self::new(dir);
-        let ts = unix_ms();
-        let boot = ts - uptime_ms();
+        rec.off = off;
         rec.boot = Some(boot);
         rec.clock_is_live = true;
-        if let Err(e) = rec.open(ts, boot, unbiased_ms()) {
+        if let Err(e) = rec.open(ts, boot, awake) {
             rec.note_io_failure(&e);
             crate::diagnostics::file_failure(
                 "history start marker",
@@ -824,12 +878,17 @@ impl HistoryRecorder {
         if self.stopped {
             return;
         }
+        let mut clock = Clock::now();
+        if !self.clock_is_live {
+            clock.ts = self.window.last;
+        }
+        self.stop_at(disabled, clock);
+    }
+    pub(super) fn stop_at(&mut self, disabled: bool, Clock { ts, awake, .. }: Clock) {
+        if self.stopped {
+            return;
+        }
         self.stopped = true;
-        let ts = if self.clock_is_live {
-            unix_ms()
-        } else {
-            self.window.last
-        };
         if self.clock_is_live && self.window.samples > 0 {
             self.window.interval = self
                 .window
@@ -846,7 +905,7 @@ impl HistoryRecorder {
         self.catalog = Catalog::default();
         if let Some(file) = self.file.as_mut() {
             let reason = if disabled { 2 } else { 3 };
-            match file.close_with_stop_marker(reason, ts, self.boot.unwrap_or(0), unbiased_ms()) {
+            match file.close_with_stop_marker(reason, ts, self.boot.unwrap_or(0), awake) {
                 Ok(flushed) => {
                     self.measurement.bytes = self.measurement.bytes.saturating_add(flushed);
                 }
@@ -881,6 +940,11 @@ impl HistoryRecorder {
         self.shared = SharedLive::default();
         self.live = Live::default();
     }
+    /// Ends the recorder as a crash does: no stop marker is written.
+    #[cfg(test)]
+    pub(super) fn crash(mut self) {
+        self.file = None;
+    }
     fn write(&mut self, w: &Window) -> io::Result<bool> {
         self.open(w.start, w.boot, w.awake)?;
         let file = self.file.as_mut().ok_or_else(invalid)?;
@@ -906,7 +970,9 @@ impl HistoryRecorder {
             },
             |p| (p.pid, p.create_time.raw()),
         );
-        let size = file.frame(&self.catalog, w, &picked, self.recording.groups)?;
+        let mut groups = self.recording.groups;
+        groups.process_network &= w.network;
+        let size = file.frame(&self.catalog, w, &picked, groups)?;
         file.recorded_until = Some(w.start + w.span());
         self.measurement.add(self.recording, size);
         self.live.measurement = self.measurement;

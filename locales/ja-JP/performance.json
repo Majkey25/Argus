@@ -537,6 +537,7 @@
       "minBadPerDie": "ダイあたりの最小不良ブロック数",
       "maxErase": "最大消去回数",
       "badBlocks": "不良ブロック総数",
+      "grownBadBlocks": "後発不良ブロック数",
       "programFails": "書き込み失敗回数",
       "eraseFails": "消去失敗回数",
       "avgErase": "平均消去回数",
@@ -586,7 +587,9 @@
       "ipv4": "IPv4アドレス",
       "ipv6": "IPv6アドレス",
       "mac": "物理アドレス"
-    }
+    },
+    "revealIpv6": "IPv6アドレスを表示",
+    "maskIpv6": "IPv6アドレスを隠す"
   },
   "gpu": {
     "utilizationHint": "最も負荷の高いエンジンを基準に、プロセスとドライバーの値を併用しています。",

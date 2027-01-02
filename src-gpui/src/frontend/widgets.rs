@@ -1054,10 +1054,14 @@ impl Desktop {
         face: Stateful<Div>,
         name: N,
     ) -> impl IntoElement + use<N> {
+        self.keyed(face.role(Role::Button).aria_label(name))
+    }
+
+    /// `pressable` for a box that has a role and a name of its own, such as a
+    /// tab.
+    pub(in crate::frontend) fn keyed(&self, face: Stateful<Div>) -> impl IntoElement + use<> {
         let page = self.nav.focus.clone();
         face.tab_index(0)
-            .role(Role::Button)
-            .aria_label(name)
             .on_key_down(|event, _, cx| {
                 let stroke = &event.keystroke;
                 if matches!(stroke.key.as_str(), "enter" | "space") && !stroke.modifiers.modified()
@@ -1071,6 +1075,21 @@ impl Desktop {
             })
             // The library's root of a control, which reports where it is.
             .a11y_disabled(false)
+    }
+
+    /// Shows `face`, a control hidden until the pointer is in `group`, while
+    /// the keyboard is on it too. `focus` is its handle (`focus_for`), kept
+    /// from frame to frame; `pressable` comes after.
+    pub(in crate::frontend) fn shown_when_reached(
+        face: Stateful<Div>,
+        focus: &FocusHandle,
+        group: SharedString,
+        window: &Window,
+    ) -> Stateful<Div> {
+        let reached = focus.is_focused(window) && window.last_input_was_keyboard();
+        face.track_focus(focus)
+            .opacity(if reached { 1. } else { 0. })
+            .group_hover(group, |s| s.opacity(1.))
     }
 
     /// A persistent focus handle for a control drawn every frame.

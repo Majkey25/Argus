@@ -527,6 +527,7 @@
       "minBadPerDie": "单颗芯片最少坏块数",
       "maxErase": "最多擦除次数",
       "badBlocks": "坏块总数",
+      "grownBadBlocks": "新增坏块数",
       "programFails": "编程失败次数",
       "eraseFails": "擦除失败次数",
       "avgErase": "平均擦除次数",
@@ -576,7 +577,9 @@
       "ipv4": " IPv4 地址",
       "ipv6": " IPv6 地址",
       "mac": "物理地址"
-    }
+    },
+    "revealIpv6": "显示 IPv6 地址",
+    "maskIpv6": "隐藏 IPv6 地址"
   },
   "gpu": {
     "utilizationHint": "取最忙引擎并结合进程与驱动读数。",

@@ -542,6 +542,7 @@
       "minBadPerDie": "Min. defekte Blöcke pro Die",
       "maxErase": "Maximale Löschzyklen",
       "badBlocks": "Defekte Blöcke gesamt",
+      "grownBadBlocks": "Neu entstandene defekte Blöcke",
       "programFails": "Programmierfehler",
       "eraseFails": "Löschfehler",
       "avgErase": "Mittlere Löschzyklen",
@@ -591,7 +592,9 @@
       "ipv4": "IPv4-Adresse",
       "ipv6": "IPv6-Adresse",
       "mac": "Physikalische Adresse"
-    }
+    },
+    "revealIpv6": "IPv6-Adressen anzeigen",
+    "maskIpv6": "IPv6-Adressen ausblenden"
   },
   "gpu": {
     "utilizationHint": "Basiert auf der am stärksten ausgelasteten Engine sowie Prozess- und Treiberwerten.",

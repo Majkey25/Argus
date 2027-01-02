@@ -547,6 +547,7 @@
       "minBadPerDie": "Mín. de blocos ruins por chip",
       "maxErase": "Máx. de ciclos de apagamento",
       "badBlocks": "Total de blocos ruins",
+      "grownBadBlocks": "Blocos ruins surgidos",
       "programFails": "Falhas de programação",
       "eraseFails": "Falhas de apagamento",
       "avgErase": "Média de ciclos de apagamento",
@@ -596,7 +597,9 @@
       "ipv4": "endereço IPv4",
       "ipv6": "endereço IPv6",
       "mac": "endereço físico"
-    }
+    },
+    "revealIpv6": "Mostrar endereços IPv6",
+    "maskIpv6": "Ocultar endereços IPv6"
   },
   "gpu": {
     "utilizationHint": "Usa o mecanismo mais ocupado junto com leituras de processos e drivers.",
